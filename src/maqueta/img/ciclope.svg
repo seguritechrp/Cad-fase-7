@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cíclope">
+  <!-- Redibujo vectorial aproximado del logo de Cíclope (la referencia es de 24 px). Reemplazar por el original cuando exista. -->
+  <circle cx="24" cy="24" r="22.5" fill="#0b111c" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="27" cy="24" r="15" fill="#0b3f80"/>
+  <circle cx="27" cy="24" r="13" fill="none" stroke="#0a6fd1" stroke-width="4"/>
+  <circle cx="27.5" cy="24" r="9.5" fill="#ffffff"/>
+  <circle cx="28" cy="24" r="7.5" fill="#c0303b"/>
+</svg>

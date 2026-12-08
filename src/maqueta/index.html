@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maqueta · Llamada flotante y paneles dimensionables · CAD SAIMON Fase 7</title>
+    <!-- Icono vacío: evita pedir /favicon.ico sin agregar archivos a la maqueta -->
+    <link rel="icon" href="data:,">
+
+    <!-- Tipografía e íconos (MASTER.md: Font Awesome 6.4.0 fijo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Base -->
+    <link rel="stylesheet" href="../../vendor/saimon-design-system/foundation/tokens.css">
+    <link rel="stylesheet" href="../../vendor/saimon-design-system/foundation/base.css">
+    <link rel="stylesheet" href="../../vendor/saimon-design-system/foundation/components.css">
+    <!-- Capa CAD -->
+    <link rel="stylesheet" href="../../vendor/saimon-design-system/cad/tokens.cad.css">
+    <link rel="stylesheet" href="../../vendor/saimon-design-system/cad/components.cad.css">
+    <!-- Propio de CAD Fase 7 -->
+    <link rel="stylesheet" href="css/f7.css">
+
+    <script src="../../vendor/saimon-design-system/foundation/components.js" defer></script>
+    <script src="js/datos.js" defer></script>
+    <script src="js/paneles.js" defer></script>
+    <script src="js/folio.js" defer></script>
+    <script src="js/captura.js" defer></script>
+    <script src="js/llamada.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- Barra de la demo: fuera del sistema de diseño, solo para revisar la maqueta -->
+    <header class="demo-bar" aria-label="Controles de la demostración">
+        <p class="demo-bar__titulo">Demostración</p>
+        <p class="demo-bar__etiqueta" id="demo-etiqueta-estado">Estado</p>
+        <div class="demo-bar__grupo" role="group" aria-labelledby="demo-etiqueta-estado">
+            <button class="chip" type="button" data-demo-estado="sin-llamada" aria-pressed="false">Sin llamada</button>
+            <button class="chip" type="button" data-demo-estado="entrante" aria-pressed="false">Entrante</button>
+            <button class="chip" type="button" data-demo-estado="en-progreso" aria-pressed="false">En progreso</button>
+            <button class="chip" type="button" data-demo-estado="lista-negra" aria-pressed="false">Lista negra</button>
+        </div>
+        <p class="demo-bar__etiqueta" id="demo-etiqueta-opcion">Crear incidente</p>
+        <div class="demo-bar__grupo" role="group" aria-labelledby="demo-etiqueta-opcion">
+            <button class="chip" type="button" data-demo-opcion="A" aria-pressed="false">Opción A · integrada</button>
+            <button class="chip" type="button" data-demo-opcion="B" aria-pressed="false">Opción B · flotante</button>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button" id="demo-cerrar-captura" disabled>Cerrar captura</button>
+        <label class="switch demo-bar__tema">
+            <input class="switch__input" type="checkbox" role="switch" id="demo-tema">
+            <span class="switch__track" aria-hidden="true"></span>
+            Tema claro
+        </label>
+        <button class="btn btn--ghost btn--sm" type="button" id="demo-restablecer">Restablecer</button>
+    </header>
+
+    <div class="layout" id="layout">
+
+        <!-- Zona 1 · Listado de incidentes -->
+        <aside class="incident-list" id="panel-listado" aria-labelledby="titulo-listado">
+            <div class="incident-list__header">
+                <h2 class="incident-list__title" id="titulo-listado">Incidentes</h2>
+                <div class="input-with-icon">
+                    <i class="fas fa-circle-exclamation input-with-icon__icon" aria-hidden="true"></i>
+                    <input class="input" type="search" placeholder="Busca una opción..." aria-label="Buscar incidente">
+                    <i class="fas fa-magnifying-glass input-with-icon__icon input-with-icon__icon--end" aria-hidden="true"></i>
+                </div>
+                <div class="incident-list__counters">
+                    <span class="incident-list__counter">
+                        <span class="incident-list__counter-icon incident-list__counter-icon--question" aria-hidden="true"><i class="fas fa-question"></i></span>
+                        0
+                    </span>
+                    <span class="incident-list__counter">
+                        <span class="incident-list__counter-icon incident-list__counter-icon--hand" aria-hidden="true"><i class="fas fa-hand-pointer"></i></span>
+                        656
+                    </span>
+                    <span class="incident-list__counter">
+                        <span class="incident-list__counter-icon incident-list__counter-icon--closed" aria-hidden="true"><i class="fas fa-xmark"></i></span>
+                        0
+                    </span>
+                </div>
+                <label class="switch incident-list__mine">
+                    <input class="switch__input" type="checkbox" role="switch">
+                    <span class="switch__track" aria-hidden="true"></span>
+                    Creados por mí
+                </label>
+            </div>
+            <!-- Cuerpo del listado: tarjetas en angosto y tabla desde 25rem (container query, ver f7.css) -->
+            <div class="incident-list__body">
+                <div class="incident-list__columns" aria-hidden="true">
+                    <span class="incident-list__column">Folio <i class="fas fa-sort"></i></span>
+                    <span class="incident-list__column">Incidente <i class="fas fa-sort"></i></span>
+                    <span class="incident-list__column">Direc. <i class="fas fa-sort"></i></span>
+                </div>
+                <ul class="incident-list__items" id="listado-incidentes"></ul>
+                <div class="table-wrap incident-list__table" role="region" aria-label="Tabla de incidentes" tabindex="0">
+                    <table class="table table--compact incident-table" aria-label="Incidentes">
+                        <colgroup>
+                            <col class="incident-table__col--folio">
+                            <col class="incident-table__col--incidente">
+                            <col class="incident-table__col--llamante">
+                            <col class="incident-table__col--direccion">
+                            <col class="incident-table__col--fecha">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th scope="col">Folio <i class="fas fa-sort" aria-hidden="true"></i></th>
+                                <th scope="col">Incidente <i class="fas fa-sort" aria-hidden="true"></i></th>
+                                <th scope="col">No. llamante <i class="fas fa-sort" aria-hidden="true"></i></th>
+                                <th scope="col">Dirección <i class="fas fa-sort" aria-hidden="true"></i></th>
+                                <th scope="col">Fecha <i class="fas fa-sort" aria-hidden="true"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-incidentes"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="incident-list__footer">
+                <select class="input incident-list__per-page" aria-label="Incidentes por página">
+                    <option>100</option>
+                    <option>50</option>
+                    <option>25</option>
+                </select>
+                <div class="incident-list__pages">
+                    <button class="btn btn--ghost btn--sm" type="button" aria-label="Página anterior" disabled><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <span class="incident-list__page" aria-current="page">1</span>
+                    <button class="btn btn--ghost btn--sm" type="button" aria-label="Página siguiente" disabled><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="divider divider--list" role="separator" tabindex="0" aria-orientation="vertical"
+             aria-controls="panel-listado" aria-label="Ancho del listado de incidentes" data-panel="listado">
+            <span class="divider__handle" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
+        </div>
+
+        <!-- Vista previa del folio (doble clic en un folio): columna junto al listado, la pinta js/folio.js -->
+        <section class="vista-previa" id="vista-previa" aria-labelledby="titulo-vista-previa" hidden></section>
+
+        <!-- Zona 2 · Mapa: área donde flota la llamada -->
+        <main class="map" id="mapa" aria-label="Mapa">
+            <!-- Google Maps incrustado (embed sin llave), centrado por coordenadas en Pachuca de Soto, Hidalgo.
+                 Sin parámetro q: con una búsqueda de lugar Google dibuja una tarjeta dentro del iframe. -->
+            <iframe class="map__frame" title="Mapa de Google Maps: Pachuca de Soto, Hidalgo"
+                src="https://www.google.com/maps?ll=20.1011,-98.7591&amp;z=13&amp;hl=es&amp;output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <!-- Marcador de la llamada con el pop-up ANI/ALI: solo con llamada en progreso; lo pinta js/llamada.js -->
+            <div class="llamada-marcador" id="llamada-marcador" hidden></div>
+            <!-- Marcador del folio seleccionado y su tarjeta resumen: los pinta js/folio.js al hacer clic en un folio -->
+            <div class="folio-marcador" id="folio-marcador" hidden></div>
+            <section class="folio-resumen" id="folio-resumen" hidden></section>
+            <!-- Componente de llamada flotante: lo pinta js/llamada.js según el estado -->
+            <section class="llamada-float" id="llamada" aria-label="Llamada"></section>
+        </main>
+
+        <!-- La captura (divisor y panel) solo aparece al pulsar "Crear incidente": lo muestra js/main.js -->
+        <div class="divider divider--capture" role="separator" tabindex="0" aria-orientation="vertical"
+             aria-controls="panel-captura" aria-label="Ancho de la captura rápida" data-panel="captura" hidden>
+            <span class="divider__handle" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
+        </div>
+
+        <!-- Zona 3 · Captura rápida (contenido estático copiado de Figma 377:103882) -->
+        <section class="capture" id="panel-captura" aria-labelledby="titulo-captura" hidden>
+            <nav class="capture__rail" aria-label="Funciones del incidente">
+                <div class="capture__rail-group">
+                    <button class="capture__rail-btn" type="button" aria-label="Captura rápida" aria-current="true"><i class="fas fa-file-circle-plus" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Llamadas"><i class="fas fa-phone" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Historial"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></button>
+                </div>
+                <div class="capture__rail-group">
+                    <button class="capture__rail-btn" type="button" aria-label="Notas"><i class="fas fa-clipboard" aria-hidden="true"></i></button>
+                </div>
+                <div class="capture__rail-group">
+                    <button class="capture__rail-btn" type="button" aria-label="Personas involucradas"><i class="fas fa-person" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Vehículos involucrados"><i class="fas fa-car" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Inmuebles involucrados"><i class="fas fa-building" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Teléfonos involucrados"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Armas involucradas"><i class="fas fa-gun" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Sustancias involucradas"><i class="fas fa-flask" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Adjuntos"><i class="fas fa-paperclip" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Dispositivos involucrados"><i class="fas fa-camera" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn capture__rail-btn--record" type="button" aria-label="Videollamadas involucradas"><i class="fas fa-circle-dot" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn capture__rail-btn--text" type="button" aria-label="NUC involucrados">NUC</button>
+                    <button class="capture__rail-btn" type="button" aria-label="Dinero involucrado"><i class="fas fa-dollar-sign" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" aria-label="Objetos involucrados"><i class="fas fa-box" aria-hidden="true"></i></button>
+                </div>
+            </nav>
+
+            <div class="capture__body">
+                <h2 class="capture__title" id="titulo-captura">Captura rápida <i class="fas fa-chevron-down" aria-hidden="true"></i></h2>
+
+                <!-- Opción A: la llamada se integra aquí arriba; la pinta js/llamada.js -->
+                <section class="llamada-integrada" id="llamada-integrada" aria-label="Llamada" hidden></section>
+
+                <div class="folio-card">
+                    <div class="folio-card__top">
+                        <div class="folio-card__title">
+                            <span class="folio-card__folio">FOLIO9867678234</span>
+                            <span class="status status--success">Prioridad baja</span>
+                        </div>
+                        <button class="btn btn--primary btn--sm" type="button"><i class="fas fa-circle-check btn__icon" aria-hidden="true"></i> Atendido</button>
+                    </div>
+                    <p class="folio-card__coords"><span>Longitud: 1.70835</span><span>Latitud: -75.72428</span></p>
+                    <p class="folio-card__meta">Guanajuato, Guanajuato</p>
+                    <p class="folio-card__meta"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Origen de la emergencia: Botón de pánico App móvil</p>
+                </div>
+
+                <form class="capture__form" novalidate>
+                    <div class="field capture__inline-field">
+                        <label class="field__label" for="captura-fecha">Fecha/ hora de los hechos:</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-days input-with-icon__icon" aria-hidden="true"></i>
+                            <input class="input" id="captura-fecha" type="text" value="11-03-2020 12:00:00 hrs">
+                        </div>
+                    </div>
+                    <!-- Fijos arriba (no se mueven): encabezado del folio, fecha de los hechos y usuario creador.
+                         Debajo, las cuatro secciones se reordenan desde su asa (HU08): las mueve js/captura.js -->
+                    <div class="capture__orden">
+                        <p class="capture__operator">Operador 911</p>
+                        <button class="btn btn--ghost btn--sm" type="button" id="captura-restablecer-orden"><i class="fas fa-rotate-left btn__icon" aria-hidden="true"></i> Restablecer orden</button>
+                    </div>
+                    <p class="f7-solo-lectores" id="captura-ayuda-orden">Para cambiar el orden de la sección, usa las flechas arriba y abajo.</p>
+                    <div class="f7-solo-lectores" id="captura-anuncio-orden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+                    <div class="capture__secciones" id="captura-secciones">
+                    <section class="capture-seccion" data-seccion="direccion" aria-labelledby="titulo-seccion-direccion">
+                        <div class="capture-seccion__cabecera">
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Dirección del incidente" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <h3 class="capture-seccion__titulo" id="titulo-seccion-direccion">Dirección del incidente</h3>
+                            <button class="btn btn--ghost btn--sm" type="button" aria-label="Abrir la dirección en ventana independiente"><i class="fas fa-up-right-from-square" aria-hidden="true"></i></button>
+                        </div>
+                        <div class="capture-seccion__cuerpo">
+                            <!-- Tabs del sistema: capturar la dirección a mano o buscarla (la pestaña Buscar queda vacía por ahora) -->
+                            <div class="tabs tabs--fill capture__tabs">
+                                <div class="tabs__list" role="tablist" aria-label="Dirección del incidente">
+                                    <button class="tabs__tab" type="button" role="tab" id="tab-direccion" aria-controls="panel-direccion" aria-selected="true">Dirección del incidente</button>
+                                    <button class="tabs__tab" type="button" role="tab" id="tab-buscar" aria-controls="panel-buscar" aria-selected="false"><i class="fas fa-map-location-dot" aria-hidden="true"></i> Buscar</button>
+                                </div>
+                                <div class="tabs__panel capture__tabpanel" role="tabpanel" id="panel-direccion" aria-labelledby="tab-direccion" tabindex="0">
+                                        <div class="capture__pair">
+                                            <div class="field">
+                                                <label class="field__label" for="captura-estado">Estado <span class="field__req" aria-hidden="true">*</span></label>
+                                                <select class="input" id="captura-estado" required><option>Guanajuato</option></select>
+                                            </div>
+                                            <div class="field">
+                                                <label class="field__label" for="captura-municipio">Municipio <span class="field__req" aria-hidden="true">*</span></label>
+                                                <select class="input" id="captura-municipio" required><option>Guanajuato</option></select>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-colonia">Colonia / Localidad <span class="field__req" aria-hidden="true">*</span></label>
+                                            <select class="input" id="captura-colonia" required><option>Villas de San Javier</option></select>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-calle">Calle <span class="field__req" aria-hidden="true">*</span></label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="captura-calle" type="text" value="Abedules" maxlength="50" required aria-describedby="captura-calle-cuenta">
+                                                <span class="input-with-counter__count" id="captura-calle-cuenta">8/50</span>
+                                            </div>
+                                        </div>
+                                        <div class="capture__pair">
+                                            <div class="field">
+                                                <label class="field__label" for="captura-exterior">Número exterior</label>
+                                                <div class="input-with-counter">
+                                                    <input class="input" id="captura-exterior" type="text" value="73" maxlength="10" aria-describedby="captura-exterior-cuenta">
+                                                    <span class="input-with-counter__count" id="captura-exterior-cuenta">2/10</span>
+                                                </div>
+                                            </div>
+                                            <div class="field">
+                                                <label class="field__label" for="captura-interior">Número interior</label>
+                                                <div class="input-with-counter">
+                                                    <input class="input" id="captura-interior" type="text" value="SN" maxlength="10" aria-describedby="captura-interior-cuenta">
+                                                    <span class="input-with-counter__count" id="captura-interior-cuenta">2/10</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-calle1">Entre calle 1</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="captura-calle1" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle1-cuenta">
+                                                <span class="input-with-counter__count" id="captura-calle1-cuenta">0/50</span>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-calle2">Entre calle 2</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="captura-calle2" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle2-cuenta">
+                                                <span class="input-with-counter__count" id="captura-calle2-cuenta">0/50</span>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-referencia">Referencia</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="captura-referencia" type="text" placeholder="Introduzca una referencia" maxlength="400" aria-describedby="captura-referencia-cuenta">
+                                                <span class="input-with-counter__count" id="captura-referencia-cuenta">0/400</span>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="captura-cp">C.P.</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="captura-cp" type="text" value="00987" maxlength="15" aria-describedby="captura-cp-cuenta">
+                                                <span class="input-with-counter__count" id="captura-cp-cuenta">5/15</span>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn--primary btn--block" type="button">Guardar dirección</button>
+                                </div>
+                                <!-- Sin tabindex: el panel está vacío y no hay nada que enfocar dentro -->
+                                <div class="tabs__panel capture__tabpanel" role="tabpanel" id="panel-buscar" aria-labelledby="tab-buscar" hidden></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="capture-seccion" data-seccion="descripcion" aria-labelledby="titulo-seccion-descripcion">
+                        <div class="capture-seccion__cabecera">
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Descripción del incidente" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <h3 class="capture-seccion__titulo" id="titulo-seccion-descripcion">Descripción del incidente</h3>
+                        </div>
+                        <div class="capture-seccion__cuerpo">
+                            <div class="input-with-counter input-with-counter--area">
+                                <textarea class="input" id="captura-descripcion" placeholder="Describe el incidente" maxlength="4000" aria-labelledby="titulo-seccion-descripcion" aria-describedby="captura-descripcion-cuenta"></textarea>
+                                <span class="input-with-counter__count" id="captura-descripcion-cuenta">0/4000</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="capture-seccion" data-seccion="tipificacion" aria-labelledby="titulo-seccion-tipificacion">
+                        <div class="capture-seccion__cabecera">
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Tipificar incidente" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <h3 class="capture-seccion__titulo" id="titulo-seccion-tipificacion">Tipificar incidente:</h3>
+                        </div>
+                        <div class="capture-seccion__cuerpo">
+                            <select class="input" id="captura-tipificacion" aria-labelledby="titulo-seccion-tipificacion">
+                                <option value="">Seleccione una opción...</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <section class="capture-seccion" data-seccion="corporaciones" aria-labelledby="titulo-corporaciones">
+                        <div class="capture-seccion__cabecera">
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Asignar corporaciones" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <h3 class="capture-seccion__titulo" id="titulo-corporaciones">Asignar corporaciones:</h3>
+                            <button class="btn btn--primary btn--sm" type="button">Asignar sugeridas</button>
+                        </div>
+                        <div class="capture-seccion__cuerpo">
+                            <ul class="corporation-list" id="lista-corporaciones" aria-labelledby="titulo-corporaciones"></ul>
+                        </div>
+                    </section>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

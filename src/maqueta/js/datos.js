@@ -1,0 +1,312 @@
+/**
+ * Datos de ejemplo de la maqueta (inventados).
+ * Listado copiado del Figma "Listado de incidentes (actual)" (377:102811).
+ * prioridad: color del folio (alta = rojo, media = amarillo, baja = verde en Figma).
+ * llamante: null cuando el incidente no tiene número (en Figma la tabla muestra "--").
+ * Los datos de la tarjeta del folio (HU07 · 02, Figma 228:101962) son inventados salvo los del folio
+ * 2600001112, que son los del diseño: origen, entreCalles, latitud, longitud, sector, subcentro, hechos
+ * (fecha/hora de los hechos; la de creación es "fecha") y tiempo (cronómetro del folio). El catálogo
+ * real de orígenes está pendiente (contexto §0, HU07). mapa = posición del marcador del folio en el
+ * mapa, en % del ancho y del alto de la zona central.
+ * Vista previa del folio (fila 06 · 02, Figma 24:7595), también inventados salvo la descripción de
+ * 2600001112: descripcion, asignadas (posiciones en "corporaciones") y asociados (folios). El seguimiento
+ * se arma con "seguimientoEtapas" y las dos primeras corporaciones asignadas.
+ */
+window.F7 = {
+    datos: {
+        nombresPrioridad: { alta: "Prioridad alta", media: "Prioridad media", baja: "Prioridad baja" },
+        incidentes: [
+            {
+                folio: "2600001114",
+                prioridad: "media",
+                tipo: "ABANDONO DE PERSONA",
+                llamante: "5584446481 / MÓVIL",
+                direccion: "CARRETERA ACTOPAN-PACHUCA, BENITO JUAREZ, ACTOPAN, HIDALGO, CP 42505",
+                fecha: "30-11-2026 / 16:05:28 hrs",
+                origen: "Llamada al 911",
+                entreCalles: "CALLE HIDALGO Y CALLE MORELOS",
+                latitud: "20.28163",
+                longitud: "-98.99372",
+                sector: "ACTOPAN",
+                subcentro: "ACTOPAN",
+                hechos: "30-11-2026 / 16:01:10 hrs",
+                tiempo: "00:03:42",
+                mapa: { x: 26, y: 46 },
+                descripcion: "Se reporta a una persona adulta mayor sola sobre el acotamiento de la carretera, desorientada y sin identificación.",
+                asignadas: [2, 4],
+                asociados: ["2600001113"],
+                icono: "fa-location-dot"
+            },
+            {
+                folio: "2600001113",
+                prioridad: "alta",
+                tipo: "ACCIDENTE DE MOTOCICLETA CON FALLECIDO",
+                llamante: "5584446481 / MÓVIL",
+                direccion: "CARRETERA ACTOPAN-PACHUCA, BENITO JUAREZ, ACTOPAN, HIDALGO, CP 42505",
+                fecha: "30-11-2026 / 14:43:36 hrs",
+                origen: "Llamada al 911",
+                entreCalles: "CALLE JUAREZ Y CALLE ALLENDE",
+                latitud: "20.27940",
+                longitud: "-98.99805",
+                sector: "ACTOPAN",
+                subcentro: "ACTOPAN",
+                hechos: "30-11-2026 / 14:39:02 hrs",
+                tiempo: "00:12:18",
+                mapa: { x: 71, y: 38 },
+                descripcion: "Motociclista accidentado en el kilómetro 12; un testigo indica que no responde y que hay tránsito detenido.",
+                asignadas: [2, 0, 3],
+                asociados: ["2600001114"],
+                icono: "fa-location-dot"
+            },
+            {
+                folio: "2600001112",
+                prioridad: "baja",
+                tipo: "ABUSO DE CONFIANZA",
+                llamante: null,
+                direccion: "55, 18 DE MARZO, PACHUCA DE SOTO, HIDALGO",
+                fecha: "30-11-2026 / 14:15:04 hrs",
+                origen: "Botón de pánico App móvil",
+                entreCalles: "",
+                latitud: "20.100911660470533",
+                longitud: "-98.7479524705129",
+                sector: "PACHUCA_DE_SOTO",
+                subcentro: "PACHUCA DE SOTO",
+                hechos: "30-11-2026 / 14:15:04 hrs",
+                tiempo: "00:00:09",
+                mapa: { x: 57, y: 40 },
+                descripcion: "Reportante indica que una persona se está ahogando con comida en su domicilio y no puede respirar.",
+                asignadas: [2, 0],
+                asociados: [],
+                icono: "fa-mobile-screen-button"
+            },
+            {
+                folio: "2600001110",
+                prioridad: "media",
+                tipo: "ABUSO DE AUTORIDAD",
+                llamante: "00-0000-00",
+                direccion: "CENTRO SICT HIDALGO, VENTA PRIETA, PACHUCA DE SOTO, HIDALGO, CP 42083",
+                fecha: "30-11-2026 / 10:35:50 hrs",
+                origen: "Denuncia ciudadana",
+                entreCalles: "AV. FELIPE ANGELES Y CALLE 5 DE MAYO",
+                latitud: "20.08215",
+                longitud: "-98.72936",
+                sector: "VENTA PRIETA",
+                subcentro: "PACHUCA DE SOTO",
+                hechos: "30-11-2026 / 10:31:44 hrs",
+                tiempo: "00:25:07",
+                mapa: { x: 31, y: 72 },
+                descripcion: "Ciudadano denuncia que un elemento de seguridad le solicitó dinero para no levantar una infracción.",
+                asignadas: [2, 3],
+                asociados: [],
+                icono: "fa-child"
+            },
+            {
+                folio: "2600001109",
+                prioridad: "alta",
+                tipo: "ROBO EN TRANSPORTE PÚBLICO INDIVIDUAL CON VIOLENCIA - TAXI",
+                llamante: null,
+                direccion: "VVV, CAMPO SANTO, XOCHICOATLAN, HIDALGO",
+                fecha: "30-11-2026 / 07:44:41 hrs",
+                origen: "Alerta de la Secretaría de Seguridad",
+                entreCalles: "CALLE 16 DE ENERO Y CALLE JUAREZ",
+                latitud: "20.74102",
+                longitud: "-98.60117",
+                sector: "XOCHICOATLAN",
+                subcentro: "HUEJUTLA",
+                hechos: "30-11-2026 / 07:40:15 hrs",
+                tiempo: "01:02:33",
+                mapa: { x: 80, y: 66 },
+                descripcion: "El conductor de un taxi reporta que dos sujetos armados lo despojaron de su unidad y de sus pertenencias.",
+                asignadas: [2, 0, 5],
+                asociados: [],
+                sigla: "SES"
+            },
+            {
+                folio: "2600001108",
+                prioridad: "baja",
+                tipo: "ABUSO DE CONFIANZA",
+                llamante: null,
+                direccion: "F, ACAYUCA CENTRO, ZAPOTLAN DE JUAREZ, HIDALGO",
+                fecha: "30-11-2026 / 07:38:27 hrs",
+                origen: "Denuncia ciudadana",
+                entreCalles: "CALLE ALLENDE Y CALLE REFORMA",
+                latitud: "19.84127",
+                longitud: "-98.07650",
+                sector: "ACAYUCA",
+                subcentro: "APAN",
+                hechos: "30-11-2026 / 07:35:50 hrs",
+                tiempo: "00:07:56",
+                mapa: { x: 22, y: 38 },
+                descripcion: "Una persona refiere que le entregó dinero a un conocido para una compra y este dejó de contestarle.",
+                asignadas: [2, 0],
+                asociados: [],
+                icono: "fa-child"
+            },
+            {
+                folio: "2600001107",
+                prioridad: "media",
+                tipo: "ACCIDENTE FERROVIARIO SIN LESIONADOS - OTROS",
+                llamante: "6346546345654",
+                direccion: "CENTRO SICT HIDALGO, ACOYOTLA, TEPEHUACAN DE GUERRERO, HIDALGO, CP 42083",
+                fecha: "30-11-2026 / 07:17:05 hrs",
+                origen: "Reporte en mapa",
+                entreCalles: "BLVD. NUEVO HIDALGO Y CALLE SAN JUAN",
+                latitud: "20.55613",
+                longitud: "-98.43872",
+                sector: "ACOYOTLA",
+                subcentro: "TULANCINGO",
+                hechos: "30-11-2026 / 07:12:29 hrs",
+                tiempo: "00:44:10",
+                mapa: { x: 66, y: 84 },
+                descripcion: "Un tren de carga se detuvo sobre el cruce vehicular sin personas lesionadas; el paso está bloqueado.",
+                asignadas: [2, 4, 3],
+                asociados: [],
+                icono: "fa-map"
+            },
+            {
+                folio: "2600001106",
+                prioridad: "baja",
+                tipo: "ABUSO DE CONFIANZA",
+                llamante: null,
+                direccion: "ZAPOTLAN, ZAPOTLAN DE JUAREZ CENTRO, ZAPOTLAN DE JUAREZ, HIDALGO",
+                fecha: "27-11-2026 / 20:34:35 hrs",
+                origen: "Denuncia ciudadana",
+                entreCalles: "CALLE MINA Y CALLE LERDO",
+                latitud: "19.79264",
+                longitud: "-98.18457",
+                sector: "ZAPOTLAN CENTRO",
+                subcentro: "APAN",
+                hechos: "27-11-2026 / 20:30:02 hrs",
+                tiempo: "00:18:25",
+                mapa: { x: 41, y: 86 },
+                descripcion: "Reportante indica que un vecino se quedó con un vehículo que le dejó en resguardo y no lo devuelve.",
+                asignadas: [2, 0],
+                asociados: [],
+                icono: "fa-child"
+            }
+        ],
+        // Logotipos de "Asignar corporaciones" (Figma 377:105669), en img/.
+        corporaciones: [
+            { nombre: "Secretaría de Seguridad Pública", logo: "img/escudo.png", razonamiento: "Es la corporación con unidades más cercanas y competencia en el tipo de incidente." },
+            { nombre: "Corporación sin identificar", logo: "img/group326.svg", razonamiento: "Sin razonamiento registrado." },
+            { nombre: "911", logo: "img/telefonos-911.png", razonamiento: "Recibió la llamada y coordina la atención de la emergencia." },
+            { nombre: "Guardia Nacional", logo: "img/guardia-nacional.png", razonamiento: "Se suma por tratarse de una vía federal o por solicitud de apoyo." },
+            { nombre: "Protección Civil", logo: "img/proteccion-civil.png", razonamiento: "Se asigna para atender riesgos a las personas y apoyo de rescate." },
+            { nombre: "SEDENA", logo: "img/sedena.png", razonamiento: "Se asigna por la gravedad del evento y la zona donde ocurrió." }
+        ],
+        // Seguimiento de la vista previa (Figma 24:7595), del más reciente al más antiguo. corporacion = posición
+        // dentro de "asignadas" del folio; llamada = lo generó la llamada (ícono de teléfono, sin logotipo).
+        seguimientoEtapas: [
+            { estatus: "Unidad en camino", hace: "Hace 30 segundos", corporacion: 0 },
+            { estatus: "Asignado a {corporacion}", hace: "Hace 1 minuto", corporacion: 0 },
+            { estatus: "Atendido por {corporacion}", hace: "Hace 2 minutos", corporacion: 1 },
+            { estatus: "Asignado a {corporacion}", hace: "Hace 2 minutos", corporacion: 1 },
+            { estatus: "Incidente generado", hace: "Hace 5 minutos", llamada: true }
+        ],
+        // Llamada en curso (Figma 377:97503, variantes de estado). Fecha fija: es un dato de ejemplo.
+        llamada: {
+            numero: "55 2891 8868",
+            fecha: "04-12-2026 · 11:42:08 hrs",
+            listaNegraPor: "Broma de niños",
+            // Pop-up ANI/ALI del marcador en el mapa (texto de Figma 377:103266)
+            ubicacion: {
+                direccion: "Abedules 73 Villas de San Javier.",
+                ciudad: "Guanajuato, Guanajuato CP 00987",
+                longitud: "1.70835",
+                latitud: "-75.72428"
+            },
+            // Motivos de "No procedente" (Figma 377:97590); el icono es de Font Awesome 6.4.0.
+            motivos: [
+                { id: "broma-ninos", nombre: "Broma de niños", icono: "fa-child" },
+                { id: "llamada-prueba", nombre: "Llamada de prueba", icono: "fa-vial" },
+                { id: "llamada-incompleta", nombre: "Llamada incompleta", icono: "fa-circle-half-stroke" },
+                { id: "llamada-muda", nombre: "Llamada muda", icono: "fa-microphone-slash" },
+                { id: "transferencia-perdida", nombre: "Transferencia perdida", icono: "fa-phone-slash" },
+                { id: "insultos", nombre: "Insultos", icono: "fa-face-angry" },
+                { id: "broma-adolescentes", nombre: "Broma adolescentes", icono: "fa-person" }
+            ],
+            // Transcripción (Figma 377:97780). Las seis intervenciones son las del diseño.
+            transcripcion: [
+                { de: "llamante", hora: "11:38:45 hrs", texto: "911, necesito ayuda. Acaba de chocar un carro contra un poste afuera de mi casa." },
+                { de: "operador", hora: "11:38:52 hrs", texto: "Recibido. ¿Me confirma la dirección exacta?" },
+                { de: "llamante", hora: "11:39:03 hrs", texto: "Es en Calle Hidalgo 18, colonia Periodistas, en Pachuca." },
+                { de: "operador", hora: "11:39:10 hrs", texto: "¿Hay personas lesionadas o atrapadas en el vehículo?" },
+                { de: "llamante", hora: "11:39:21 hrs", texto: "Sí, el conductor está sangrando de la cabeza pero está consciente." },
+                { de: "operador", hora: "11:39:30 hrs", texto: "No lo mueva. Ya va una ambulancia en camino." }
+            ],
+            // Historial de llamadas del mismo número (Figma 377:97671). Las cuatro primeras son del diseño;
+            // la quinta es inventada para que cuadre con "(5)" y con los 4 procedentes + 1 no procedente.
+            historial: [
+                { procedente: true, fecha: "03-12-2026 · 22:14:05 hrs", folio: "FOLIO2600001112", tipo: "Abuso de confianza", prioridad: "baja", direccion: "16 de Enero 300, Col. Centro, Pachuca de Soto, Hgo. C.P. 42000" },
+                { procedente: false, fecha: "02-12-2026 · 18:02:41 hrs", tipo: "Broma de niños", direccion: "Calle Hidalgo 18, Col. Periodistas, Pachuca de Soto, Hgo. C.P. 42060" },
+                { procedente: true, fecha: "28-11-2026 · 09:41:12 hrs", folio: "FOLIO2600001098", tipo: "Accidente de vehículo con lesionados", prioridad: "alta", direccion: "Blvd. Felipe Ángeles 1205, Col. Venta Prieta, Pachuca de Soto, Hgo. C.P. 42083" },
+                { procedente: true, fecha: "15-11-2026 · 21:30:55 hrs", folio: "FOLIO2600000977", tipo: "Violencia familiar", prioridad: "media", direccion: "Av. Juárez 42, Col. Centro, Tulancingo, Hgo. C.P. 43600" },
+                { procedente: true, fecha: "09-11-2026 · 16:20:37 hrs", folio: "FOLIO2600000854", tipo: "Robo a casa habitación", prioridad: "media", direccion: "Calle Allende 27, Col. Morelos, Tulancingo, Hgo. C.P. 43620" }
+            ]
+        },
+        // Totales = procedentes + no procedentes, así que solo se guardan estos dos.
+        contadoresIniciales: { procedentes: 4, noProcedentes: 1 }
+    }
+};
+
+/**
+ * Acceso seguro al almacenamiento del navegador.
+ * Algunos visores (previsualizaciones, páginas abiertas con file://, modo privado) bloquean
+ * localStorage y lanzan SecurityError al tocarlo: sin esta capa se detendría todo el script.
+ * Si está bloqueado la maqueta funciona igual, pero guarda los valores solo en memoria
+ * (se pierden al recargar).
+ */
+(function (F7) {
+    "use strict";
+
+    var memoria = {};
+    var disponible = true;
+
+    try {
+        localStorage.setItem("f7-maqueta:prueba", "1");
+        localStorage.removeItem("f7-maqueta:prueba");
+    } catch (error) {
+        disponible = false;
+    }
+
+    F7.almacen = {
+        disponible: disponible,
+
+        leer: function (clave) {
+            if (disponible) {
+                try {
+                    return localStorage.getItem(clave);
+                } catch (error) {
+                    // Se usa la memoria.
+                }
+            }
+            return Object.prototype.hasOwnProperty.call(memoria, clave) ? memoria[clave] : null;
+        },
+
+        escribir: function (clave, valor) {
+            memoria[clave] = String(valor);
+            if (disponible) {
+                try {
+                    localStorage.setItem(clave, String(valor));
+                } catch (error) {
+                    // Se queda solo en memoria.
+                }
+            }
+        },
+
+        // Borra todas las claves que empiezan con el prefijo.
+        borrarPrefijo: function (prefijo) {
+            Object.keys(memoria).forEach(function (clave) {
+                if (clave.indexOf(prefijo) === 0) delete memoria[clave];
+            });
+            if (!disponible) return;
+            try {
+                Object.keys(localStorage)
+                    .filter(function (clave) { return clave.indexOf(prefijo) === 0; })
+                    .forEach(function (clave) { localStorage.removeItem(clave); });
+            } catch (error) {
+                // Nada que borrar.
+            }
+        }
+    };
+})(window.F7);

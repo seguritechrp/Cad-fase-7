@@ -1,0 +1,45 @@
+/**
+ * Capa CAD — componentes con vocabulario del CAD sobre Saimon Design System.
+ *
+ * Se carga DESPUÉS de foundation/components.css. Alias de dominio de .status:
+ * mismo color que su variante semántica de la base. En pantallas nuevas
+ * preferir el nombre semántico (.status--success, etc.); estos alias existen
+ * para que el lenguaje de despacho (estados de unidad) se lea en el marcado.
+ * Ver cad/README.md.
+ */
+
+/* Por planear = warning */
+.status--por-planear {
+    background: rgba(var(--accent-orange-rgb), 0.18);
+    color: var(--text-warning);
+}
+
+/* Planeada = info */
+.status--planeada {
+    background: rgba(var(--accent-blue-rgb), 0.18);
+    color: var(--status-info-text);
+}
+
+/* Programada = accent */
+.status--programada {
+    background: rgba(var(--accent-purple-rgb), 0.18);
+    color: var(--status-accent-text);
+}
+
+/* En jornada = success */
+.status--en-jornada {
+    background: rgba(var(--accent-green-rgb), 0.18);
+    color: var(--text-success);
+}
+
+/* No disponible = danger */
+.status--no-disponible {
+    background: rgba(var(--accent-red-rgb), 0.18);
+    color: var(--text-danger);
+}
+
+/* En servicio = info-alt */
+.status--en-servicio {
+    background: rgba(var(--accent-blue-rgb), 0.2);
+    color: var(--status-info-alt-text);
+}

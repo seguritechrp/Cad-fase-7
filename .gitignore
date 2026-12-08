@@ -1,0 +1,13 @@
+# --- agents: credentials never go in the repo ---
+*service-account*.json
+*serviceaccount*.json
+*-credentials.json
+credentials.json
+gcp-key*.json
+gcloud-key*.json
+client_secret*.json
+*.pem
+*.p12
+.env
+.env.*
+!.env.example

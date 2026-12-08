@@ -1,0 +1,3 @@
+.cache/
+knowledge/*
+!knowledge/README.md

@@ -1,0 +1,53 @@
+/**
+ * Capa CAD — tokens propios del CAD sobre Saimon Design System.
+ *
+ * Se carga DESPUÉS de foundation/tokens.css. Contiene solo lo que pertenece a
+ * pantallas o módulos del CAD; un producto que no es CAD no la necesita.
+ * Valores movidos tal cual desde la base 1.0.2 (Fase 2): no cambia nada visible.
+ * Ver cad/README.md.
+ */
+
+:root {
+    /* —— Z-index: alias de módulos del CAD ——
+       Conservan el apilamiento actual de producto (cinco cifras). Pantallas nuevas
+       usan las capas de la base (--z-base … --z-popover). Migración: backlog D-07. */
+    --z-modal-overlay: 9999;
+    --z-incident-picker: 10000;
+    --z-user-drawer: 10040;
+    --z-detail-backdrop: 10042;
+    --z-session-modal: 10050;
+    --z-accion-incidente: 10058;
+    --z-hu22-map-pop: 10060;
+    --z-asociar-incidentes: 10070;
+    --z-skip-link: 11000;
+    --z-folio-assoc: 12000;
+
+    /* —— Login CAD (frame Figma) —— */
+    --login-input-surface: #212f48;
+    --login-input-border: #aab7d4;
+    --login-input-border-strong: #7f92be;
+    --login-tab-active-bg: #2a4a93;
+    --login-tab-accent: #3867fc;
+    --login-required-star: #e74c3c;
+    --login-card-radius: 1rem;
+    --login-card-shadow: 0 0.0625rem 0.1875rem rgba(10, 13, 18, 0.1), 0 0.0625rem 0.125rem rgba(10, 13, 18, 0.06);
+}
+
+/* —— Login CAD en tema claro (D-19) ——
+   La tarjeta de login es oscura también en tema claro (style.css le fija los textos
+   del oscuro). Conserva los acentos del oscuro: los de claro (D-19) son para fondo
+   claro y sobre la tarjeta perderían contraste. */
+[data-theme="light"] .login-card {
+    --btn-gradient: linear-gradient(180deg, #4f8cf8 0%, #2d68f8 100%);
+    --accent-blue: #2d68f8;
+    --accent-blue-hover: #1e52d3;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-orange: #f59e0b;
+    --accent-purple: #a855f7;
+    --accent-blue-rgb: 45, 104, 248;
+    --accent-green-rgb: 16, 185, 129;
+    --accent-red-rgb: 239, 68, 68;
+    --accent-orange-rgb: 245, 158, 11;
+    --accent-purple-rgb: 168, 85, 247;
+}

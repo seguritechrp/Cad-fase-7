@@ -1,0 +1,2489 @@
+/**
+ * CAD SAIMON Fase 7 — tokens propios (--f7-*) y estilos de la maqueta
+ * "Llamada flotante y paneles dimensionables".
+ *
+ * Extiende Saimon Design System 2.2.0 (vendor/saimon-design-system/).
+ * Solo var(--token): los valores literales viven únicamente en la definición
+ * de los tokens --f7-* de este bloque. Ver design-system/MASTER.md y
+ * design-system/pages/llamada-flotante.md.
+ */
+
+/* —— Tokens —— */
+
+:root {
+    /* MASTER.md: indicadores en tiempo real (cronómetro, voz del llamante) */
+    --f7-accent-cyan: #22d3ee;
+    --f7-accent-cyan-rgb: 34, 211, 238;
+
+    /* Pantalla: paneles y divisor (pages/llamada-flotante.md) */
+    --f7-panel-listado-min: 15.125rem;   /* 242 */
+    --f7-panel-listado-max: 26.25rem;    /* 420 */
+    --f7-panel-captura-min: 27.6875rem;  /* 443 */
+    --f7-panel-captura-max: 40rem;       /* 640 */
+    --f7-divisor-width: 0.75rem;         /* 12 */
+    --f7-divisor-linea: 0.125rem;        /* 2: línea del divisor (Figma 377:98361) */
+    --f7-divisor-asa-h: 2.5rem;          /* 40: alto del asa */
+
+    /* Tabla del listado (Figma 377:98205): reparto del ancho entre columnas, suma 100% */
+    --f7-tabla-col-folio: 18%;
+    --f7-tabla-col-incidente: 22%;
+    --f7-tabla-col-llamante: 20%;
+    --f7-tabla-col-direccion: 23%;
+    --f7-tabla-col-fecha: 17%;
+
+    /* Pantalla: listado y captura (Figma 377:102811 y 377:105549) */
+    --f7-listado-icono: 1.625rem;        /* 26: ícono de categoría del incidente */
+    --f7-listado-contador-icono: 1.25rem; /* 20: círculo de los contadores */
+    --f7-captura-barra-width: 3.5rem;    /* 56: barra lateral de funciones */
+    --f7-captura-barra-btn: 2rem;        /* 32: botón de la barra lateral */
+    --f7-corporacion-size: 2rem;         /* 32: botón de corporación (Figma 377:105669) */
+    --f7-corporacion-logo: 1.5rem;       /* 24: logotipo dentro del botón */
+    /* Los logotipos son a color sobre blanco en ambos temas */
+    --f7-corporacion-fondo: #ffffff;
+    /* Color base del mapa del Figma (se ve igual en ambos temas) */
+    --f7-mapa-fondo: #e8e8e8;
+    /* Franja superior del iframe de Google que queda fuera de vista: oculta su enlace "Abrir en Maps".
+       Solo se recorta arriba; el logotipo de Google y los términos de abajo siguen visibles. */
+    --f7-mapa-recorte-superior: 3rem;      /* 48 */
+
+    /* Componente de llamada (design-system/pages/llamada-flotante.md) */
+    --f7-llamada-width: 25rem;             /* 400 */
+    --f7-llamada-motivo-btn-w: 3rem;       /* 48: botón de no procedente */
+    --f7-llamada-motivo-btn-h: 2.125rem;   /* 34 */
+    --f7-llamada-avatar: 2.5rem;           /* 40 */
+    --f7-llamada-avatar-borde: 0.09375rem; /* 1.5px: borde del avatar en Figma */
+    --f7-llamada-scroll-alto: 15.625rem;   /* 250: alto del contenido con scroll */
+    --f7-llamada-punto: 0.625rem;          /* 10: punto de la línea de tiempo */
+    --f7-llamada-prioridad-w: 0.1875rem;   /* 3: barra de prioridad */
+    --f7-llamada-prioridad-h: 0.875rem;    /* 14 */
+    --f7-llamada-gap-fino: 0.1875rem;      /* 3: separación interna de la tarjeta del historial */
+    --f7-llamada-mensaje-gap: 0.125rem;    /* 2: separación entre hora y texto del mensaje */
+    --f7-llamada-mensaje-max: 18.75rem;    /* 300: ancho máximo del texto de un mensaje */
+    --f7-llamada-ventana-icono: 0.875rem;  /* 14: abrir en ventana independiente */
+    --f7-marcador-llamada: 5.5rem;         /* 88: círculo con teléfono del marcador (Figma 377:103267) */
+    --f7-marcador-geocerca: 27.5rem;       /* 440: diámetro de la geocerca radial (Figma 377:103233) */
+    --f7-marcador-acciones-w: 2.125rem;    /* 34: columna izquierda de íconos del pop-up ANI/ALI */
+    --f7-marcador-crear-w: 8.5rem;         /* 136: botón "Crear incidente" del pop-up ANI/ALI */
+    --f7-marcador-y: 58%;                  /* altura del marcador en el mapa: 599 de 1028 en Figma */
+    --f7-marcador-popup-max: 18rem;        /* 288: ancho máximo del bloque central del pop-up ANI/ALI */
+    --f7-marcador-flecha: 1rem;            /* 16: lado del rombo que apunta al marcador */
+    --f7-llamada-avatar-compacto: 2rem;    /* 32: avatar de la llamada integrada en la captura */
+    --f7-llamada-scroll-alto-compacto: 12.5rem; /* 200: contenido con scroll de la llamada integrada */
+
+    /* Folio seleccionado (HU07 · 02, Figma 228:101962 y 208:91094) */
+    --f7-listado-indicador: 0.25rem;       /* 4: barra azul del folio seleccionado en el listado */
+    --f7-folio-resumen-width: 22.3125rem;  /* 357: tarjeta resumen del folio */
+    --f7-folio-franja: 0.25rem;            /* 4: franja del color de la prioridad en la tarjeta */
+    --f7-folio-icono: 1.875rem;            /* 30: ícono de origen de la emergencia */
+    --f7-folio-btn: 1.5rem;                /* 24: área de toque de los íconos de la tarjeta */
+    --f7-folio-barra: 2rem;                /* 32: barra de acciones de la derecha */
+    --f7-folio-marcador: 2.125rem;         /* 34: círculo del marcador del folio */
+    --f7-folio-halo-1: 0.625rem;           /* 10: primer aro del marcador (54 de diámetro) */
+    --f7-folio-halo-2: 1rem;               /* 16: segundo aro del marcador (66 de diámetro) */
+
+    /* Vista previa del folio (fila 06 · 02, Figma 24:7595) */
+    --f7-vista-previa-width: 24.1875rem;   /* 387: columna del Resumen de incidente */
+    --f7-vista-seguimiento-alto: 21.5rem;  /* 344: alto de la lista de seguimiento con scroll */
+    --f7-captura-asa: 1.5rem;              /* 24: área del asa para reordenar las secciones de la captura */
+    --f7-captura-destino-alto: 2.75rem;    /* 44: alto del espacio "Soltar aquí" mientras se arrastra una sección */
+
+    /* La base escribe 1px literal en sus componentes y no tiene token de grosor de borde */
+    --f7-border-width: 1px;
+}
+
+[data-theme="light"] {
+    /* Antes #0e7490: sobre el tinte del cronómetro daba 4.28; este da 4.61 (≥ 4.5) */
+    --f7-accent-cyan: #0d6e8a;
+    --f7-accent-cyan-rgb: 13, 110, 138;
+}
+
+/* —— Documento —— */
+
+html,
+body {
+    height: 100%;
+}
+
+/* La barra de la demo va arriba y el layout ocupa lo que queda */
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* —— Layout de tres zonas ——
+   El mapa es el fondo de todo el layout: la captura flota sobre él con margen. */
+
+.layout {
+    --f7-listado-ancho: var(--f7-panel-listado-min);
+    --f7-captura-ancho: var(--f7-panel-captura-min);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--f7-listado-ancho) minmax(0, 1fr);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg-gradient);
+}
+
+/* Captura abierta ("Crear incidente"): aparece la tercera columna */
+.layout--captura {
+    grid-template-columns:
+        var(--f7-listado-ancho)
+        minmax(0, 1fr)
+        calc(var(--f7-captura-ancho) + 2 * var(--spacing-sm));
+}
+
+/* Vista previa abierta (doble clic en un folio): columna entre el listado y el mapa */
+.layout--vista {
+    grid-template-columns:
+        var(--f7-listado-ancho)
+        calc(var(--f7-vista-previa-width) + 2 * var(--spacing-sm))
+        minmax(0, 1fr);
+}
+
+.layout--vista.layout--captura {
+    grid-template-columns:
+        var(--f7-listado-ancho)
+        calc(var(--f7-vista-previa-width) + 2 * var(--spacing-sm))
+        minmax(0, 1fr)
+        calc(var(--f7-captura-ancho) + 2 * var(--spacing-sm));
+}
+
+/* Los estilos de los componentes fijan display: el atributo hidden debe ganar */
+.divider[hidden],
+.capture[hidden],
+.llamada-float[hidden],
+.llamada-integrada[hidden],
+.llamada-marcador[hidden],
+.folio-resumen[hidden],
+.folio-marcador[hidden],
+.vista-previa[hidden] {
+    display: none;
+}
+
+.layout.is-resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* Zona central: el mapa de Google ocupa todo y encima flotan la llamada y su marcador */
+.map {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    /* Color que se ve mientras carga el mapa de Google */
+    background-color: var(--f7-mapa-fondo);
+}
+
+/* Mapa de Google Maps incrustado: ocupa toda la zona central, debajo de la llamada flotante */
+.map__frame {
+    position: absolute;
+    top: calc(-1 * var(--f7-mapa-recorte-superior));
+    left: 0;
+    display: block;
+    width: 100%;
+    height: calc(100% + var(--f7-mapa-recorte-superior));
+    border: 0;
+}
+
+/* Mientras se arrastra un divisor el iframe (otro origen) no debe tragarse los eventos del puntero */
+.layout.is-resizing .map__frame {
+    pointer-events: none;
+}
+
+/* —— Divisor dimensionable (candidato) —— */
+
+.divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-divisor-width);
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--f7-divisor-linea);
+    background: var(--border-color-light);
+    transform: translateX(-50%);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.divider:focus {
+    outline: none;
+}
+
+.divider__handle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--f7-divisor-asa-h);
+    font-size: var(--font-size-2xs);
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: var(--f7-border-width) solid var(--border-color-light);
+    border-radius: var(--border-radius-sm);
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.divider.is-dragging::before,
+.divider:focus-visible::before {
+    background: var(--accent-blue);
+}
+
+.divider.is-dragging .divider__handle,
+.divider:focus-visible .divider__handle {
+    color: var(--text-on-accent);
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.divider:focus-visible .divider__handle {
+    box-shadow: var(--focus-ring);
+}
+
+.divider--list {
+    left: calc(var(--f7-listado-ancho) - var(--f7-divisor-width) / 2);
+}
+
+.divider--capture {
+    top: var(--spacing-sm);
+    bottom: var(--spacing-sm);
+    right: calc(var(--f7-captura-ancho) + var(--spacing-sm) - var(--f7-divisor-width) / 2);
+}
+
+/* —— Input con ícono (candidato) —— */
+
+.input-with-icon {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.input-with-icon .input {
+    padding-left: var(--spacing-lg);
+}
+
+.input-with-icon:has(.input-with-icon__icon--end) .input {
+    padding-right: var(--spacing-lg);
+}
+
+.input-with-icon__icon {
+    position: absolute;
+    top: 50%;
+    left: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.input-with-icon__icon--end {
+    left: auto;
+    right: var(--spacing-sm);
+}
+
+/* —— Input con contador de caracteres dentro (candidato) —— */
+
+.input-with-counter {
+    position: relative;
+}
+
+.input-with-counter .input {
+    padding-right: calc(var(--spacing-xl) + var(--spacing-md));
+}
+
+.input-with-counter__count {
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-md);
+    font-size: var(--font-size-2xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.input-with-counter--area .input {
+    display: block;
+    padding-right: var(--spacing-md);
+    padding-bottom: var(--spacing-lg);
+}
+
+.input-with-counter--area .input-with-counter__count {
+    top: auto;
+    bottom: var(--spacing-sm);
+    font-style: italic;
+    transform: none;
+}
+
+/* —— Listado de incidentes —— */
+
+.incident-list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--bg-input);
+}
+
+.incident-list__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+}
+
+.incident-list__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--text-primary);
+}
+
+.incident-list__counters {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.incident-list__counter {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-md);
+}
+
+.incident-list__counter-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-listado-contador-icono);
+    height: var(--f7-listado-contador-icono);
+    font-size: var(--font-size-2xs);
+    color: var(--bg-main);
+    border-radius: var(--radius-circle);
+}
+
+.incident-list__counter-icon--question {
+    background: var(--accent-orange);
+}
+
+.incident-list__counter-icon--hand {
+    background: var(--f7-accent-cyan);
+}
+
+.incident-list__counter-icon--closed {
+    background: var(--text-muted);
+}
+
+.incident-list__mine {
+    flex-direction: row-reverse;
+    align-self: flex-end;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.incident-list__columns {
+    display: flex;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    color: var(--text-primary);
+    background: var(--bg-header);
+}
+
+.incident-list__column {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.incident-list__column i {
+    color: var(--text-secondary);
+}
+
+.incident-list__items {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.incident-list__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--bg-header);
+}
+
+.incident-list__per-page {
+    width: auto;
+}
+
+.incident-list__pages {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.incident-list__page {
+    min-width: var(--spacing-xl);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    color: var(--text-primary);
+}
+
+/* —— Listado ancho: tarjetas ↔ tabla (Figma 377:98205 y 377:105450) ——
+   El cuerpo mide el ancho del panel. En angosto se ven las tarjetas; desde 25rem (400 px) la tabla.
+   Las dos vistas se pintan con los mismos datos y solo se muestra una. */
+
+.incident-list__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    container-type: inline-size;
+}
+
+/* .table-wrap de la base, sin marco: el panel ya lo tiene */
+.incident-list__table {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+@container (min-width: 25rem) {
+    .incident-list__columns,
+    .incident-list__items {
+        display: none;
+    }
+
+    .incident-list__table {
+        display: block;
+    }
+}
+
+.incident-table {
+    table-layout: fixed;
+    font-size: var(--font-size-2xs);
+    line-height: var(--line-height-tight);
+}
+
+.incident-table__col--folio {
+    width: var(--f7-tabla-col-folio);
+}
+
+.incident-table__col--incidente {
+    width: var(--f7-tabla-col-incidente);
+}
+
+.incident-table__col--llamante {
+    width: var(--f7-tabla-col-llamante);
+}
+
+.incident-table__col--direccion {
+    width: var(--f7-tabla-col-direccion);
+}
+
+.incident-table__col--fecha {
+    width: var(--f7-tabla-col-fecha);
+}
+
+/* Encabezado como en Figma: texto normal, no en mayúsculas ni en gris */
+.incident-list__table .incident-table thead th {
+    padding-top: calc(var(--spacing-xs) * 1.5);
+    padding-bottom: calc(var(--spacing-xs) * 1.5);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text-primary);
+    background: var(--bg-panel-light);
+    border-bottom: 0;
+}
+
+.incident-table thead th i {
+    margin-left: var(--spacing-xs);
+    color: var(--text-secondary);
+}
+
+/* Como en Figma, el margen de 8 px es el de la fila: entre columnas solo queda un respiro pequeño */
+.incident-list__table .incident-table th,
+.incident-list__table .incident-table td {
+    padding-right: var(--spacing-xs);
+    padding-left: var(--spacing-xs);
+}
+
+.incident-list__table .incident-table th:first-child,
+.incident-list__table .incident-table td:first-child {
+    padding-left: var(--spacing-sm);
+}
+
+.incident-list__table .incident-table th:last-child,
+.incident-list__table .incident-table td:last-child {
+    padding-right: var(--spacing-sm);
+}
+
+.incident-list__table .incident-table tbody td {
+    padding-top: calc(var(--spacing-sm) + var(--spacing-xs) / 2);
+    padding-bottom: calc(var(--spacing-sm) + var(--spacing-xs) / 2);
+    overflow: hidden;
+    font-size: var(--font-size-2xs);
+    line-height: var(--line-height-normal);
+    vertical-align: top;
+}
+
+.incident-list__table .incident-table tbody tr:hover {
+    background: var(--border-color);
+}
+
+/* El folio es un botón (así el teclado llega a la fila); se ve como texto */
+.incident-table__folio {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--font-weight-semibold);
+    line-height: inherit;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.incident-table__folio:focus,
+.incident-card__folio:focus {
+    outline: none;
+}
+
+.incident-table__folio:focus-visible,
+.incident-card__folio:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.incident-table__folio--alta {
+    color: var(--text-danger);
+}
+
+.incident-table__folio--media {
+    color: var(--text-warning);
+}
+
+.incident-table__folio--baja {
+    color: var(--text-success);
+}
+
+.incident-table__tipo {
+    font-weight: var(--font-weight-bold);
+}
+
+/* Texto truncado: una o dos líneas con puntos suspensivos */
+.incident-table__una-linea {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.incident-table__dos-lineas {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+}
+
+.incident-table__llamante,
+.incident-table__fecha {
+    color: var(--text-secondary);
+}
+
+.incident-table__fecha {
+    display: block;
+}
+
+/* —— Tarjeta de incidente del listado (candidato: tarjeta de incidente) —— */
+
+.incident-card {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-xs) / 2);
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+    color: var(--text-primary);
+    border-bottom: var(--f7-border-width) solid var(--border-color);
+}
+
+.incident-card__head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.incident-card__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-listado-icono);
+    height: var(--f7-listado-icono);
+    font-size: var(--font-size-sm);
+    color: var(--bg-main);
+    background: var(--text-primary);
+    border-radius: var(--radius-circle);
+}
+
+.incident-card__icon--acronym {
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-on-accent);
+    background: var(--accent-blue);
+}
+
+.incident-card__title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.incident-card__folio {
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--font-weight-semibold);
+    line-height: inherit;
+    text-align: left;
+}
+
+.incident-card__folio--alta {
+    color: var(--text-danger);
+}
+
+.incident-card__folio--media {
+    color: var(--text-warning);
+}
+
+.incident-card__folio--baja {
+    color: var(--text-success);
+}
+
+.incident-card__type {
+    font-weight: var(--font-weight-bold);
+}
+
+.incident-card__caller strong {
+    font-weight: var(--font-weight-bold);
+}
+
+.incident-card__address {
+    font-weight: var(--font-weight-medium);
+}
+
+.incident-card__date {
+    font-weight: var(--font-weight-semibold);
+    text-align: right;
+}
+
+/* Folio seleccionado (Figma 228:102065 y 228:102066): fondo azul tenue y barra azul a la izquierda,
+   igual en tarjetas y en tabla. El folio del botón lleva aria-current. */
+.incident-card[data-folio],
+.incident-table tbody tr[data-folio] {
+    cursor: pointer;
+    /* El doble clic abre la vista previa: que no seleccione la palabra que está debajo */
+    user-select: none;
+}
+
+.incident-card:hover {
+    background: var(--border-color);
+}
+
+.incident-card.is-selected {
+    background: rgba(var(--accent-blue-rgb), 0.18);
+    box-shadow: inset var(--f7-listado-indicador) 0 0 var(--accent-blue);
+}
+
+.incident-list__table .incident-table tbody tr.is-selected {
+    background: rgba(var(--accent-blue-rgb), 0.18);
+}
+
+.incident-list__table .incident-table tbody tr.is-selected td:first-child {
+    box-shadow: inset var(--f7-listado-indicador) 0 0 var(--accent-blue);
+}
+
+/* —— Captura rápida (panel flotante a la derecha) —— */
+
+.capture {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    margin: var(--spacing-sm);
+    overflow: hidden;
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.capture__rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    width: var(--f7-captura-barra-width);
+    padding: var(--spacing-md) 0;
+    overflow-y: auto;
+    background: var(--bg-main);
+    border-right: var(--f7-border-width) solid var(--border-color);
+}
+
+.capture__rail-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.capture__rail-group + .capture__rail-group {
+    padding-top: var(--spacing-md);
+    border-top: var(--f7-border-width) solid var(--border-color);
+}
+
+.capture__rail-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-captura-barra-btn);
+    height: var(--f7-captura-barra-btn);
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.capture__rail-btn:hover:not([aria-current="true"]) {
+    background: rgba(var(--accent-blue-rgb), 0.12);
+}
+
+.capture__rail-btn[aria-current="true"] {
+    color: var(--text-on-accent);
+    background: var(--accent-blue);
+}
+
+.capture__rail-btn:focus {
+    outline: none;
+}
+
+.capture__rail-btn:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+.capture__rail-btn--record i {
+    color: var(--accent-red);
+}
+
+.capture__rail-btn--text {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+}
+
+.capture__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    padding: var(--spacing-md) var(--spacing-sm);
+    overflow-y: auto;
+}
+
+.capture__title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+}
+
+.capture__title i {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* Recibe el foco por código al abrir la captura: mismo anillo que el resto, sin el contorno del navegador */
+.capture__title:focus {
+    outline: none;
+}
+
+.capture__title:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.capture__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.capture__inline-field {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.capture__inline-field .field__label {
+    flex: none;
+}
+
+/* Usuario creador y "Restablecer orden", alineados a la derecha, pegados a la fecha de los hechos */
+.capture__orden {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-xs);
+    margin-top: calc(-1 * var(--spacing-sm));
+}
+
+.capture__operator {
+    font-size: var(--font-size-xs);
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* Texto solo para lectores de pantalla (instrucciones y avisos de estado) */
+.f7-solo-lectores {
+    position: absolute;
+    width: var(--f7-border-width);
+    height: var(--f7-border-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* —— Secciones reordenables de la captura (HU08, Figma 228:102111) —— */
+
+.capture__secciones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.capture__secciones.is-reordenando {
+    user-select: none;
+}
+
+.capture-seccion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: var(--f7-border-width) solid var(--border-color);
+}
+
+.capture-seccion__cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.capture-seccion__titulo {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.capture-seccion__asa {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-captura-asa);
+    height: var(--f7-captura-asa);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    border-radius: var(--border-radius-sm);
+    cursor: grab;
+    touch-action: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.capture-seccion__asa:hover {
+    color: var(--text-primary);
+    background: rgba(var(--accent-blue-rgb), 0.12);
+}
+
+.capture-seccion__asa:focus {
+    outline: none;
+}
+
+.capture-seccion__asa:focus-visible {
+    color: var(--text-primary);
+    box-shadow: var(--focus-ring);
+}
+
+/* Sección levantada: sigue al puntero (posición en --f7-arrastre-*) y muestra solo su encabezado */
+.capture-seccion.is-arrastrando {
+    position: fixed;
+    top: var(--f7-arrastre-y);
+    left: var(--f7-arrastre-x);
+    z-index: var(--z-popover);
+    box-sizing: border-box;
+    width: var(--f7-arrastre-ancho);
+    padding: var(--spacing-sm);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--accent-blue);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    pointer-events: none;
+}
+
+.capture-seccion.is-arrastrando .capture-seccion__cuerpo {
+    display: none;
+}
+
+.capture-seccion.is-arrastrando .capture-seccion__asa {
+    color: var(--text-primary);
+    cursor: grabbing;
+}
+
+/* Dónde va a caer la sección (el texto "Soltar aquí" va aparte: no depende solo del color) */
+.capture-seccion__destino {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--f7-captura-destino-alto);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    background: rgba(var(--accent-blue-rgb), 0.12);
+    border: var(--f7-border-width) dashed var(--accent-blue);
+    border-radius: var(--border-radius-md);
+}
+
+.capture__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+}
+
+/* Panel de las tabs de dirección: mismo ritmo vertical que el resto del formulario */
+.capture__tabpanel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* —— Corporaciones asignables (botones con logotipo) —— */
+
+.corporation-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    list-style: none;
+}
+
+.corporation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--f7-corporacion-size);
+    height: var(--f7-corporacion-size);
+    padding: 0;
+    background: var(--f7-corporacion-fondo);
+    border: var(--f7-border-width) solid var(--status-info-text);
+    border-radius: var(--radius-circle);
+    opacity: 0.35;
+    cursor: pointer;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.corporation:hover {
+    opacity: 0.7;
+}
+
+.corporation[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--accent-blue);
+}
+
+.corporation:focus {
+    outline: none;
+}
+
+.corporation:focus-visible {
+    opacity: 1;
+    box-shadow: var(--focus-ring);
+}
+
+.corporation__logo {
+    width: var(--f7-corporacion-logo);
+    height: var(--f7-corporacion-logo);
+    object-fit: contain;
+}
+
+/* —— Encabezado del folio en la captura (candidato: tarjeta de incidente) ——
+   En Figma es azul sólido fuera de tokens; aquí tinte de --accent-blue para que
+   funcione en ambos temas. */
+
+.folio-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background: rgba(var(--accent-blue-rgb), 0.16);
+    border: var(--f7-border-width) solid rgba(var(--accent-blue-rgb), 0.35);
+    border-radius: var(--border-radius-sm);
+}
+
+.folio-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.folio-card__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.folio-card__folio {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+}
+
+.folio-card__coords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.folio-card__meta {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+/* —— Folio seleccionado: tarjeta resumen y marcador en el mapa ——
+   El color de la prioridad (alta, media, baja) lo comparten la franja de la tarjeta, el folio y el
+   marcador. Siempre va acompañado de texto (el folio) o de ícono, nunca solo color. */
+
+.folio-resumen,
+.folio-marcador,
+.vista-previa {
+    --f7-folio-color: var(--accent-green);
+    --f7-folio-color-rgb: var(--accent-green-rgb);
+    --f7-folio-texto: var(--text-success);
+}
+
+.folio-resumen--media,
+.folio-marcador--media,
+.vista-previa--media {
+    --f7-folio-color: var(--accent-orange);
+    --f7-folio-color-rgb: var(--accent-orange-rgb);
+    --f7-folio-texto: var(--text-warning);
+}
+
+.folio-resumen--alta,
+.folio-marcador--alta,
+.vista-previa--alta {
+    --f7-folio-color: var(--accent-red);
+    --f7-folio-color-rgb: var(--accent-red-rgb);
+    --f7-folio-texto: var(--text-danger);
+}
+
+/* Tarjeta resumen del folio (Figma 208:91094): junto al listado, sobre el mapa, sin bloquearlo */
+
+.folio-resumen {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    z-index: var(--z-overlay);
+    box-sizing: border-box;
+    display: flex;
+    width: var(--f7-folio-resumen-width);
+    max-width: calc(100% - 2 * var(--spacing-sm));
+    overflow: hidden;
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-left: var(--f7-folio-franja) solid var(--f7-folio-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.folio-resumen__contenido {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.folio-resumen__encabezado {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.folio-resumen__icono {
+    width: var(--f7-folio-icono);
+    height: var(--f7-folio-icono);
+    font-size: var(--font-size-lg);
+}
+
+.folio-resumen__icono.incident-card__icon--acronym {
+    font-size: var(--font-size-xs);
+}
+
+.folio-resumen__datos {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: calc(var(--spacing-xs) / 2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.folio-resumen__folio {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--f7-folio-texto);
+}
+
+.folio-resumen__tipo {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+.folio-resumen__llamante {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+}
+
+.folio-resumen__llamante strong {
+    font-weight: var(--font-weight-bold);
+}
+
+.folio-resumen__acciones {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-xs);
+}
+
+.folio-resumen__iconos {
+    display: flex;
+    align-items: center;
+}
+
+.folio-resumen__icono-btn,
+.folio-resumen__barra-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-folio-btn);
+    height: var(--f7-folio-btn);
+    padding: 0;
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.folio-resumen__icono-btn:hover:not(:disabled),
+.folio-resumen__barra-btn:hover:not(:disabled) {
+    background: rgba(var(--accent-blue-rgb), 0.2);
+}
+
+.folio-resumen__icono-btn:focus,
+.folio-resumen__barra-btn:focus {
+    outline: none;
+}
+
+.folio-resumen__icono-btn:focus-visible,
+.folio-resumen__barra-btn:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+.folio-resumen__barra-btn:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.folio-resumen__cronometro {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-normal);
+    color: var(--status-info-text);
+    background: rgba(var(--accent-blue-rgb), 0.18);
+    border-radius: var(--radius-pill);
+}
+
+.folio-resumen__origen {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+}
+
+.folio-resumen__separador {
+    height: var(--f7-border-width);
+    margin: 0;
+    background: var(--border-color);
+    border: 0;
+}
+
+.folio-resumen__detalle {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-xs) / 2);
+}
+
+.folio-resumen__linea {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+}
+
+.folio-resumen__coordenadas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing-xs) / 2) var(--spacing-md);
+}
+
+/* Barra de acciones del folio (Reactivar, Asociar incidentes, Asociar llamada) */
+.folio-resumen__barra {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    box-sizing: border-box;
+    width: var(--f7-folio-barra);
+    padding: var(--spacing-sm) 0;
+    background: rgba(var(--accent-blue-rgb), 0.16);
+    border-left: var(--f7-border-width) solid var(--border-color);
+}
+
+/* Marcador del folio en el mapa (Figma "Etiqueta folio en mapa" 228:102102): círculo del color de la
+   prioridad con aros y, encima, la etiqueta con el folio. No recibe el puntero: el mapa sigue usable. */
+
+.folio-marcador {
+    position: absolute;
+    top: var(--f7-folio-y);
+    left: var(--f7-folio-x);
+    z-index: var(--z-base);
+    width: var(--f7-folio-marcador);
+    height: var(--f7-folio-marcador);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.folio-marcador__punto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-size-lg);
+    color: var(--bg-main);
+    background: var(--f7-folio-color);
+    border-radius: var(--radius-circle);
+    box-shadow:
+        0 0 0 var(--f7-folio-halo-1) rgba(var(--f7-folio-color-rgb), 0.35),
+        0 0 0 var(--f7-folio-halo-2) rgba(var(--f7-folio-color-rgb), 0.18);
+}
+
+.folio-marcador__etiqueta {
+    position: absolute;
+    bottom: calc(100% + var(--f7-folio-halo-2) + var(--spacing-xs));
+    left: 50%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    color: var(--text-primary);
+    background: var(--bg-header-top);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(-50%);
+}
+
+/* —— Vista previa del folio: panel "Resumen de incidente" (Figma 24:7595) ——
+   Columna entre el listado y el mapa, con la misma superficie que la captura rápida. */
+
+.vista-previa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    margin: var(--spacing-sm);
+    overflow: hidden;
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.vista-previa__cabecera {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
+}
+
+.vista-previa__titulo {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+}
+
+.vista-previa__titulo:focus {
+    outline: none;
+}
+
+.vista-previa__titulo:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.vista-previa__acciones {
+    display: flex;
+    align-items: center;
+}
+
+.vista-previa__cuerpo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-height: 0;
+    padding: 0 var(--spacing-md) var(--spacing-md);
+    overflow-y: auto;
+    scrollbar-color: var(--border-color) var(--bg-panel);
+    scrollbar-width: thin;
+}
+
+/* Encabezado del folio: el bloque azul de la captura con la franja de la prioridad (--f7-folio-color) */
+.vista-previa__folio {
+    flex: none;
+    border-left: var(--f7-folio-franja) solid var(--f7-folio-color);
+}
+
+.vista-previa__folio .folio-card__meta {
+    color: var(--text-primary);
+}
+
+.vista-previa__etiquetas {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* Sobre el bloque del folio, el texto de los estatus del DS da 4.13:1 (advertencia, oscuro) y 4.02:1 (info, claro):
+   se usa --text-primary y el reloj conserva el color de la advertencia */
+.vista-previa__etiquetas .status {
+    color: var(--text-primary);
+}
+
+.vista-previa__cronometro {
+    gap: var(--spacing-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.vista-previa__cronometro > i {
+    color: var(--text-warning);
+}
+
+.vista-previa__tipo {
+    font-size: var(--font-size-sm);
+}
+
+.vista-previa__direccion {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
+}
+
+.vista-previa__hechos {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+}
+
+.vista-previa__hechos span:last-child {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Secciones plegables (<details>): Descripción, Asignado a, Seguimiento, Razonamiento, Incidentes asociados */
+.vista-previa__seccion {
+    flex: none;
+    padding-top: var(--spacing-sm);
+    border-top: var(--f7-border-width) solid var(--border-color);
+}
+
+.vista-previa__seccion-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    list-style: none;
+    cursor: pointer;
+}
+
+.vista-previa__seccion-titulo::-webkit-details-marker {
+    display: none;
+}
+
+.vista-previa__seccion-titulo:focus {
+    outline: none;
+}
+
+.vista-previa__seccion-titulo:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.vista-previa__chevron {
+    flex: none;
+    color: var(--text-secondary);
+}
+
+.vista-previa__seccion[open] > .vista-previa__seccion-titulo .vista-previa__chevron {
+    transform: rotate(180deg);
+}
+
+.vista-previa__seccion:not([open]) {
+    padding-bottom: var(--spacing-xs);
+}
+
+.vista-previa__seccion:not([open]) > .vista-previa__seccion-titulo {
+    padding-bottom: 0;
+}
+
+.vista-previa__texto {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-snug);
+}
+
+.vista-previa__vacio {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+/* Logotipos de las corporaciones: mismo círculo que en la captura, aquí solo informativo */
+.vista-previa__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    list-style: none;
+}
+
+.vista-previa__logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--f7-corporacion-size);
+    height: var(--f7-corporacion-size);
+    background: var(--f7-corporacion-fondo);
+    border: var(--f7-border-width) solid var(--accent-blue);
+    border-radius: var(--radius-circle);
+}
+
+/* Origen "Incidente generado": la llamada, sin logotipo de corporación */
+.vista-previa__logo--llamada {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    background: var(--bg-input);
+    border-color: var(--border-color);
+}
+
+/* Seguimiento: línea de tiempo con scroll propio (Figma 24:8180) */
+.vista-previa__desplazable {
+    max-height: var(--f7-vista-seguimiento-alto);
+    overflow-y: auto;
+    scrollbar-color: var(--border-color) var(--bg-panel);
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+}
+
+.vista-previa__desplazable:focus {
+    outline: none;
+}
+
+.vista-previa__desplazable:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.vista-previa__seguimiento {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+}
+
+.vista-previa__etapa {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-md);
+}
+
+/* Línea punteada que une cada etapa con la siguiente */
+.vista-previa__etapa:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--f7-corporacion-size) + var(--spacing-xs));
+    bottom: var(--spacing-xs);
+    left: calc(var(--f7-corporacion-size) / 2);
+    border-left: var(--f7-border-width) dotted var(--border-color-light);
+}
+
+.vista-previa__etapa-texto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.vista-previa__etapa-meta {
+    font-size: var(--font-size-2xs);
+    color: var(--text-secondary);
+}
+
+.vista-previa__etapa-estatus {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+}
+
+.vista-previa__lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+}
+
+.vista-previa__razon {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+/* Folio asociado: botón con el folio en el color de su prioridad y su tipo */
+.vista-previa__asociado {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    text-align: left;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.vista-previa__asociado:hover {
+    background: rgba(var(--accent-blue-rgb), 0.12);
+}
+
+.vista-previa__asociado:focus {
+    outline: none;
+}
+
+.vista-previa__asociado:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+.vista-previa__asociado-folio {
+    flex: none;
+    font-weight: var(--font-weight-semibold);
+}
+
+.vista-previa__asociado-folio--alta {
+    color: var(--text-danger);
+}
+
+.vista-previa__asociado-folio--media {
+    color: var(--text-warning);
+}
+
+.vista-previa__asociado-folio--baja {
+    color: var(--text-success);
+}
+
+/* —— Barra de la demo (fuera del sistema: solo para revisar la maqueta) —— */
+
+.demo-bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm) var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    background: var(--bg-header-top);
+    border-bottom: var(--f7-border-width) solid var(--border-color);
+}
+
+.demo-bar__titulo {
+    margin-right: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.demo-bar__etiqueta {
+    margin: 0;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+}
+
+.demo-bar__grupo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.demo-bar__tema {
+    font-size: var(--font-size-sm);
+}
+
+/* —— Componente de llamada flotante ——
+   Flota sobre el mapa sin bloquearlo. Arrastre (parte 4) y desplegable (parte 3)
+   se agregan sobre esta misma base. */
+
+.llamada-float {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: 50%;
+    z-index: var(--z-overlay);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    width: var(--f7-llamada-width);
+    max-width: calc(100% - 2 * var(--spacing-md));
+    padding: var(--spacing-md);
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(-50%);
+}
+
+.llamada-float--vacia {
+    gap: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Ya movida por el usuario: posición en px relativa al mapa (la escribe llamada.js) */
+.llamada-float--movida {
+    top: var(--f7-llamada-y);
+    left: var(--f7-llamada-x);
+    transform: none;
+}
+
+/* Zona para mover la llamada: ratón con arrastre, teclado con flechas */
+.llamada__asa {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.llamada__asa:focus {
+    outline: none;
+}
+
+.llamada__asa:focus-visible {
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--focus-ring);
+}
+
+.llamada-float.is-dragging,
+.llamada-float.is-dragging .llamada__asa {
+    cursor: grabbing;
+}
+
+/* Mientras se arrastra, el mapa de Google (otro origen) no debe tragarse los eventos del puntero */
+.map.is-arrastrando .map__frame {
+    pointer-events: none;
+}
+
+/* —— Marcador de la llamada en el mapa (Figma 377:103233, ajustes 7c · 1) ——
+   Geocerca con degradado radial, círculo con teléfono y, encima, el pop-up ANI/ALI completo
+   (columna de íconos a la izquierda, dirección al centro y "Crear incidente" a la derecha).
+   Solo el pop-up recibe el puntero: la geocerca y el punto dejan usar el mapa y ver los folios. */
+
+.llamada-marcador {
+    position: absolute;
+    top: var(--f7-marcador-y);
+    left: 50%;
+    z-index: var(--z-base);
+    width: var(--f7-marcador-llamada);
+    height: var(--f7-marcador-llamada);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.llamada-marcador__geocerca {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--f7-marcador-geocerca);
+    height: var(--f7-marcador-geocerca);
+    background: radial-gradient(
+        circle,
+        rgba(var(--accent-blue-rgb), 0.42) 0%,
+        rgba(var(--accent-blue-rgb), 0.18) 55%,
+        rgba(var(--accent-blue-rgb), 0.04) 100%
+    );
+    border: var(--f7-border-width) solid var(--accent-blue);
+    border-radius: var(--radius-circle);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.llamada-marcador__punto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-size-2xl);
+    color: var(--text-on-accent);
+    background: var(--accent-blue);
+    border-radius: var(--radius-circle);
+    box-shadow: var(--shadow-md);
+}
+
+.llamada-marcador__popup {
+    position: absolute;
+    bottom: calc(100% + var(--spacing-md));
+    left: 50%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-tight);
+    color: var(--text-primary);
+    background: var(--bg-panel);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    transform: translateX(-50%);
+    pointer-events: auto;
+}
+
+/* Rombo que apunta al marcador */
+.llamada-marcador__popup::after {
+    content: "";
+    position: absolute;
+    bottom: calc(var(--f7-marcador-flecha) / -2);
+    left: 50%;
+    width: var(--f7-marcador-flecha);
+    height: var(--f7-marcador-flecha);
+    background: var(--bg-panel);
+    border-right: var(--f7-border-width) solid var(--border-color);
+    border-bottom: var(--f7-border-width) solid var(--border-color);
+    transform: translateX(-50%) rotate(45deg);
+    pointer-events: none;
+}
+
+.llamada-marcador__acciones {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: var(--f7-marcador-acciones-w);
+    background: var(--accent-blue);
+    border-radius: var(--border-radius-md) 0 0 var(--border-radius-md);
+}
+
+.llamada-marcador__accion-wrap {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+}
+
+.llamada-marcador__accion-wrap:not(:first-child) {
+    border-top: var(--f7-border-width) solid var(--accent-blue-hover);
+}
+
+.llamada-marcador__accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-size-xs);
+    color: var(--text-on-accent);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.llamada-marcador__accion-wrap:first-child .llamada-marcador__accion {
+    border-radius: var(--border-radius-md) 0 0 0;
+}
+
+.llamada-marcador__accion-wrap:last-child .llamada-marcador__accion {
+    border-radius: 0 0 0 var(--border-radius-md);
+}
+
+.llamada-marcador__accion:hover {
+    background: var(--accent-blue-hover);
+}
+
+.llamada-marcador__accion:focus {
+    outline: none;
+}
+
+.llamada-marcador__accion:focus-visible {
+    position: relative;
+    z-index: var(--z-base);
+    box-shadow: var(--focus-ring);
+}
+
+.llamada-marcador__tooltip {
+    top: 50%;
+    right: calc(100% + var(--spacing-xs));
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%);
+}
+
+.llamada-marcador__accion-wrap:hover .llamada-marcador__tooltip,
+.llamada-marcador__accion-wrap:has(:focus-visible) .llamada-marcador__tooltip {
+    opacity: 1;
+}
+
+.llamada-marcador__centro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    max-width: var(--f7-marcador-popup-max);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.llamada-marcador__centro p {
+    margin: 0;
+}
+
+.llamada-marcador__etiqueta {
+    align-self: flex-end;
+    font-weight: var(--font-weight-bold);
+}
+
+.llamada-marcador__direccion {
+    font-weight: var(--font-weight-bold);
+}
+
+.llamada-marcador__coordenadas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.llamada-marcador__coordenadas strong {
+    font-weight: var(--font-weight-bold);
+}
+
+.llamada-marcador__crear {
+    flex: none;
+    min-width: var(--f7-marcador-crear-w);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 0;
+    border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+    white-space: nowrap;
+}
+
+/* Sin llamada: una sola fila */
+
+.llamada__vacia {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.llamada__vacia-asa {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-width: 0;
+}
+
+.llamada__vacia-icono {
+    font-size: var(--font-size-2xl);
+    color: var(--text-secondary);
+}
+
+.llamada__vacia-texto {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+}
+
+/* Datos de la llamada */
+
+.llamada__cabecera {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.llamada__avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--f7-llamada-avatar);
+    height: var(--f7-llamada-avatar);
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border: var(--f7-llamada-avatar-borde) solid var(--f7-accent-cyan);
+    border-radius: var(--radius-circle);
+}
+
+.llamada__avatar--entrante {
+    border-color: var(--accent-orange);
+}
+
+.llamada__datos {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.llamada__estado-texto,
+.llamada__fecha {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.llamada__numero {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+}
+
+.llamada__tiempo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.llamada__cronometro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--line-height-normal);
+    color: var(--f7-accent-cyan);
+    background: rgba(var(--f7-accent-cyan-rgb), 0.16);
+    border-radius: var(--radius-pill);
+}
+
+/* Aviso de lista negra: alerta compacta, texto en --text-warning */
+
+.alert--compact {
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.alert--compact .alert__icon {
+    margin-top: 0;
+}
+
+.alert--compact.alert--warning {
+    color: var(--text-warning);
+}
+
+/* No procedente */
+
+.llamada__bloque {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.llamada__seccion-titulo {
+    margin: 0;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.llamada__motivos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.llamada-motivo {
+    position: relative;
+    display: inline-flex;
+}
+
+.llamada__motivo {
+    width: var(--f7-llamada-motivo-btn-w);
+    height: var(--f7-llamada-motivo-btn-h);
+    padding: 0;
+    font-size: var(--font-size-2xl);
+}
+
+/* Tooltip de motivo: aparece con hover y con foco de teclado; no bloquea el clic */
+
+.llamada-tooltip {
+    position: absolute;
+    bottom: calc(100% + var(--spacing-xs));
+    left: 50%;
+    z-index: var(--z-popover);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    color: var(--text-primary);
+    background: var(--bg-header-top);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.llamada-motivo:hover .llamada-tooltip,
+.llamada-motivo:has(:focus-visible) .llamada-tooltip {
+    opacity: 1;
+}
+
+/* Contadores: .badge del sistema; Totales usa el tinte azul de la base */
+
+.llamada__contadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.llamada__contadores strong {
+    font-weight: var(--font-weight-bold);
+}
+
+.llamada__total {
+    color: var(--status-info-text);
+    background: rgba(var(--accent-blue-rgb), 0.18);
+}
+
+/* Desplegar: el historial y la transcripción llegan en la parte 3 */
+
+.llamada__desplegar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: var(--spacing-xs);
+    color: var(--text-secondary);
+    border-top: var(--f7-border-width) solid var(--border-color);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard);
+}
+
+/* Abierto: sin línea ni espacio arriba; es solo el chevron para contraer */
+.llamada__desplegar--abierto {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.llamada__desplegar:hover {
+    color: var(--text-primary);
+}
+
+.llamada__desplegar:focus {
+    outline: none;
+}
+
+.llamada__desplegar:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+/* —— Desplegable: pestañas del sistema en versión compacta (Figma 377:97671 y 377:97780) —— */
+
+.llamada__tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* La línea base va en la fila para que cruce también el ícono de ventana independiente */
+.llamada__tabs-fila {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    border-bottom: var(--f7-border-width) solid var(--border-color);
+}
+
+.llamada__tabs .tabs__list {
+    flex: 1 1 auto;
+    gap: var(--spacing-md);
+    min-width: 0;
+    box-shadow: none;
+}
+
+.llamada__tabs .tabs__tab {
+    padding: 0 0 var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    border-radius: 0;
+}
+
+.llamada__ventana {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: var(--f7-llamada-ventana-icono);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.llamada__ventana:hover {
+    color: var(--text-primary);
+}
+
+.llamada__ventana:focus {
+    outline: none;
+}
+
+.llamada__ventana:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+/* Contenido con scroll: alto fijo y barra delgada con los colores del tema */
+.llamada__panel {
+    height: var(--f7-llamada-scroll-alto);
+    padding-top: 0;
+    overflow-y: auto;
+    scrollbar-color: var(--border-color) var(--bg-input);
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+}
+
+/* Historial: línea de tiempo con una tarjeta por llamada */
+
+.llamada__linea {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+}
+
+.llamada__registro {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.llamada__punto {
+    flex: none;
+    width: var(--f7-llamada-punto);
+    height: var(--f7-llamada-punto);
+    border-radius: var(--radius-circle);
+}
+
+.llamada__punto--procedente {
+    background: var(--accent-blue);
+}
+
+.llamada__punto--no-procedente {
+    background: var(--border-color);
+}
+
+.llamada__tarjeta {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--f7-llamada-gap-fino);
+    min-width: 0;
+    padding: var(--spacing-sm);
+    background: var(--bg-input);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+}
+
+.llamada__tarjeta--procedente {
+    border-color: var(--accent-blue);
+}
+
+.llamada__tarjeta-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-2xs);
+    color: var(--text-secondary);
+}
+
+.llamada__tarjeta-estado {
+    font-weight: var(--font-weight-medium);
+}
+
+.llamada__tarjeta--procedente .llamada__tarjeta-estado {
+    color: var(--f7-accent-cyan);
+}
+
+.llamada__tarjeta-folio {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.llamada__tarjeta-tipo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+}
+
+.llamada__tarjeta-direccion {
+    margin: 0;
+    font-size: var(--font-size-2xs);
+    color: var(--text-secondary);
+}
+
+/* Barra de prioridad del tipo de incidente */
+.llamada__prioridad {
+    flex: none;
+    width: var(--f7-llamada-prioridad-w);
+    height: var(--f7-llamada-prioridad-h);
+    background: var(--text-secondary);
+}
+
+.llamada__prioridad--alta {
+    background: var(--accent-red);
+}
+
+.llamada__prioridad--media {
+    background: var(--accent-orange);
+}
+
+.llamada__prioridad--baja {
+    background: var(--accent-green);
+}
+
+/* Transcripción: el llamante a la izquierda en cian, el operador a la derecha */
+
+.llamada__mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.llamada__mensaje {
+    display: flex;
+    flex-direction: column;
+    gap: var(--f7-llamada-mensaje-gap);
+    align-items: flex-start;
+}
+
+.llamada__mensaje--operador {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.llamada__mensaje-meta {
+    margin: 0;
+    font-size: var(--font-size-2xs);
+    color: var(--text-secondary);
+}
+
+.llamada__mensaje-texto {
+    max-width: var(--f7-llamada-mensaje-max);
+    margin: 0;
+    font-size: var(--font-size-sm);
+}
+
+.llamada__mensaje--llamante .llamada__mensaje-texto {
+    font-weight: var(--font-weight-medium);
+    color: var(--f7-accent-cyan);
+}
+
+.llamada__mensaje--operador .llamada__mensaje-texto {
+    color: var(--text-primary);
+}
+
+/* —— Llamada integrada en la captura (Opción A · Figma 377:97891 y 377:97923) ——
+   Misma llamada en versión compacta, sin "No procedente" (Crear incidente ya vive en el pop-up del mapa). */
+
+.llamada-integrada {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    color: var(--text-primary);
+    background: var(--bg-input);
+    border-radius: var(--border-radius-sm);
+}
+
+.llamada__encabezado {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.llamada-integrada .llamada__cabecera {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.llamada-integrada .llamada__avatar {
+    width: var(--f7-llamada-avatar-compacto);
+    height: var(--f7-llamada-avatar-compacto);
+    font-size: var(--font-size-lg);
+}
+
+.llamada-integrada .llamada__datos {
+    gap: 0;
+}
+
+.llamada-integrada .llamada__numero {
+    font-size: var(--font-size-xl);
+}
+
+/* Contadores y chevron comparten fila */
+.llamada__desglose {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.llamada-integrada .llamada__contadores {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.llamada-integrada .llamada__contadores .badge {
+    padding: 0 var(--spacing-xs);
+    font-size: var(--font-size-2xs);
+}
+
+.llamada-integrada .llamada__desplegar,
+.llamada-integrada .llamada__desplegar--abierto {
+    flex: none;
+    width: auto;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    border-top: 0;
+}
+
+.llamada-integrada .llamada__panel {
+    height: var(--f7-llamada-scroll-alto-compacto);
+}

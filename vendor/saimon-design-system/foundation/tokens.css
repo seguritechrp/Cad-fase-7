@@ -1,0 +1,210 @@
+/**
+ * Saimon Design System — tokens de la base
+ *
+ * Fuente de verdad de la marca: color, tipografía, espaciado, radios, sombras,
+ * foco, capas, motion y breakpoints. Tema oscuro en :root; claro con
+ * [data-theme="light"] (oficial, D-16).
+ *
+ * Aquí no va nada de una pantalla o módulo de un producto: eso vive en la capa
+ * del producto (p. ej. cad/tokens.cad.css). Ver CHANGELOG.md para la versión.
+ *
+ * Decisiones aplicadas: D-01, D-02, D-05, D-06, D-07, D-08/D-16, D-15, D-17, D-18, D-19.
+ */
+
+:root {
+    /* —— Color: superficies —— */
+    --bg-main: #15243E;
+    --bg-gradient: linear-gradient(135deg, #1c3d7a 0%, #0f172a 100%);
+    --btn-gradient: linear-gradient(180deg, #4f8cf8 0%, #2d68f8 100%);
+    --btn-danger-gradient: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);  /* D-19: texto blanco ≥ 4.5 */
+    --bg-panel: #1B2E50;
+    --bg-panel-light: #2c3446;
+    --bg-input: #15243E;
+    --bg-header: #202634;
+    --bg-header-top: #151a25;
+    --bg-panel-gradient: linear-gradient(145deg, #233a63 0%, #15243E 100%);
+
+    /* —— Color: texto —— */
+    --text-primary: #ffffff;
+    --text-secondary: #9ba0ab;
+    --text-muted: #6b7280;
+    --text-placeholder: #7F92BE;
+
+    /* —— Color: acentos —— */
+    --accent-blue: #2d68f8;
+    --accent-blue-hover: #1e52d3;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-orange: #f59e0b;
+    --accent-purple: #a855f7;
+    --accent-dark-blue: #1c3d7a;
+
+    /* Texto de intención (D-19): texto chico de color (status, badge, error de campo).
+       El acento queda para fondos, bordes e iconos. */
+    --text-success: #34d399;
+    --text-warning: #f59e0b;
+    --text-danger: #fca5a5;
+
+    /* Texto e iconos sobre un fondo de acento sólido (botón primario y de peligro,
+       casilla marcada, interruptor encendido). Igual en ambos temas; viene de Nexus. */
+    --text-on-accent: #ffffff;
+
+    /* RGB para rgba(var(--token), α) — H-02 (d) / backlog #12 */
+    --accent-blue-rgb: 45, 104, 248;
+    --accent-green-rgb: 16, 185, 129;
+    --accent-red-rgb: 239, 68, 68;
+    --accent-orange-rgb: 245, 158, 11;
+    --accent-purple-rgb: 168, 85, 247;
+
+    /* —— Color: bordes —— */
+    --border-color: #3b4256;
+    --border-color-light: #4b5563;
+    --border-input: #ffffff30;
+
+    /* Cortina de overlays */
+    --overlay-scrim: rgba(0, 0, 0, 0.6);
+    --overlay-scrim-soft: rgba(0, 0, 0, 0.45);
+
+    /* —— Radios (existentes + pill/circle, H-05 / backlog #9) —— */
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --radius-pill: 999px;
+    --radius-circle: 50%;
+
+    /* —— Espaciado (existente + xl, H-05 / backlog #9) —— */
+    --spacing-xs: 0.25rem;  /* 4px */
+    --spacing-sm: 0.5rem;   /* 8px */
+    --spacing-md: 0.75rem;  /* 12px */
+    --spacing-lg: 1.5rem;   /* 24px */
+    --spacing-xl: 2rem;     /* 32px */
+
+    /* —— Tipografía (H-01 / D-01 / D-02 / backlog #7) —— */
+    --font-family: "Poppins", sans-serif;
+    --font-size-body: 0.875rem;     /* 14px — body / lectura */
+    --font-size-2xs: 0.625rem;      /* 10px */
+    --font-size-xs: 0.6875rem;      /* 11px */
+    --font-size-sm: 0.75rem;        /* 12px */
+    --font-size-md: 0.8125rem;      /* 13px — base de componentes */
+    --font-size-lg: 0.875rem;       /* 14px */
+    --font-size-xl: 0.9375rem;      /* 15px */
+    --font-size-2xl: 1.125rem;      /* 18px */
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.2;
+    --line-height-snug: 1.35;
+    --line-height-normal: 1.5;
+
+    /* —— Sombras y foco (H-06 / D-05 / backlog #8) —— */
+    --shadow-sm: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 0.25rem 1rem rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.4);
+    --focus-ring: 0 0 0 0.125rem rgba(var(--accent-blue-rgb), 0.45);
+    --focus-ring-offset: 0 0 0 0.125rem var(--bg-main), 0 0 0 0.25rem rgba(var(--accent-blue-rgb), 0.45);
+
+    /* —— Z-index (H-07 / D-07 / backlog #10) ——
+       Cinco capas. Un producto que necesite alias propios los define en su capa. */
+    --z-base: 1;
+    --z-sticky: 100;
+    --z-overlay: 1000;
+    --z-modal: 2000;
+    --z-popover: 3000;
+
+    /* —— Motion (H-09 / backlog #11) —— */
+    --duration-fast: 150ms;
+    --duration-normal: 200ms;
+    --duration-slow: 300ms;
+    --ease-standard: ease;
+    --ease-out: ease-out;
+
+    /* —— Breakpoints documentales (H-08 / D-06 / backlog #14) ——
+       CSS custom properties no aplican en @media. Usar estos valores
+       como contrato: desktop-first, max-width, siempre en rem.
+       sm 36rem (576) · md 48rem (768) · lg 64rem (1024) · xl 87.5rem (1400) */
+    --bp-sm: 36rem;
+    --bp-md: 48rem;
+    --bp-lg: 64rem;
+    --bp-xl: 87.5rem;
+
+    /* —— Status: tonos de texto y fondo neutro (antes literales en components.css).
+       Remapeados en tema claro por D-19. —— */
+    --status-neutral-bg: rgba(155, 160, 171, 0.2);
+    --status-info-text: #8eb2ff;
+    --status-accent-text: #c4a1ff;
+    --status-info-alt-text: #93c5fd;  /* D-19: antes #60a5fa (4.47 en su tinte) */
+
+    /* —— Scrollbar —— */
+    --scrollbar-size: 0.375rem;  /* 6px */
+
+    /* —— Controles y avisos (Fase 4) —— */
+    --control-check-size: 1rem;        /* casilla y radio: 16px */
+    --control-switch-width: 2.25rem;   /* interruptor: 36px */
+    --control-switch-height: 1.25rem;  /* 20px */
+    --toast-width: 22rem;              /* ancho máximo del aviso emergente */
+}
+
+[data-theme="light"] {
+    --bg-main: #f1f5f9;
+    --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+    --bg-panel: #ffffff;
+    --bg-panel-light: #f8fafc;
+    --bg-input: #ffffff;
+    --bg-header: #e2e8f0;
+    --bg-header-top: #cbd5e1;
+    --bg-panel-gradient: linear-gradient(145deg, #ffffff 0%, #f0f4f8 100%);
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-placeholder: #64748b;  /* D-19: antes #94a3b8 (2.56) */
+
+    /* Acentos del tema claro (D-19): tonos 700, ≥ 4.5 sobre las superficies claras.
+       Los -rgb se remapean igual para que los tintes sean del mismo color. */
+    --btn-gradient: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    --accent-blue: #1d4ed8;
+    --accent-blue-hover: #1e40af;
+    --accent-green: #047857;
+    --accent-red: #b91c1c;
+    --accent-orange: #b45309;
+    --accent-purple: #7e22ce;
+    --accent-blue-rgb: 29, 78, 216;
+    --accent-green-rgb: 4, 120, 87;
+    --accent-red-rgb: 185, 28, 28;
+    --accent-orange-rgb: 180, 83, 9;
+    --accent-purple-rgb: 126, 34, 206;
+
+    --text-success: #065f46;
+    --text-warning: #92400e;
+    --text-danger: #991b1b;
+    --status-info-text: #1d4ed8;
+    --status-accent-text: #7e22ce;
+    --status-info-alt-text: #1e40af;
+
+    --border-color: #cbd5e1;
+    --border-color-light: #e2e8f0;
+    --border-input: #00000020;
+
+    /* Sombras y foco del tema claro. */
+    --shadow-sm: 0 0.0625rem 0.1875rem rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 0.25rem 1rem rgba(15, 23, 42, 0.12);
+    --shadow-lg: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.16);
+    --focus-ring: 0 0 0 0.125rem rgba(var(--accent-blue-rgb), 0.45);
+    --focus-ring-offset: 0 0 0 0.125rem var(--bg-main), 0 0 0 0.25rem rgba(var(--accent-blue-rgb), 0.45);
+}
+
+/* H-09 / backlog #11 — solo afecta a quien pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

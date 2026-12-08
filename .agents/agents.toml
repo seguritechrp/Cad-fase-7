@@ -1,0 +1,46 @@
+[project]
+name = "cad-fase-7"
+# What this project is about. Decides which skills `agents init` fetches.
+kind = "ux"
+# The gerencia this repo belongs to. Uncomment it and `agents new`
+# stops asking for --area on every capability. `agents areas` has the tree.
+# area = "bigdata/ing-datos"
+area = "ux"
+
+[registry]
+# Shared capability registry: gs://bucket/prefix or file:///path
+# Written only when `agents init --bucket` asked for one. With no line here the
+# lookup falls through to AGENTS_BUCKET and then to the built-in default, which
+# is the company registry - so leaving it out points at the same place, and
+# leaves the environment able to redirect a throwaway checkout.
+cache_ttl_hours = 6
+
+[search]
+# How much of the query's weight a result must cover for the lexical search to
+# count as good enough. The weight is IDF-based: rare words - the ones that
+# actually identify a capability - dominate, and filler does not count. Below
+# this it falls back to semantic search, unless the query hits a capability name,
+# which is enough on its own.
+coverage_threshold = 0.5
+# Minimum similarity for a semantic result to be shown. Calibrated by measuring
+# the model: below ~0.45 it starts returning the wrong capability with
+# confidence.
+semantic_threshold = 0.45
+embedding_model = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+# [review]
+# The team's review service: `agents propose` submits capabilities there and an
+# admin of the area approves, edits or rejects from its page.
+#
+# The address is written out here so it is visible in the file people open to
+# look for it - but it stays COMMENTED, and that is deliberate. The CLI already
+# ships knowing it (`config.DEFAULT_REVIEW_URL`), so a repo that leaves this
+# alone reaches review anyway. Uncommenting it pins the address inside a file
+# that travels with the clone, which is what stops `AGENTS_REVIEW_URL` from
+# redirecting a throwaway checkout at a local service - the repo's own setting
+# wins, as it should. `scripts/serve-local.sh`, `scripts/demo.sh` and the
+# manual all point somewhere else that way.
+#
+# So uncomment it only to send THIS repo to a DIFFERENT service. `agents check`
+# says so if the line ends up merely repeating what the CLI already knows.
+# url = "https://agents-review-tgq7ucma3q-uc.a.run.app"
