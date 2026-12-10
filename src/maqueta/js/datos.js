@@ -185,14 +185,28 @@ window.F7 = {
                 icono: "fa-child"
             }
         ],
-        // Logotipos de "Asignar corporaciones" (Figma 377:105669), en img/.
+        // Logotipos de "Asignar corporaciones" (2 filas de 10; logotipos en img/).
         corporaciones: [
             { nombre: "Secretaría de Seguridad Pública", logo: "img/escudo.png", razonamiento: "Es la corporación con unidades más cercanas y competencia en el tipo de incidente." },
             { nombre: "Corporación sin identificar", logo: "img/group326.svg", razonamiento: "Sin razonamiento registrado." },
             { nombre: "911", logo: "img/telefonos-911.png", razonamiento: "Recibió la llamada y coordina la atención de la emergencia." },
             { nombre: "Guardia Nacional", logo: "img/guardia-nacional.png", razonamiento: "Se suma por tratarse de una vía federal o por solicitud de apoyo." },
             { nombre: "Protección Civil", logo: "img/proteccion-civil.png", razonamiento: "Se asigna para atender riesgos a las personas y apoyo de rescate." },
-            { nombre: "SEDENA", logo: "img/sedena.png", razonamiento: "Se asigna por la gravedad del evento y la zona donde ocurrió." }
+            { nombre: "SEDENA", logo: "img/sedena.png", razonamiento: "Se asigna por la gravedad del evento y la zona donde ocurrió." },
+            { nombre: "Policía Municipal", logo: "img/escudo.png", razonamiento: "Primer respondiente en el sector urbano." },
+            { nombre: "Policía Estatal", logo: "img/escudo.png", razonamiento: "Apoyo estatal en la zona del reporte." },
+            { nombre: "Cruz Roja", logo: "img/proteccion-civil.png", razonamiento: "Atención médica prehospitalaria." },
+            { nombre: "Bomberos", logo: "img/proteccion-civil.png", razonamiento: "Atención de incendios y rescate." },
+            { nombre: "Tránsito y Vialidad", logo: "img/escudo.png", razonamiento: "Control vial y atención de accidentes." },
+            { nombre: "Fiscalía General", logo: "img/group326.svg", razonamiento: "Seguimiento ministerial del hecho." },
+            { nombre: "Policía Cibernética", logo: "img/telefonos-911.png", razonamiento: "Atención de incidentes digitales." },
+            { nombre: "Atención a Víctimas", logo: "img/telefonos-911.png", razonamiento: "Acompañamiento psicológico y jurídico." },
+            { nombre: "Unidad de Género", logo: "img/escudo.png", razonamiento: "Atención especializada en violencia de género." },
+            { nombre: "Rescate Urbano", logo: "img/proteccion-civil.png", razonamiento: "Apoyo de rescate en zona urbana." },
+            { nombre: "Escuadrón Aéreo", logo: "img/sedena.png", razonamiento: "Reconocimiento y apoyo aéreo." },
+            { nombre: "Policía Turística", logo: "img/guardia-nacional.png", razonamiento: "Apoyo en corredores turísticos." },
+            { nombre: "C5 Videovigilancia", logo: "img/group326.svg", razonamiento: "Monitoreo de cámaras en la zona." },
+            { nombre: "Locatel", logo: "img/telefonos-911.png", razonamiento: "Orientación y canalización ciudadana." }
         ],
         // Seguimiento de la vista previa (Figma 24:7595), del más reciente al más antiguo. corporacion = posición
         // dentro de "asignadas" del folio; llamada = lo generó la llamada (ícono de teléfono, sin logotipo).
@@ -208,6 +222,8 @@ window.F7 = {
             numero: "55 2891 8868",
             fecha: "04-12-2026 · 11:42:08 hrs",
             listaNegraPor: "Broma de niños",
+            listaBlancaPor: "Número verificado · Dependencia",
+            medidaCautelarPor: "Orden de protección vigente",
             // Pop-up ANI/ALI del marcador en el mapa (texto de Figma 377:103266)
             ubicacion: {
                 direccion: "Abedules 73 Villas de San Javier.",
@@ -215,7 +231,16 @@ window.F7 = {
                 longitud: "1.70835",
                 latitud: "-75.72428"
             },
-            // Motivos de "No procedente" (Figma 377:97590); el icono es de Font Awesome 6.4.0.
+            // Ubicación por defecto cuando no hay servicio ANI (ajustes 7c · 2)
+            ubicacionDefault: {
+                etiqueta: "Default",
+                direccion: "Sin servicio ANI · Ubicación por defecto",
+                ciudad: "Pachuca de Soto, Hidalgo CP 42000",
+                longitud: "-98.75913",
+                latitud: "20.10106"
+            },
+            // Motivos de "No procedente": 20 en 2 filas de 10 (ajustes 7c · 2). Los primeros 7 son del Figma;
+            // los 13 adicionales son ejemplos de operación 911 con íconos de Font Awesome 6.4.0.
             motivos: [
                 { id: "broma-ninos", nombre: "Broma de niños", icono: "fa-child" },
                 { id: "llamada-prueba", nombre: "Llamada de prueba", icono: "fa-vial" },
@@ -223,7 +248,20 @@ window.F7 = {
                 { id: "llamada-muda", nombre: "Llamada muda", icono: "fa-microphone-slash" },
                 { id: "transferencia-perdida", nombre: "Transferencia perdida", icono: "fa-phone-slash" },
                 { id: "insultos", nombre: "Insultos", icono: "fa-face-angry" },
-                { id: "broma-adolescentes", nombre: "Broma adolescentes", icono: "fa-person" }
+                { id: "broma-adolescentes", nombre: "Broma adolescentes", icono: "fa-person" },
+                { id: "llamada-cortada", nombre: "Llamada cortada", icono: "fa-phone-flip" },
+                { id: "error-marcacion", nombre: "Error de marcación", icono: "fa-hashtag" },
+                { id: "info-general", nombre: "Información general", icono: "fa-circle-info" },
+                { id: "sin-respuesta", nombre: "Sin respuesta", icono: "fa-ear-deaf" },
+                { id: "buzon-voz", nombre: "Buzón de voz", icono: "fa-voicemail" },
+                { id: "consulta-tramite", nombre: "Consulta de trámite", icono: "fa-file-lines" },
+                { id: "duplicada", nombre: "Llamada duplicada", icono: "fa-clone" },
+                { id: "falsa-alarma", nombre: "Falsa alarma", icono: "fa-bell-slash" },
+                { id: "ruido-fondo", nombre: "Solo ruido de fondo", icono: "fa-volume-xmark" },
+                { id: "numero-equivocado", nombre: "Número equivocado", icono: "fa-ban" },
+                { id: "colgo-al-contestar", nombre: "Colgó al contestar", icono: "fa-phone-volume" },
+                { id: "no-emergencia", nombre: "No es emergencia", icono: "fa-circle-question" },
+                { id: "llamada-accidental", nombre: "Llamada accidental", icono: "fa-hand" }
             ],
             // Transcripción (Figma 377:97780). Las seis intervenciones son las del diseño.
             transcripcion: [
@@ -245,7 +283,120 @@ window.F7 = {
             ]
         },
         // Totales = procedentes + no procedentes, así que solo se guardan estos dos.
-        contadoresIniciales: { procedentes: 4, noProcedentes: 1 }
+        contadoresIniciales: { procedentes: 4, noProcedentes: 1 },
+
+        // Guion de IA en la llamada (sección 7d · Figma 364:108233).
+        ia: {
+            categoriasMinimas: ["Tipificación", "Involucrados", "Ubicación", "Descripción", "Riesgos"],
+            puntosClave: {
+                clasificacion: "Emergencia real · 94%",
+                ruido: "Medio (tránsito vehicular)",
+                voz: "98% voz humana"
+            },
+            resumenFinal: "Se presenta un accidente vehicular con daño a una persona en Avenida Juárez, no hay más personas heridas.",
+            tipificacionFinal: {
+                tipo: "Accidente de vehículo automotor con lesionados",
+                corporacion: "Médico",
+                prioridad: "Alta"
+            },
+            palabrasClaveFinales: [
+                "accidente",
+                "automóvil",
+                "choque",
+                "personas lesionadas",
+                "cuatro personas en el carro",
+                "avenida Juárez",
+                "frente a la Alameda"
+            ],
+            sugerencias: [
+                {
+                    id: "sug-involucrados",
+                    categoria: "Involucrados",
+                    prioridad: 1,
+                    pregunta: "¿Se encuentra usted herido? ¿Cuántas personas están heridas?",
+                    alternativas: [
+                        "¿Se encuentra usted herido? ¿Hay más personas heridas?",
+                        "¿Cuántas personas viajaban en el vehículo y cuál es su estado?"
+                    ],
+                    respuesta: {
+                        texto: "Sí, hay cuatro personas en el carro. Están conscientes pero el chofer está sangrando.",
+                        traduccion: "Yes, there are four people in the car. They are conscious, but the driver is bleeding.",
+                        idioma: "ES",
+                        palabrasClave: ["cuatro personas en el carro", "conscientes", "chofer está sangrando"],
+                        cubre: ["Involucrados"],
+                        resumen: "Choque vehicular con cuatro personas en el carro; el chofer está consciente pero sangrando.",
+                        involucrados: [
+                            { nombre: "Llamante", tipo: "Persona", descripcion: "Reportante en el lugar del incidente" },
+                            { nombre: "Cuatro personas", tipo: "Persona", descripcion: "Ocupantes dentro del automóvil" },
+                            { nombre: "Chofer", tipo: "Persona", descripcion: "Consciente, presenta sangrado" }
+                        ]
+                    }
+                },
+                {
+                    id: "sug-ubicacion",
+                    categoria: "Ubicación",
+                    prioridad: 2,
+                    pregunta: "¿Podría pasarme la dirección del accidente?",
+                    alternativas: [
+                        "¿En qué calle y entre qué referencias ocurrió el choque?",
+                        "¿Me confirma la ubicación exacta del incidente?"
+                    ],
+                    respuesta: {
+                        texto: "En avenida Juárez, frente a la Alameda.",
+                        traduccion: "On Juárez Avenue, in front of La Alameda.",
+                        idioma: "ES",
+                        palabrasClave: ["avenida Juárez", "frente a la Alameda"],
+                        cubre: ["Ubicación"],
+                        resumen: "Accidente vehicular con personas lesionadas en Avenida Juárez, frente a la Alameda."
+                    }
+                },
+                {
+                    id: "sug-riesgos",
+                    categoria: "Riesgos",
+                    prioridad: 3,
+                    pregunta: "¿Hay personas inconscientes?",
+                    alternativas: [
+                        "¿Existe algún riesgo adicional como incendio, humo o derrame?",
+                        "¿Alguna persona está atrapada o inconsciente?"
+                    ],
+                    respuesta: {
+                        texto: "Nadie está inconsciente, pero sale humo del cofre.",
+                        traduccion: "No one is unconscious, but smoke is coming from the hood.",
+                        idioma: "ES",
+                        palabrasClave: ["sale humo del cofre"],
+                        cubre: ["Riesgos", "Descripción"],
+                        resumen: "Se presenta un accidente vehicular con daño a una persona en Avenida Juárez, no hay más personas heridas."
+                    }
+                }
+            ],
+            inicio: [
+                {
+                    de: "operador",
+                    texto: "9-1-1, ¿cuál es su emergencia?",
+                    traduccion: "9-1-1, What is your emergency?"
+                },
+                {
+                    de: "llamante",
+                    idioma: "ES",
+                    texto: "Acaba de ocurrir un choque y hay personas lesionadas.",
+                    traduccion: "A crash just happened and there are injured people.",
+                    palabrasClave: ["choque", "personas lesionadas"],
+                    estadoLlamante: "Llamante estresado",
+                    cubre: ["Tipificación"],
+                    resumen: "Se reporta un choque con personas lesionadas.",
+                    tipificacion: {
+                        tipo: "Accidente de vehículo automotor con lesionados",
+                        corporacion: "Médico",
+                        prioridad: "Alta"
+                    }
+                }
+            ],
+            cierre: {
+                de: "operador",
+                texto: "Correcto. Mantenga la calma y permanezca en la línea. No mueva a los lesionados ni se ponga en riesgo.",
+                traduccion: "Understood. Stay calm and stay on the line. Do not move the injured or put yourself at risk."
+            }
+        }
     }
 };
 

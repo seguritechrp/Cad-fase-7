@@ -154,11 +154,11 @@
         if (incidente !== undefined && incidente !== incidenteAbierto) {
             incidenteAbierto = incidente;
             mostrarCaptura(incidente);
-            // "Crear incidente" desaparece al pulsarlo: el foco pasa a la captura que se abrió
+            // "Crear incidente" desaparece al pulsarlo: el foco pasa al panel de captura que se abrió
             if (incidente && llamadaIniciada) {
-                var titulo = document.getElementById("titulo-captura");
-                titulo.tabIndex = -1;
-                titulo.focus();
+                var panelCaptura = document.getElementById("panel-captura");
+                panelCaptura.tabIndex = -1;
+                panelCaptura.focus();
             }
         }
         document.querySelectorAll("[data-demo-estado]").forEach(function (chip) {
@@ -168,13 +168,22 @@
             chip.setAttribute("aria-pressed", chip.dataset.demoOpcion === document.body.dataset.opcion ? "true" : "false");
         });
         // "Asociar llamada" de la tarjeta del folio solo se habilita con una llamada en curso
-        F7.folio.fijarLlamada(estadoActual === "en-progreso" || estadoActual === "lista-negra");
+        F7.folio.fijarLlamada(estadoActual !== "sin-llamada" && estadoActual !== "entrante");
+        if (F7.ia) F7.ia.alCambiarEstadoLlamada(estadoActual);
     }
 
-    // Borra solo lo que guardó la maqueta y recarga: vuelve a la vista inicial.
+    // Borra solo lo que guardó la maqueta, restablece el estado en vivo y recarga.
     function restablecer() {
-        F7.almacen.borrarPrefijo(PREFIJO_CLAVE);
-        window.location.reload();
+        try { F7.almacen.borrarPrefijo(PREFIJO_CLAVE); } catch (e) {}
+        var interruptorTema = document.getElementById("demo-tema");
+        if (interruptorTema) interruptorTema.checked = false;
+        aplicarTema(false);
+        aplicarOpcion("B");
+        if (F7.llamada && F7.llamada.cerrarIncidente) F7.llamada.cerrarIncidente();
+        if (F7.llamada && F7.llamada.cambiarEstado) F7.llamada.cambiarEstado("en-progreso");
+        sincronizarBarra();
+        SaimonDS.toast({ intent: "info", title: "Maqueta restablecida", duration: 2000 });
+        try { window.location.reload(); } catch (e) {}
     }
 
     function iniciarBarra() {
@@ -199,10 +208,45 @@
         document.getElementById("demo-cerrar-captura").addEventListener("click", function () {
             F7.llamada.cerrarIncidente();
         });
+        var btnIaPausa = document.getElementById("demo-ia-pausa");
+        var btnIaReiniciar = document.getElementById("demo-ia-reiniciar");
+        if (btnIaPausa && F7.ia) {
+            btnIaPausa.addEventListener("click", function () { F7.ia.alternarPausa(); });
+            F7.ia.suscribir(function (est) {
+                btnIaPausa.textContent = est.pausada ? "Reanudar" : "Pausar";
+                btnIaPausa.disabled = !est.enCurso || est.terminada;
+            });
+        }
+        if (btnIaReiniciar && F7.ia) {
+            btnIaReiniciar.addEventListener("click", function () { F7.ia.reiniciar(); });
+        }
         interruptorTema.addEventListener("change", function () {
             aplicarTema(interruptorTema.checked);
         });
         document.getElementById("demo-restablecer").addEventListener("click", restablecer);
+    }
+
+    function iniciarControlesMapa() {
+        var avisos = {
+            "mapa-zoom-in": "Acercar mapa",
+            "mapa-zoom-out": "Alejar mapa",
+            "mapa-galeria": "Galería de mapas",
+            "mapa-ventana": "Mapa abierto en otra ventana",
+            "mapa-config": "Configuración del mapa",
+            "mapa-notas": "Notas del mapa",
+            "mapa-historial": "Historial del mapa",
+            "mapa-geoit": "GeoIT",
+            "mapa-videollamada": "Iniciando videollamada sin número (Cíclope)"
+        };
+        Object.keys(avisos).forEach(function (id) {
+            var boton = document.getElementById(id);
+            if (!boton) return;
+            boton.addEventListener("click", function () {
+                if (window.SaimonDS && window.SaimonDS.toast) {
+                    window.SaimonDS.toast(avisos[id], "info");
+                }
+            });
+        });
     }
 
     // Cada parte arranca por separado: si una falla, se avisa en consola y las demás siguen funcionando.
@@ -221,7 +265,6 @@
             layout: document.getElementById("layout"),
             listado: document.getElementById("panel-listado"),
             mapa: document.getElementById("mapa"),
-            tarjeta: document.getElementById("folio-resumen"),
             marcador: document.getElementById("folio-marcador"),
             vista: document.getElementById("vista-previa")
         });
@@ -229,8 +272,12 @@
     arrancar("corporaciones", function () { pintarCorporaciones(document.getElementById("lista-corporaciones")); });
     arrancar("contadores de caracteres", function () { iniciarContadores(document.getElementById("panel-captura")); });
     arrancar("orden de las secciones de la captura", F7.captura.iniciar);
+    arrancar("IA en la llamada", function () {
+        if (F7.ia) F7.ia.iniciar(F7.llamada ? F7.llamada.obtenerEstado() : "en-progreso");
+    });
     arrancar("paneles", function () { F7.paneles.iniciar(document.getElementById("layout")); });
     arrancar("barra de la demo", iniciarBarra);
+    arrancar("controles del mapa", iniciarControlesMapa);
     arrancar("llamada", function () {
         F7.llamada.iniciar(
             document.getElementById("llamada"),

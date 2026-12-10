@@ -35,6 +35,14 @@ Figma: capa "zona de coincidencia" `377:103233` (completa). Lógica en `js/llama
 - Esas acciones **salen del componente de llamada** flotante: la tarjeta solo lleva la información de la llamada (y No procedente / contadores / desplegable).
 - Solo con la llamada en progreso o en lista negra.
 
+## Componente de llamada (ajustes 7c · 2)
+
+- **No procedente**: 20 botones compactos en 2 filas de 10 (`grid-template-columns: repeat(10, minmax(0, 1fr))`, `--f7-llamada-width: 27.5rem`, `--f7-llamada-motivo-btn-h: 1.875rem`), cada uno con ícono FA 6.4.0 y tooltip.
+- **3 tabs siempre visibles (sin contadores duplicados ni Totales)**: Transcripción llamada, Procedentes (N) y No procedentes (N). Al elegir cualquiera se despliega su contenido; volver a pulsar el tab activo (o el chevron) lo contrae.
+- **Indicador por escenario** (en la barra de la demo: Lista blanca, Lista negra y Medida cautelar como estados independientes; nunca los tres a la vez): lista blanca muestra ojo blanco, lista negra ojo negro y medida cautelar solo estrella naranja (`--f7-llamada-ojo: 1.5rem`), siempre con `aria-label` y tooltip.
+- **Botón "Default"**: vive en los controles del mapa (`.map__controles`, arriba a la izquierda), fuera del componente de llamada; alterna el pop-up entre ANI/ALI y la ubicación por defecto.
+- **Redimensionado dinámico**: asa en la esquina inferior derecha (`.llamada__redimensionar`, `--f7-llamada-resizer: 1.25rem`) con soporte de mouse, táctil y teclado (flechas); en vertical llega hasta el borde inferior del mapa sin tope fijo, y guarda el tamaño en `localStorage` (`f7-maqueta:llamada-tamano`).
+
 ## Folio seleccionado: resaltado, tarjeta y marcador (funcionalidades 7b · 2)
 
 Figma: HU07 · 02 `228:101962`, componente `F7/Folio/Tarjeta resumen del folio` `208:91094`, "Etiqueta folio en mapa" `228:102102`.

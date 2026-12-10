@@ -46,6 +46,7 @@ src/maqueta/
     ├── paneles.js      # divisores dimensionables
     ├── folio.js        # selección de folio: tarjeta, marcador en mapa y vista previa (7-dic)
     ├── captura.js      # reorganización de las secciones de la captura rápida, HU08 (7-dic)
+    ├── ia.js           # simulación de la llamada con sugerencias de IA y análisis (9-dic)
     └── main.js         # arranque y barra de la demo
 ```
 
@@ -246,6 +247,82 @@ Salen de la revisión con Óscar, Karina, Pamela y Montserrat (checklist complet
 - Flecha de estudio con pestañas "5 folios procedentes" y "Folios cercanos": Óscar pasa las HU.
 - Flecha para sacar a otra ventana y segundo buscador: no quedaron claros en la revisión.
 
+## 7d. IA en la llamada: sugerencias de preguntas y análisis (9-dic)
+
+Figma: sección "Prototipo: Motor de protocolos | Sugerencia de preguntas al operador sin
+repetir las ya realizadas" `364-108233`. Secuencia de sugerencias: `364-108242`,
+`364-108432`, `364-108620`, `364-108808`, `364-108996`, `364-109185`, `364-109373`.
+Entidades detectadas: `364-109524` (Análisis de llamada) y `364-109680` (Involucrados).
+Igual que en la 7b: el Figma es anterior al Saimon DS; se toma contenido y comportamiento,
+no colores. Todo lo de IA se marca como IA **con texto e ícono** (`fa-wand-magic-sparkles`)
+y un borde `--f7-accent-cyan`; nunca bloquea ni tapa la transcripción (criticidad alta).
+Sin HU en Jira todavía: lo que no esté aquí, preguntar.
+
+1. **Dónde**: dentro de la pestaña "Transcripción llamada" del componente de llamada (no
+   un panel aparte). Arriba de los mensajes, fijo al hacer scroll:
+   - **Estado del llamante**: barra con texto ("Llamante estresado"), color de alerta y
+     ícono; aparece cuando la IA lo detecta.
+   - **Información mínima** con contador `n/5` y cinco chips: Tipificación, Involucrados,
+     Ubicación, Descripción, Riesgos. Al cubrirse, el chip se marca (ícono `fa-check` +
+     estilo seleccionado) y sube el contador.
+   - Abajo de los mensajes: "Activada: Traducción automática" con ícono de idioma.
+2. **Mensajes**: los del llamante llevan etiqueta de idioma ("ES") y debajo la línea
+   "Traducción: …" en cursiva; las **palabras clave** van resaltadas en color con
+   `--text-success` (no solo color: subrayado o peso). Mientras habla: "Hablando…".
+3. **Tarjeta "Se sugiere preguntar"** (aparece como un mensaje más, del lado del operador,
+   con su ícono de IA):
+   - categoría (p. ej. "Involucrados") y la pregunta sugerida;
+   - acciones con `aria-label` y tooltip: ▶ **Usar pregunta** (pasa a ser mensaje del
+     operador), ↻ **Otra sugerencia** (cambia la redacción), 👍 **Útil** (atajo `Y`),
+     👎 **No útil** (atajo `N`, la descarta y pasa a la siguiente); toast breve al calificar;
+   - **Cola de sugerencias · por prioridad**: las siguientes preguntas, cada una con su
+     categoría y ▶ para usarla directamente;
+   - **Regla de la HU**: nunca se sugiere una pregunta ya hecha ni de una categoría ya
+     cubierta; al usarse una, sale de la cola y la siguiente sube.
+4. **Análisis de llamada** (entidades detectadas), nueva sección de la captura rápida, con
+   dos pestañas (`.tabs`):
+   - **Resumen**: "Resumen de llamada" (texto que se arma con lo dicho) con el switch
+     "Agregar a descripción del incidente" (`.switch`; al activarlo copia el resumen a
+     Descripción); "Tipificación" sugerida (tipo, corporación y prioridad con texto);
+     "Puntos clave" (clasificación de la llamada, nivel de ruido, probabilidad de voz) y
+     "Palabras clave" en chips.
+   - **Involucrados**: "Involucrados detectados (n)": tarjetas con nombre, tipo ("Persona")
+     y descripción; botón **"Agregar todos"** que los pasa a Involucrados con toast.
+   - Es una sección más de la HU08 (se puede reordenar) y se llena conforme avanza la llamada.
+5. **Simulación automática**: al poner la llamada "En progreso", la conversación avanza
+   sola (un paso cada ~4 s): mensaje del operador → "Hablando…" → mensaje del llamante →
+   chips, estado y análisis se actualizan → sugerencia. Si el operador no usa la sugerencia
+   en ~6 s, la simulación la usa sola; ▶ permite adelantarse. En la barra de la demo:
+   **Pausar / Reanudar** y **Reiniciar**. Respeta `prefers-reduced-motion` (sin
+   transiciones, solo cambios de contenido).
+6. **Guion** (`datos.js`, en `F7.datos.ia`; reemplaza la transcripción fija actual):
+   1. Operador: "9-1-1, ¿cuál es su emergencia?" (Trad.: "9-1-1, What is your emergency?").
+   2. Llamante: "Acaba de ocurrir un **choque** y hay **personas lesionadas**." → estado
+      "Llamante estresado", chip Tipificación ✓ (1/5).
+   3. Sugerencia: Involucrados · "¿Se encuentra usted herido? ¿Cuántas personas están
+      heridas?" (otra redacción: "¿Se encuentra usted herido? ¿Hay más personas heridas?").
+      Cola: Ubicación · "¿Podría pasarme la dirección del accidente?"; Riesgos · "¿Hay
+      personas inconscientes?".
+   4. Llamante: "Sí, hay **cuatro personas en el carro**. Están **conscientes** pero el
+      **chofer está sangrando**." → Involucrados ✓ (2/5); Involucrados detectados:
+      Llamante, Cuatro personas, Chofer.
+   5. Sugerencia: Ubicación (cola: Riesgos). Llamante: "En **avenida Juárez**, **frente a
+      la Alameda**." → Ubicación ✓ (3/5).
+   6. Sugerencia: Riesgos. Llamante: "Nadie está inconsciente, pero sale humo del cofre." →
+      Riesgos ✓ (4/5). Descripción ✓ (5/5) al quedar el resumen.
+   7. Operador (sin sugerencia, del Figma): "Correcto. Mantenga la calma y permanezca en la
+      línea. No mueva a los lesionados ni se ponga en riesgo." Fin: sin más sugerencias.
+   - Resumen final: "Se presenta un accidente vehicular con daño a una persona en Avenida
+     Juárez, no hay más personas heridas." Tipificación: "Accidente de vehículo automotor
+     con lesionados" · Médico · prioridad Alta. Palabras clave: accidente, automóvil,
+     choque, personas lesionadas, cuatro personas en el carro, avenida Juárez, frente a la
+     Alameda. (Los pasos 5 a 7 completan el Figma, que llega hasta la sugerencia de
+     Ubicación.)
+
+**No incluir** (aparecen en capas del Figma pero sin pantalla): "82% Alta probabilidad |
+Llamada de broma", "Llamada muda recurrente…", "¿Desea mostrar los registros previos del
+llamante?". Si se quieren, preguntar.
+
 ## 8. Datos de ejemplo (inventados, Hidalgo)
 
 - Llamada: móvil `55 2891 8868`, 04-12-2026 · 11:42:08 hrs (como en Figma).
@@ -277,6 +354,11 @@ Salen de la revisión con Óscar, Karina, Pamela y Montserrat (checklist complet
     tres ojitos con texto; Cíclope en los íconos del mapa; Tipificar + Asignar se mueven
     juntos; Restablecer en el menú de tres puntos; encabezado fijo al hacer scroll; sin
     tarjeta del folio.
+16. IA (7d): llamada en progreso → la conversación avanza sola; chips 1/5 → 5/5; nunca se
+    repite una pregunta ya hecha; ▶, ↻, Y y N funcionan con mouse y teclado; Pausar y
+    Reiniciar en la barra de la demo; todo lo de IA dice "IA" con texto.
+17. Análisis de llamada: Resumen e Involucrados se llenan con la llamada; el switch copia el
+    resumen a Descripción; "Agregar todos" pasa los involucrados; tema claro legible.
 
 ## 10. Prompt inicial para Cursor
 
@@ -335,4 +417,26 @@ Hazlo por partes y muéstrame cada una antes de seguir:
 5) vista previa combinada con la tarjeta (quitar la tarjeta);
 6) Involucrados: pregúntame primero cómo va.
 No construyas lo de "No construir todavía". Si algo no está claro, pregúntame.
+```
+
+## 13. Prompt para Cursor · IA en la llamada (9-dic)
+
+```
+Lee la nueva sección 7d de docs/plans/maqueta-llamada-flotante.md (IA en la llamada), el
+archivo nuevo js/ia.js de la sección 3 y los puntos 16 y 17 de la sección 9. Revisa el
+Figma de referencia (sección 364-108233) para contenido y comportamiento, no colores.
+Mismas reglas: saimon-frontend-ui, solo tokens del Saimon DS 2.2.0 y --f7-*, sin editar
+vendor/, sin librerías. Respeta los ajustes que ya hice en la maqueta: no rehagas nada fuera
+de la 7d.
+Hazlo por partes y muéstrame cada una antes de seguir:
+1) guion en datos.js (F7.datos.ia) y simulación automática en ia.js, con Pausar/Reanudar y
+   Reiniciar en la barra de la demo;
+2) transcripción: estado del llamante, Información mínima n/5 con chips, etiqueta de idioma,
+   traducción, palabras clave resaltadas y "Activada: Traducción automática";
+3) tarjeta "Se sugiere preguntar" con ▶, ↻, Y, N y la cola por prioridad, sin repetir
+   preguntas ya hechas;
+4) sección "Análisis de llamada" en la captura rápida: pestañas Resumen e Involucrados,
+   switch a Descripción y "Agregar todos".
+Todo lo de IA se identifica con texto e ícono, no solo con color, y nunca bloquea la
+llamada. Si algo no está claro o choca con el Figma, pregúntame antes de inventarlo.
 ```

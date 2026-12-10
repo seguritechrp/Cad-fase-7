@@ -20,14 +20,12 @@
     var layout = null;
     var listado = null;     // panel del listado: aquí se atienden los clics de las filas
     var mapa = null;
-    var tarjeta = null;     // tarjeta resumen del folio, sobre el mapa
     var marcador = null;    // marcador del folio en el mapa
     var vista = null;       // panel "Resumen de incidente" (vista previa), columna junto al listado
     var seleccionado = null; // folio (texto) del incidente seleccionado
     var vistaAbierta = false;
     var llamadaActiva = false;
     var botonAsociarLlamada = null;
-    var botonVistaPrevia = null;
 
     function elemento(etiqueta, clase, texto) {
         var nodo = document.createElement(etiqueta);
@@ -93,87 +91,7 @@
         return null;
     }
 
-    /* —— Tarjeta resumen del folio (Figma 208:91094) —— */
-
-    function linea(texto) {
-        return elemento("p", "folio-resumen__linea", texto);
-    }
-
-    function construirEncabezado(incidente) {
-        var encabezado = elemento("div", "folio-resumen__encabezado");
-
-        var origen = crearIcono(incidente);
-        origen.classList.add("folio-resumen__icono");
-        encabezado.appendChild(origen);
-
-        var datos = elemento("div", "folio-resumen__datos");
-        datos.appendChild(elemento("p", "folio-resumen__folio", incidente.folio));
-        datos.appendChild(elemento("p", "folio-resumen__tipo", incidente.tipo));
-        var llamante = elemento("p", "folio-resumen__llamante", "No. llamante: ");
-        llamante.appendChild(elemento("strong", "", incidente.llamante || "--"));
-        datos.appendChild(llamante);
-        encabezado.appendChild(datos);
-
-        var acciones = elemento("div", "folio-resumen__acciones");
-        var iconos = elemento("div", "folio-resumen__iconos");
-        iconos.appendChild(boton("folio-resumen__icono-btn", "fas fa-eye", "Captura de datos del folio", function () {
-            avisar("Captura de datos: pantalla fuera de esta maqueta");
-        }));
-        botonVistaPrevia = boton("folio-resumen__icono-btn", "fas fa-up-right-from-square", "Vista previa del folio", function () {
-            abrirVista(true);
-        });
-        iconos.appendChild(botonVistaPrevia);
-        iconos.appendChild(boton("folio-resumen__icono-btn", "fas fa-xmark", "Cerrar la tarjeta del folio", function () {
-            cerrar(true);
-        }));
-        acciones.appendChild(iconos);
-
-        var cronometro = elemento("span", "folio-resumen__cronometro");
-        cronometro.title = "Tiempo del folio";
-        cronometro.appendChild(icono("fas fa-clock"));
-        cronometro.appendChild(elemento("span", "", incidente.tiempo));
-        acciones.appendChild(cronometro);
-        encabezado.appendChild(acciones);
-        return encabezado;
-    }
-
-    function construirDetalle(incidente) {
-        var detalle = elemento("div", "folio-resumen__detalle");
-        detalle.appendChild(linea(incidente.direccion));
-        detalle.appendChild(linea("ENTRE CALLES: " + (incidente.entreCalles || "--")));
-
-        var coordenadas = elemento("p", "folio-resumen__linea folio-resumen__coordenadas");
-        coordenadas.appendChild(elemento("span", "", "Latitud: " + incidente.latitud));
-        coordenadas.appendChild(elemento("span", "", "Longitud: " + incidente.longitud));
-        detalle.appendChild(coordenadas);
-
-        detalle.appendChild(linea("Sector: " + incidente.sector));
-        detalle.appendChild(linea("Subcentro: " + incidente.subcentro));
-        detalle.appendChild(linea("Fecha/Hora de creación: " + incidente.fecha));
-        detalle.appendChild(linea("Fecha/Hora de los hechos: " + incidente.hechos));
-        return detalle;
-    }
-
-    // Barra de la derecha. Folio abierto: Reactivar deshabilitado; Asociar llamada solo con llamada activa.
-    function construirBarra() {
-        var barra = elemento("div", "folio-resumen__barra");
-
-        var reactivar = boton("folio-resumen__barra-btn", "fas fa-folder-open", "Reactivar folio");
-        reactivar.disabled = true;
-        reactivar.title = "Reactivar folio: el folio está abierto";
-        barra.appendChild(reactivar);
-
-        barra.appendChild(boton("folio-resumen__barra-btn", "fas fa-arrow-right-arrow-left", "Asociar incidentes", function () {
-            avisar("Asociar incidentes: pantalla fuera de esta maqueta");
-        }));
-
-        botonAsociarLlamada = boton("folio-resumen__barra-btn", "fas fa-arrow-right", "Asociar llamada", function () {
-            avisar("Asociar llamada: pantalla fuera de esta maqueta");
-        });
-        barra.appendChild(botonAsociarLlamada);
-        actualizarAsociarLlamada();
-        return barra;
-    }
+    /* —— Acciones de la barra lateral de la vista previa (antes en la tarjeta del folio) —— */
 
     function actualizarAsociarLlamada() {
         if (!botonAsociarLlamada) return;
@@ -181,21 +99,60 @@
         botonAsociarLlamada.title = llamadaActiva ? "Asociar llamada" : "Asociar llamada: no hay una llamada activa";
     }
 
-    function pintarTarjeta(incidente) {
-        tarjeta.className = "folio-resumen folio-resumen--" + incidente.prioridad;
-        tarjeta.setAttribute("aria-label", "Resumen del folio " + incidente.folio);
+    function construirRailVista() {
+        var rail = elemento("nav", "vista-previa__rail");
+        rail.setAttribute("aria-label", "Pestañas y acciones del folio");
 
-        var contenido = elemento("div", "folio-resumen__contenido");
-        contenido.appendChild(construirEncabezado(incidente));
-        contenido.appendChild(elemento("p", "folio-resumen__origen", "Origen de la emergencia: " + incidente.origen));
-        contenido.appendChild(elemento("hr", "folio-resumen__separador"));
-        contenido.appendChild(construirDetalle(incidente));
+        var grupoPrincipales = elemento("div", "vista-previa__rail-grupo");
+        var btnResumen = boton("vista-previa__rail-btn", "fas fa-file-circle-plus", "Resumen del incidente");
+        btnResumen.setAttribute("aria-current", "true");
+        grupoPrincipales.appendChild(btnResumen);
 
-        tarjeta.replaceChildren(contenido, construirBarra());
-        tarjeta.hidden = false;
+        grupoPrincipales.appendChild(boton("vista-previa__rail-btn", "fas fa-phone", "Llamadas", function () {
+            avisar("Llamadas del folio: pestaña en preparación");
+        }));
+        grupoPrincipales.appendChild(boton("vista-previa__rail-btn", "fas fa-clock-rotate-left", "Historial", function () {
+            avisar("Historial del folio: pestaña en preparación");
+        }));
+
+        var grupoNotas = elemento("div", "vista-previa__rail-grupo");
+        grupoNotas.appendChild(boton("vista-previa__rail-btn", "fas fa-clipboard", "Notas", function () {
+            avisar("Notas del folio: pestaña en preparación");
+        }));
+
+        var grupoInvolucrados = elemento("div", "vista-previa__rail-grupo");
+        grupoInvolucrados.appendChild(boton("vista-previa__rail-btn", "fas fa-users", "Involucrados", function () {
+            avisar("Involucrados del folio: pestaña en preparación");
+        }));
+
+        var acciones = elemento("div", "vista-previa__rail-grupo vista-previa__rail-grupo--acciones");
+        acciones.appendChild(boton("vista-previa__rail-btn", "fas fa-eye", "Captura de datos del folio", function () {
+            avisar("Captura de datos: pantalla fuera de esta maqueta");
+        }));
+
+        var reactivar = boton("vista-previa__rail-btn", "fas fa-folder-open", "Reactivar folio");
+        reactivar.disabled = true;
+        reactivar.title = "Reactivar folio: el folio está abierto";
+        acciones.appendChild(reactivar);
+
+        acciones.appendChild(boton("vista-previa__rail-btn", "fas fa-arrow-right-arrow-left", "Asociar incidentes", function () {
+            avisar("Asociar incidentes: pantalla fuera de esta maqueta");
+        }));
+
+        botonAsociarLlamada = boton("vista-previa__rail-btn", "fas fa-arrow-right", "Asociar llamada", function () {
+            avisar("Asociar llamada: pantalla fuera de esta maqueta");
+        });
+        acciones.appendChild(botonAsociarLlamada);
+        actualizarAsociarLlamada();
+
+        rail.appendChild(grupoPrincipales);
+        rail.appendChild(grupoNotas);
+        rail.appendChild(grupoInvolucrados);
+        rail.appendChild(acciones);
+        return rail;
     }
 
-    /* —— Vista previa: panel "Resumen de incidente" (Figma 24:7595, "Section/Incidente/Resumen") —— */
+    /* —— Vista previa: panel "Resumen de incidente" (combinado con la tarjeta, 7c) —— */
 
     function crearLogo(corporacion) {
         var logo = elemento("span", "vista-previa__logo");
@@ -260,6 +217,8 @@
 
         folio.appendChild(elemento("p", "folio-card__folio", incidente.folio));
         folio.appendChild(elemento("p", "vista-previa__tipo", incidente.tipo));
+        folio.appendChild(elemento("p", "folio-card__meta", "No. llamante: " + (incidente.llamante || "--")));
+        folio.appendChild(elemento("p", "folio-card__meta", "Origen de la emergencia: " + incidente.origen));
         folio.appendChild(elemento("p", "vista-previa__direccion", incidente.direccion));
         var coordenadas = elemento("p", "folio-card__coords");
         coordenadas.appendChild(elemento("span", "", "Longitud: " + incidente.longitud));
@@ -355,6 +314,7 @@
     function pintarVista(incidente) {
         vista.className = "vista-previa vista-previa--" + incidente.prioridad;
 
+        var principal = elemento("div", "vista-previa__principal");
         var cuerpo = elemento("div", "vista-previa__cuerpo");
         cuerpo.appendChild(construirFolioVista(incidente));
         cuerpo.appendChild(construirHechos(incidente));
@@ -364,7 +324,9 @@
         cuerpo.appendChild(crearSeccion("Razonamiento por corporación:", false, construirRazonamiento(incidente)));
         cuerpo.appendChild(crearSeccion("Incidentes asociados:", false, construirAsociados(incidente)));
 
-        vista.replaceChildren(construirCabeceraVista(), cuerpo);
+        principal.appendChild(construirCabeceraVista());
+        principal.appendChild(cuerpo);
+        vista.replaceChildren(principal, construirRailVista());
         vista.hidden = false;
     }
 
@@ -393,45 +355,36 @@
         if (seleccionado) marcarFilas(seleccionado, false);
         seleccionado = folio;
         marcarFilas(folio, true);
-        // Con la vista previa abierta, el otro folio se ve ahí y la tarjeta no aparece
         if (vistaAbierta) pintarVista(incidente);
-        else pintarTarjeta(incidente);
         pintarMarcador(incidente);
     }
 
-    // moverFoco: se abrió con el ícono de la tarjeta, que desaparece; el foco pasa al título del panel.
     function abrirVista(moverFoco) {
         if (!seleccionado || vistaAbierta) return;
         vistaAbierta = true;
-        tarjeta.hidden = true;
-        tarjeta.replaceChildren();
-        botonAsociarLlamada = null;
-        botonVistaPrevia = null;
         pintarVista(buscarIncidente(seleccionado));
         layout.classList.add("layout--vista");
         if (moverFoco) document.getElementById("titulo-vista-previa").focus();
     }
 
-    // Vuelve la tarjeta del mismo folio; devolverFoco deja el foco en su ícono "Vista previa".
     function cerrarVista(devolverFoco) {
         if (!vistaAbierta) return;
         vistaAbierta = false;
         vista.hidden = true;
         vista.replaceChildren();
+        botonAsociarLlamada = null;
         layout.classList.remove("layout--vista");
-        pintarTarjeta(buscarIncidente(seleccionado));
-        if (devolverFoco) botonVistaPrevia.focus();
+        if (devolverFoco && seleccionado) {
+            var origen = botonVisible(seleccionado);
+            if (origen) origen.focus();
+        }
     }
 
-    // devolverFoco: se cerró con ✕ o Escape; el botón que tenía el foco desaparece con la tarjeta.
     function cerrar(devolverFoco) {
         if (!seleccionado || vistaAbierta) return;
         var folio = seleccionado;
         seleccionado = null;
         marcarFilas(folio, false);
-        tarjeta.hidden = true;
-        tarjeta.replaceChildren();
-        botonAsociarLlamada = null;
         marcador.hidden = true;
         if (devolverFoco) {
             var origen = botonVisible(folio);
@@ -443,17 +396,15 @@
         document.addEventListener("keydown", function (evento) {
             if (evento.key !== "Escape" || !seleccionado) return;
             if (vistaAbierta) {
-                // Escape cierra primero la vista previa y, con otro Escape, la tarjeta que vuelve
                 if (vista.contains(evento.target) || listado.contains(evento.target)) cerrarVista(true);
-            } else if (tarjeta.contains(evento.target) || listado.contains(evento.target)) {
+            } else if (listado.contains(evento.target)) {
                 cerrar(true);
             }
         });
 
-        // Clic en el mapa fuera de la tarjeta y de la llamada (el iframe de Google no se trata aquí: ver abajo).
-        // La vista previa es un panel de trabajo: un clic en el mapa no la cierra.
+        // Clic en el mapa fuera de los paneles flotantes: quita la selección del folio.
         mapa.addEventListener("pointerdown", function (evento) {
-            if (!evento.target.closest(".folio-resumen, .llamada-float, .llamada-marcador")) cerrar(false);
+            if (!evento.target.closest(".vista-previa, .capture, .llamada-float, .llamada-marcador, .map__controles, .map__acciones")) cerrar(false);
         });
 
         // Un clic dentro del iframe del mapa no llega al documento; sí lo hace el blur de la ventana
@@ -471,7 +422,6 @@
             layout = elementos.layout;
             listado = elementos.listado;
             mapa = elementos.mapa;
-            tarjeta = elementos.tarjeta;
             marcador = elementos.marcador;
             vista = elementos.vista;
             construirMarcador();

@@ -27,6 +27,7 @@
     <script src="js/paneles.js" defer></script>
     <script src="js/folio.js" defer></script>
     <script src="js/captura.js" defer></script>
+    <script src="js/ia.js" defer></script>
     <script src="js/llamada.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
@@ -39,15 +40,22 @@
             <button class="chip" type="button" data-demo-estado="sin-llamada" aria-pressed="false">Sin llamada</button>
             <button class="chip" type="button" data-demo-estado="entrante" aria-pressed="false">Entrante</button>
             <button class="chip" type="button" data-demo-estado="en-progreso" aria-pressed="false">En progreso</button>
+            <button class="chip" type="button" data-demo-estado="lista-blanca" aria-pressed="false">Lista blanca</button>
             <button class="chip" type="button" data-demo-estado="lista-negra" aria-pressed="false">Lista negra</button>
+            <button class="chip" type="button" data-demo-estado="medida-cautelar" aria-pressed="false">Medida cautelar</button>
         </div>
-        <p class="demo-bar__etiqueta" id="demo-etiqueta-opcion">Crear incidente</p>
-        <div class="demo-bar__grupo" role="group" aria-labelledby="demo-etiqueta-opcion">
+        <p class="demo-bar__etiqueta" id="demo-etiqueta-opcion" hidden>Crear incidente</p>
+        <div class="demo-bar__grupo" role="group" aria-labelledby="demo-etiqueta-opcion" hidden>
             <button class="chip" type="button" data-demo-opcion="A" aria-pressed="false">Opción A · integrada</button>
             <button class="chip" type="button" data-demo-opcion="B" aria-pressed="false">Opción B · flotante</button>
         </div>
-        <button class="btn btn--ghost btn--sm" type="button" id="demo-cerrar-captura" disabled>Cerrar captura</button>
-        <label class="switch demo-bar__tema">
+        <button class="btn btn--ghost btn--sm" type="button" id="demo-cerrar-captura" disabled hidden>Cerrar captura</button>
+        <p class="demo-bar__etiqueta" id="demo-etiqueta-ia">IA</p>
+        <div class="demo-bar__grupo" role="group" aria-labelledby="demo-etiqueta-ia">
+            <button class="btn btn--ghost btn--sm" type="button" id="demo-ia-pausa">Pausar</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="demo-ia-reiniciar">Reiniciar</button>
+        </div>
+        <label class="switch demo-bar__tema" hidden>
             <input class="switch__input" type="checkbox" role="switch" id="demo-tema">
             <span class="switch__track" aria-hidden="true"></span>
             Tema claro
@@ -135,91 +143,128 @@
             <span class="divider__handle" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
         </div>
 
-        <!-- Vista previa del folio (doble clic en un folio): columna junto al listado, la pinta js/folio.js -->
-        <section class="vista-previa" id="vista-previa" aria-labelledby="titulo-vista-previa" hidden></section>
-
-        <!-- Zona 2 · Mapa: área donde flota la llamada -->
+        <!-- Zona 2 · Mapa: área donde flotan la llamada y la vista previa -->
         <main class="map" id="mapa" aria-label="Mapa">
             <!-- Google Maps incrustado (embed sin llave), centrado por coordenadas en Pachuca de Soto, Hidalgo.
                  Sin parámetro q: con una búsqueda de lugar Google dibuja una tarjeta dentro del iframe. -->
             <iframe class="map__frame" title="Mapa de Google Maps: Pachuca de Soto, Hidalgo"
                 src="https://www.google.com/maps?ll=20.1011,-98.7591&amp;z=13&amp;hl=es&amp;output=embed"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <!-- Controles del mapa (arriba a la izquierda, vertical): zoom, galería, Default, abrir en otra ventana y configuración -->
+            <div class="map__controles" role="toolbar" aria-label="Controles del mapa" aria-orientation="vertical">
+                <div class="map__control-grupo" role="group" aria-label="Zoom del mapa">
+                    <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-zoom-in" aria-label="Acercar mapa" title="Acercar">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </button>
+                    <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-zoom-out" aria-label="Alejar mapa" title="Alejar">
+                        <i class="fas fa-minus" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-galeria" aria-label="Galería de mapas" title="Galería de mapas">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                </button>
+                <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-default" aria-pressed="false" aria-label="Ubicación de la llamada" title="Ubicación de la llamada">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                </button>
+                <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-ventana" aria-label="Abrir mapa en otra ventana" title="Abrir mapa en otra ventana">
+                    <i class="fas fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+                <button class="map__control-btn map__control-btn--icon" type="button" id="mapa-config" aria-label="Configuración del mapa" title="Configuración del mapa">
+                    <i class="fas fa-gear" aria-hidden="true"></i>
+                </button>
+            </div>
+            <!-- Botones circulares del mapa (abajo a la derecha): notas, historial, GeoIT y Cíclope -->
+            <div class="map__acciones" role="toolbar" aria-label="Accesos rápidos del mapa">
+                <button class="map__accion-btn" type="button" id="mapa-notas" aria-label="Notas" title="Notas">
+                    <i class="fas fa-clipboard" aria-hidden="true"></i>
+                </button>
+                <button class="map__accion-btn" type="button" id="mapa-historial" aria-label="Historial" title="Historial">
+                    <i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
+                </button>
+                <button class="map__accion-btn" type="button" id="mapa-geoit" aria-label="GeoIT" title="GeoIT">
+                    <i class="fas fa-globe" aria-hidden="true"></i>
+                </button>
+                <button class="map__accion-btn map__accion-btn--ciclope" type="button" id="mapa-videollamada" aria-label="Videollamada sin número telefónico (Cíclope)" title="Videollamada (Cíclope)">
+                    <img class="map__accion-logo" src="img/ciclope.svg" alt="" aria-hidden="true">
+                </button>
+            </div>
             <!-- Marcador de la llamada con el pop-up ANI/ALI: solo con llamada en progreso; lo pinta js/llamada.js -->
             <div class="llamada-marcador" id="llamada-marcador" hidden></div>
-            <!-- Marcador del folio seleccionado y su tarjeta resumen: los pinta js/folio.js al hacer clic en un folio -->
+            <!-- Marcador del folio seleccionado: lo pinta js/folio.js al hacer clic en un folio -->
             <div class="folio-marcador" id="folio-marcador" hidden></div>
-            <section class="folio-resumen" id="folio-resumen" hidden></section>
+            <!-- Vista previa del folio (doble clic en un folio): flota sobre el mapa junto al listado -->
+            <section class="vista-previa" id="vista-previa" aria-labelledby="titulo-vista-previa" hidden></section>
             <!-- Componente de llamada flotante: lo pinta js/llamada.js según el estado -->
             <section class="llamada-float" id="llamada" aria-label="Llamada"></section>
-        </main>
-
-        <!-- La captura (divisor y panel) solo aparece al pulsar "Crear incidente": lo muestra js/main.js -->
-        <div class="divider divider--capture" role="separator" tabindex="0" aria-orientation="vertical"
-             aria-controls="panel-captura" aria-label="Ancho de la captura rápida" data-panel="captura" hidden>
-            <span class="divider__handle" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
-        </div>
-
-        <!-- Zona 3 · Captura rápida (contenido estático copiado de Figma 377:103882) -->
-        <section class="capture" id="panel-captura" aria-labelledby="titulo-captura" hidden>
+            <!-- Zona 3 · Captura rápida: flota sobre el mapa a la derecha -->
+            <section class="capture" id="panel-captura" aria-label="Captura rápida" hidden>
             <nav class="capture__rail" aria-label="Funciones del incidente">
                 <div class="capture__rail-group">
-                    <button class="capture__rail-btn" type="button" aria-label="Captura rápida" aria-current="true"><i class="fas fa-file-circle-plus" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Llamadas"><i class="fas fa-phone" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Historial"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" id="rail-captura" aria-label="Captura rápida" title="Captura rápida" aria-current="true"><i class="fas fa-file-circle-plus" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" id="rail-llamante" aria-label="Datos del llamante" title="Datos del llamante"><i class="fas fa-phone" aria-hidden="true"></i></button>
                 </div>
                 <div class="capture__rail-group">
-                    <button class="capture__rail-btn" type="button" aria-label="Notas"><i class="fas fa-clipboard" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" id="rail-notas" aria-label="Notas" title="Notas"><i class="fas fa-clipboard" aria-hidden="true"></i></button>
                 </div>
                 <div class="capture__rail-group">
-                    <button class="capture__rail-btn" type="button" aria-label="Personas involucradas"><i class="fas fa-person" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Vehículos involucrados"><i class="fas fa-car" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Inmuebles involucrados"><i class="fas fa-building" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Teléfonos involucrados"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Armas involucradas"><i class="fas fa-gun" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Sustancias involucradas"><i class="fas fa-flask" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Adjuntos"><i class="fas fa-paperclip" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Dispositivos involucrados"><i class="fas fa-camera" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn capture__rail-btn--record" type="button" aria-label="Videollamadas involucradas"><i class="fas fa-circle-dot" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn capture__rail-btn--text" type="button" aria-label="NUC involucrados">NUC</button>
-                    <button class="capture__rail-btn" type="button" aria-label="Dinero involucrado"><i class="fas fa-dollar-sign" aria-hidden="true"></i></button>
-                    <button class="capture__rail-btn" type="button" aria-label="Objetos involucrados"><i class="fas fa-box" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" id="rail-involucrados" aria-label="Involucrados" title="Involucrados"><i class="fas fa-users" aria-hidden="true"></i></button>
+                </div>
+                <div class="capture__rail-group">
+                    <button class="capture__rail-btn" type="button" id="rail-resultados" aria-label="Resultados" title="Resultados"><i class="fas fa-list-check" aria-hidden="true"></i></button>
+                    <button class="capture__rail-btn" type="button" id="rail-lineas" aria-label="Líneas de acción" title="Líneas de acción"><i class="fas fa-flag" aria-hidden="true"></i></button>
                 </div>
             </nav>
 
             <div class="capture__body">
-                <h2 class="capture__title" id="titulo-captura">Captura rápida <i class="fas fa-chevron-down" aria-hidden="true"></i></h2>
+                <!-- Encabezado fijo: el scroll empieza debajo de él -->
+                <div class="capture__header">
+                    <!-- Opción A: la llamada se integra aquí arriba; la pinta js/llamada.js -->
+                    <section class="llamada-integrada" id="llamada-integrada" aria-label="Llamada" hidden></section>
 
-                <!-- Opción A: la llamada se integra aquí arriba; la pinta js/llamada.js -->
-                <section class="llamada-integrada" id="llamada-integrada" aria-label="Llamada" hidden></section>
-
-                <div class="folio-card">
-                    <div class="folio-card__top">
-                        <div class="folio-card__title">
-                            <span class="folio-card__folio">FOLIO9867678234</span>
-                            <span class="status status--success">Prioridad baja</span>
+                    <div class="folio-card">
+                        <div class="folio-card__top">
+                            <div class="folio-card__title">
+                                <span class="folio-card__folio">FOLIO9867678234</span>
+                            </div>
+                            <button class="btn btn--primary btn--sm" type="button"><i class="fas fa-circle-check btn__icon" aria-hidden="true"></i> Atendido</button>
                         </div>
-                        <button class="btn btn--primary btn--sm" type="button"><i class="fas fa-circle-check btn__icon" aria-hidden="true"></i> Atendido</button>
+                        <div class="folio-card__incidente" id="captura-incidente-resumen" hidden>
+                            <span class="status status--danger" id="captura-prioridad">Alta</span>
+                            <span class="folio-card__tipo" id="captura-tipo-incidente"></span>
+                        </div>
+                        <p class="folio-card__coords"><span>Longitud: 1.70835</span><span>Latitud: -75.72428</span></p>
+                        <p class="folio-card__meta">Guanajuato, Guanajuato</p>
+                        <p class="folio-card__meta"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Origen de la emergencia: Botón de pánico App móvil</p>
                     </div>
-                    <p class="folio-card__coords"><span>Longitud: 1.70835</span><span>Latitud: -75.72428</span></p>
-                    <p class="folio-card__meta">Guanajuato, Guanajuato</p>
-                    <p class="folio-card__meta"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Origen de la emergencia: Botón de pánico App móvil</p>
                 </div>
 
-                <form class="capture__form" novalidate>
+                <div class="capture__scroll">
+                <form class="capture__form" id="captura-form" novalidate>
                     <div class="field capture__inline-field">
-                        <label class="field__label" for="captura-fecha">Fecha/ hora de los hechos:</label>
-                        <div class="input-with-icon">
+                        <div class="capture__fecha-etiqueta">
+                            <label class="field__label" for="captura-fecha">Fecha/ hora de los hechos:</label>
+                            <p class="capture__operator">Operador 911</p>
+                        </div>
+                        <div class="input-with-icon capture__fecha-input">
                             <i class="fas fa-calendar-days input-with-icon__icon" aria-hidden="true"></i>
                             <input class="input" id="captura-fecha" type="text" value="11-03-2020 12:00:00 hrs">
                         </div>
+                        <div class="capture__menu-wrap">
+                            <button class="btn btn--ghost btn--sm capture__menu-btn" type="button" id="captura-menu-btn"
+                                aria-haspopup="menu" aria-expanded="false" aria-controls="captura-menu"
+                                aria-label="Opciones de la captura" title="Opciones">
+                                <i class="fas fa-ellipsis-vertical" aria-hidden="true"></i>
+                            </button>
+                            <div class="capture__menu" id="captura-menu" role="menu" hidden>
+                                <button class="capture__menu-item" type="button" role="menuitem" id="captura-restablecer-orden">
+                                    <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                                    <span>Restablecer orden</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <!-- Fijos arriba (no se mueven): encabezado del folio, fecha de los hechos y usuario creador.
-                         Debajo, las cuatro secciones se reordenan desde su asa (HU08): las mueve js/captura.js -->
-                    <div class="capture__orden">
-                        <p class="capture__operator">Operador 911</p>
-                        <button class="btn btn--ghost btn--sm" type="button" id="captura-restablecer-orden"><i class="fas fa-rotate-left btn__icon" aria-hidden="true"></i> Restablecer orden</button>
-                    </div>
+                         Debajo, las secciones se reordenan desde su asa (HU08): las mueve js/captura.js -->
                     <p class="f7-solo-lectores" id="captura-ayuda-orden">Para cambiar el orden de la sección, usa las flechas arriba y abajo.</p>
                     <div class="f7-solo-lectores" id="captura-anuncio-orden" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -228,7 +273,6 @@
                         <div class="capture-seccion__cabecera">
                             <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Dirección del incidente" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
                             <h3 class="capture-seccion__titulo" id="titulo-seccion-direccion">Dirección del incidente</h3>
-                            <button class="btn btn--ghost btn--sm" type="button" aria-label="Abrir la dirección en ventana independiente"><i class="fas fa-up-right-from-square" aria-hidden="true"></i></button>
                         </div>
                         <div class="capture-seccion__cuerpo">
                             <!-- Tabs del sistema: capturar la dirección a mano o buscarla (la pestaña Buscar queda vacía por ahora) -->
@@ -275,18 +319,20 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="field">
-                                            <label class="field__label" for="captura-calle1">Entre calle 1</label>
-                                            <div class="input-with-counter">
-                                                <input class="input" id="captura-calle1" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle1-cuenta">
-                                                <span class="input-with-counter__count" id="captura-calle1-cuenta">0/50</span>
+                                        <div class="capture__pair">
+                                            <div class="field">
+                                                <label class="field__label" for="captura-calle1">Entre calle 1</label>
+                                                <div class="input-with-counter">
+                                                    <input class="input" id="captura-calle1" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle1-cuenta">
+                                                    <span class="input-with-counter__count" id="captura-calle1-cuenta">0/50</span>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="field">
-                                            <label class="field__label" for="captura-calle2">Entre calle 2</label>
-                                            <div class="input-with-counter">
-                                                <input class="input" id="captura-calle2" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle2-cuenta">
-                                                <span class="input-with-counter__count" id="captura-calle2-cuenta">0/50</span>
+                                            <div class="field">
+                                                <label class="field__label" for="captura-calle2">Entre calle 2</label>
+                                                <div class="input-with-counter">
+                                                    <input class="input" id="captura-calle2" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="captura-calle2-cuenta">
+                                                    <span class="input-with-counter__count" id="captura-calle2-cuenta">0/50</span>
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="field">
@@ -305,8 +351,124 @@
                                         </div>
                                         <button class="btn btn--primary btn--block" type="button">Guardar dirección</button>
                                 </div>
-                                <!-- Sin tabindex: el panel está vacío y no hay nada que enfocar dentro -->
-                                <div class="tabs__panel capture__tabpanel" role="tabpanel" id="panel-buscar" aria-labelledby="tab-buscar" hidden></div>
+                                <div class="tabs__panel capture__tabpanel" role="tabpanel" id="panel-buscar" aria-labelledby="tab-buscar" tabindex="0" hidden>
+                                    <div class="geoit__head">
+                                        <span class="geoit__estado">HIDALGO</span>
+                                        <div class="geoit__head-acciones">
+                                            <label class="check geoit__check">
+                                                <input class="check__input" type="checkbox" id="buscar-poligonos" checked>
+                                                <span class="check__label">Mostrar / ocultar polígonos</span>
+                                            </label>
+                                            <button class="icon-btn icon-btn--ghost" type="button" id="buscar-mapa-ventana" aria-label="Abrir mapa en ventana independiente" title="Abrir mapa en ventana independiente"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="capture__pair">
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-municipio">Municipio <span class="field__req" aria-hidden="true">*</span></label>
+                                            <select class="input" id="buscar-municipio" required>
+                                                <option value="PACHUCA DE SOTO" selected>PACHUCA DE SOTO</option>
+                                                <option value="MINERAL DE LA REFORMA">MINERAL DE LA REFORMA</option>
+                                                <option value="TULANCINGO DE BRAVO">TULANCINGO DE BRAVO</option>
+                                                <option value="ACTOPAN">ACTOPAN</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-calle">Calle <span class="field__req" aria-hidden="true">*</span></label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="buscar-calle" type="text" value="CENTRO SICT HIDALGO" maxlength="50" required aria-describedby="buscar-calle-cuenta">
+                                                <span class="input-with-counter__count" id="buscar-calle-cuenta">19/50</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="capture__pair">
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-esquina">Esquina con</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="buscar-esquina" type="text" placeholder="Introduzca el nombre de una calle" maxlength="50" aria-describedby="buscar-esquina-cuenta">
+                                                <span class="input-with-counter__count" id="buscar-esquina-cuenta">0/50</span>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-colonia">Colonia / Localidad <span class="field__req" aria-hidden="true">*</span></label>
+                                            <select class="input" id="buscar-colonia" required>
+                                                <option value="VENTA PRIETA" selected>VENTA PRIETA</option>
+                                                <option value="CENTRO">CENTRO</option>
+                                                <option value="SAN JAVIER">SAN JAVIER</option>
+                                                <option value="REAL DE MINAS">REAL DE MINAS</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <label class="field__label" for="buscar-poi">Punto de interés</label>
+                                        <div class="input-with-counter">
+                                            <input class="input" id="buscar-poi" type="text" placeholder="Introduzca un punto de interés" maxlength="50" aria-describedby="buscar-poi-cuenta">
+                                            <span class="input-with-counter__count" id="buscar-poi-cuenta">0/50</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <label class="field__label" for="buscar-libre">Texto libre</label>
+                                        <div class="input-with-counter">
+                                            <input class="input" id="buscar-libre" type="text" placeholder="Texto libre" maxlength="50" aria-describedby="buscar-libre-cuenta">
+                                            <span class="input-with-counter__count" id="buscar-libre-cuenta">0/50</span>
+                                        </div>
+                                    </div>
+
+                                    <label class="switch geoit__switch">
+                                        <input class="switch__input" type="checkbox" id="buscar-editar-coords">
+                                        <span class="switch__track" aria-hidden="true"></span>
+                                        <span>Habilitar edición de Lat/Lng</span>
+                                    </label>
+
+                                    <div class="geoit__coords">
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-lat">Latitud</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="buscar-lat" type="text" value="20.0979359" maxlength="12" readonly aria-describedby="buscar-lat-cuenta">
+                                                <span class="input-with-counter__count" id="buscar-lat-cuenta">10/12</span>
+                                            </div>
+                                        </div>
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-lng">Longitud</label>
+                                            <div class="input-with-counter">
+                                                <input class="input" id="buscar-lng" type="text" value="-98.7600227" maxlength="12" readonly aria-describedby="buscar-lng-cuenta">
+                                                <span class="input-with-counter__count" id="buscar-lng-cuenta">11/12</span>
+                                            </div>
+                                        </div>
+                                        <button class="icon-btn icon-btn--ghost geoit__copiar" type="button" id="buscar-copiar-coords" aria-label="Copiar coordenadas" title="Copiar coordenadas"><i class="fas fa-copy" aria-hidden="true"></i></button>
+                                    </div>
+
+                                    <div class="geoit__filtro-fila">
+                                        <div class="field">
+                                            <label class="field__label" for="buscar-filtro">Filtro</label>
+                                            <input class="input" id="buscar-filtro" type="search" placeholder="Filtro">
+                                        </div>
+                                        <div class="geoit__filtro-meta">
+                                            <button class="icon-btn icon-btn--ghost" type="button" id="buscar-recargar" aria-label="Recargar resultados" title="Recargar resultados"><i class="fas fa-arrows-rotate" aria-hidden="true"></i></button>
+                                            <span class="geoit__filtro-cuenta" id="buscar-filtro-cuenta">Registros filtrados 8/99</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="table-wrap geoit__tabla-wrap" tabindex="0" aria-label="Resultados de búsqueda GeoIT">
+                                        <table class="table table--compact geoit__tabla">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Calle</th>
+                                                    <th scope="col">Colonia</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="buscar-resultados"></tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="capture__pair geoit__acciones">
+                                        <button class="btn btn--ghost btn--block" type="button" id="buscar-limpiar">Limpiar campos</button>
+                                        <button class="btn btn--primary btn--block" type="button" id="buscar-guardar">Guardar dirección</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -326,30 +488,66 @@
 
                     <section class="capture-seccion" data-seccion="tipificacion" aria-labelledby="titulo-seccion-tipificacion">
                         <div class="capture-seccion__cabecera">
-                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Tipificar incidente" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Tipificar incidente y asignar corporaciones" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
                             <h3 class="capture-seccion__titulo" id="titulo-seccion-tipificacion">Tipificar incidente:</h3>
                         </div>
-                        <div class="capture-seccion__cuerpo">
-                            <select class="input" id="captura-tipificacion" aria-labelledby="titulo-seccion-tipificacion">
-                                <option value="">Seleccione una opción...</option>
-                            </select>
+                        <div class="capture-seccion__cuerpo capture-seccion__cuerpo--apilado">
+                            <div class="tipificacion" id="tipificacion-control">
+                                <div class="tipificacion__campo">
+                                    <button class="input tipificacion__trigger" type="button" id="captura-tipificacion" aria-labelledby="titulo-seccion-tipificacion" aria-expanded="false" aria-controls="tipificacion-panel">
+                                        <span class="tipificacion__icono-sel" id="tipificacion-icono-sel" hidden aria-hidden="true"></span>
+                                        <span class="tipificacion__valor" id="tipificacion-valor">Seleccione una opción...</span>
+                                        <i class="fas fa-chevron-down tipificacion__flecha" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="icon-btn icon-btn--ghost tipificacion__limpiar" type="button" id="tipificacion-limpiar" aria-label="Quitar tipificación" title="Quitar tipificación" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                                </div>
+                                <div class="tipificacion__panel" id="tipificacion-panel" hidden>
+                                    <div class="tipificacion__buscador">
+                                        <input class="input tipificacion__buscar-input" type="search" id="tipificacion-buscar" placeholder="Busca una opción..." aria-label="Buscar incidente en el catálogo">
+                                        <i class="fas fa-magnifying-glass tipificacion__buscar-icono" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="tipificacion__lista" id="tipificacion-lista" role="region" aria-label="Categorías de incidentes"></div>
+                                </div>
+                            </div>
+                            <div class="capture-subseccion">
+                                <div class="capture-subseccion__cabecera">
+                                    <h4 class="capture-seccion__titulo" id="titulo-corporaciones">Asignar corporaciones:</h4>
+                                    <button class="btn btn--primary btn--sm" type="button">Asignar sugeridas</button>
+                                </div>
+                                <ul class="corporation-list" id="lista-corporaciones" aria-labelledby="titulo-corporaciones"></ul>
+                            </div>
                         </div>
                     </section>
 
-                    <section class="capture-seccion" data-seccion="corporaciones" aria-labelledby="titulo-corporaciones">
+                    <section class="capture-seccion capture-seccion--ia" data-seccion="analisis" aria-labelledby="titulo-seccion-analisis">
                         <div class="capture-seccion__cabecera">
-                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección Asignar corporaciones" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
-                            <h3 class="capture-seccion__titulo" id="titulo-corporaciones">Asignar corporaciones:</h3>
-                            <button class="btn btn--primary btn--sm" type="button">Asignar sugeridas</button>
+                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección IA · Análisis de llamada" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
+                            <h3 class="capture-seccion__titulo capture-seccion__titulo--ia" id="titulo-seccion-analisis"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> IA · Análisis de llamada</h3>
                         </div>
-                        <div class="capture-seccion__cuerpo">
-                            <ul class="corporation-list" id="lista-corporaciones" aria-labelledby="titulo-corporaciones"></ul>
-                        </div>
+                        <div class="capture-seccion__cuerpo" id="captura-analisis-cuerpo"></div>
                     </section>
                     </div>
                 </form>
+                <!-- Vista de Datos del llamante (HU02): la pinta js/captura.js -->
+                <section class="llamante" id="captura-llamante" aria-label="Datos del llamante" hidden></section>
+                <!-- Vista de Notas (HU05): la pinta js/captura.js -->
+                <section class="notas" id="captura-notas" aria-label="Notas" hidden></section>
+                <!-- Vista de Involucrados (7c · punto 5): fila de íconos por tipo + formulario + registros; la pinta js/captura.js -->
+                <section class="involucrados" id="captura-involucrados" aria-label="Involucrados" hidden></section>
+                <!-- Vista de Resultados (HU06): la pinta js/captura.js -->
+                <section class="resultados" id="captura-resultados" aria-label="Resultados" hidden></section>
+                <!-- Vista de Líneas de acción (HU06): la pinta js/captura.js -->
+                <section class="lineas" id="captura-lineas" aria-label="Líneas de acción" hidden></section>
+                </div>
             </div>
-        </section>
+            </section>
+        </main>
+
+        <!-- Divisor de la captura rápida: aparece al pulsar "Crear incidente" -->
+        <div class="divider divider--capture" role="separator" tabindex="0" aria-orientation="vertical"
+             aria-controls="panel-captura" aria-label="Ancho de la captura rápida" data-panel="captura" hidden>
+            <span class="divider__handle" aria-hidden="true"><i class="fas fa-arrows-left-right"></i></span>
+        </div>
     </div>
 </body>
 </html>

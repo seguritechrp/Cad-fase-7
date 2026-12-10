@@ -15,10 +15,14 @@
     var CLAVE_CONTADORES = "f7-maqueta:contadores";
     var CLAVE_PESTANA = "f7-maqueta:llamada-pestana";
     var CLAVE_POSICION = "f7-maqueta:llamada-posicion";
+    var CLAVE_TAMANO = "f7-maqueta:llamada-tamano";
     var CLAVE_INCIDENTE = "f7-maqueta:incidente";
     var PASO_TECLADO = 16;
-    var ESTADOS = ["sin-llamada", "entrante", "en-progreso", "lista-negra"];
-    var PESTANAS = ["transcripcion", "historial"];
+    var ANCHO_MIN = 360;
+    var ANCHO_MAX = 760;
+    var SCROLL_MIN = 120;
+    var ESTADOS = ["sin-llamada", "entrante", "en-progreso", "lista-blanca", "lista-negra", "medida-cautelar"];
+    var PESTANAS = ["transcripcion", "procedentes", "no-procedentes"];
 
     var contenedor = null;   // tarjeta flotante sobre el mapa
     var integrado = null;    // llamada integrada en la captura (Opción A)
@@ -29,7 +33,9 @@
     var estado = "sin-llamada";
     var desplegado = false;
     var pestana = "transcripcion";
+    var usandoDefault = false;
     var posicion = null;
+    var tamano = null;
     var segundos = 0;
     var reloj = null;
     var contadores = { procedentes: 0, noProcedentes: 0 };
@@ -128,6 +134,34 @@
         return fila;
     }
 
+    // Indicador del escenario activo con salto de línea tras los dos puntos:
+    // renglón 1 en light (etiqueta) y renglón 2 en bold (motivo).
+    function construirIndicadores() {
+        var mapa = {
+            "lista-blanca": { clase: "llamada__ojo--blanca", icono: "fas fa-eye", etiqueta: "En lista blanca por:", motivo: F7.datos.llamada.listaBlancaPor },
+            "lista-negra": { clase: "llamada__ojo--negra", icono: "fas fa-eye", etiqueta: "En lista negra por:", motivo: F7.datos.llamada.listaNegraPor },
+            "medida-cautelar": { clase: "llamada__ojo--cautelar", icono: "fas fa-star", etiqueta: "Medida cautelar:", motivo: F7.datos.llamada.medidaCautelarPor }
+        };
+        var item = mapa[estado];
+        if (!item) return null;
+
+        var barra = elemento("div", "llamada__indicadores");
+        var btn = elemento("button", "llamada__ojo " + item.clase);
+        btn.type = "button";
+        btn.setAttribute("aria-label", item.etiqueta + " " + item.motivo);
+        btn.appendChild(icono(item.icono));
+        var texto = elemento("span", "llamada__ojo-texto");
+        texto.appendChild(elemento("span", "llamada__ojo-etiqueta", item.etiqueta));
+        texto.appendChild(elemento("span", "llamada__ojo-motivo", item.motivo));
+        btn.appendChild(texto);
+        btn.addEventListener("click", function (evento) {
+            evento.stopPropagation();
+            avisar(item.etiqueta + " " + item.motivo);
+        });
+        barra.appendChild(btn);
+        return barra;
+    }
+
     // conAsa: flotante (se arrastra). Integrada en la captura no se mueve.
     function construirCabecera(conAsa) {
         var cabecera = elemento("div", "llamada__cabecera");
@@ -137,10 +171,14 @@
         avatar.appendChild(icono("fas fa-mobile-screen-button"));
 
         var datos = elemento("div", "llamada__datos");
+        var filaSuperior = elemento("div", "llamada__fila-superior");
         var textoEstado = estado === "entrante" ? "Llamada entrante" : "En progreso";
         var etiqueta = elemento("p", "llamada__estado-texto", "Móvil · " + textoEstado);
         etiqueta.setAttribute("aria-live", "polite");
-        datos.appendChild(etiqueta);
+        filaSuperior.appendChild(etiqueta);
+        var indicador = construirIndicadores();
+        if (indicador) filaSuperior.appendChild(indicador);
+        datos.appendChild(filaSuperior);
         datos.appendChild(elemento("p", "llamada__numero", F7.datos.llamada.numero));
 
         var tiempo = elemento("div", "llamada__tiempo");
@@ -154,14 +192,6 @@
         cabecera.appendChild(avatar);
         cabecera.appendChild(datos);
         return cabecera;
-    }
-
-    function construirAlertaListaNegra() {
-        var alerta = elemento("div", "alert alert--warning alert--compact");
-        alerta.setAttribute("role", "status");
-        alerta.appendChild(icono("fas fa-user-slash alert__icon"));
-        alerta.appendChild(elemento("p", "", "En lista negra por: " + F7.datos.llamada.listaNegraPor));
-        return alerta;
     }
 
     function registrarNoProcedente(motivo) {
@@ -193,39 +223,238 @@
         return bloque;
     }
 
-    function contador(clase, cifra, etiqueta) {
-        var nodo = elemento("span", clase);
-        nodo.appendChild(elemento("strong", "", String(cifra)));
-        nodo.appendChild(document.createTextNode(" " + etiqueta));
-        return nodo;
-    }
+    /* —— Desplegable: transcripción (con IA 7d), procedentes y no procedentes —— */
 
-    function construirContadores() {
-        var fila = elemento("div", "llamada__contadores");
-        fila.appendChild(contador("badge badge--success", contadores.procedentes, "Procedentes"));
-        fila.appendChild(contador("badge badge--warning", contadores.noProcedentes, "No procedentes"));
-        fila.appendChild(contador("badge llamada__total", contadores.procedentes + contadores.noProcedentes, "Totales"));
-        return fila;
+    function resaltarPalabrasClave(texto, palabras) {
+        var frag = document.createDocumentFragment();
+        if (!palabras || !palabras.length) {
+            frag.appendChild(document.createTextNode(texto));
+            return frag;
+        }
+        var escapadas = palabras.map(function (p) {
+            return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        });
+        var regex = new RegExp("(" + escapadas.join("|") + ")", "gi");
+        var partes = texto.split(regex);
+        partes.forEach(function (parte) {
+            if (!parte) return;
+            var coincide = palabras.some(function (p) { return p.toLowerCase() === parte.toLowerCase(); });
+            if (coincide) {
+                var mark = document.createElement("mark");
+                mark.className = "ia-clave";
+                mark.textContent = parte;
+                frag.appendChild(mark);
+            } else {
+                frag.appendChild(document.createTextNode(parte));
+            }
+        });
+        return frag;
     }
-
-    /* —— Desplegable: transcripción e historial —— */
 
     function construirTranscripcion() {
+        var contenedorTx = elemento("div", "ia-transcripcion");
+        var estIA = F7.ia ? F7.ia.obtenerEstado() : null;
+        var categorias = (F7.datos.ia && F7.datos.ia.categoriasMinimas) ? F7.datos.ia.categoriasMinimas : [];
+
+        // Cabecera fija: estado del llamante + Información mínima n/5
+        var cab = elemento("div", "ia-cabecera");
+        if (estIA && estIA.estadoLlamante) {
+            var alerta = elemento("div", "ia-estado-llamante");
+            alerta.setAttribute("role", "status");
+            alerta.appendChild(icono("fa-triangle-exclamation"));
+            alerta.appendChild(elemento("span", "", estIA.estadoLlamante));
+            cab.appendChild(alerta);
+        }
+
+        if (categorias.length) {
+            var minima = elemento("div", "ia-minima");
+            var minHead = elemento("div", "ia-minima__head");
+            var minTitulo = elemento("span", "ia-minima__titulo");
+            minTitulo.appendChild(icono("fa-wand-magic-sparkles"));
+            minTitulo.appendChild(document.createTextNode(" Información mínima"));
+            var cubiertas = estIA ? estIA.cubiertas : [];
+            var cuenta = elemento("span", "ia-minima__cuenta", cubiertas.length + "/" + categorias.length);
+            minHead.appendChild(minTitulo);
+            minHead.appendChild(cuenta);
+            minima.appendChild(minHead);
+
+            var chips = elemento("div", "ia-minima__chips");
+            categorias.forEach(function (cat) {
+                var cubierta = cubiertas.indexOf(cat) !== -1;
+                var chip = elemento("span", "ia-chip" + (cubierta ? " is-cubierto" : ""));
+                if (cubierta) chip.appendChild(icono("fa-check"));
+                chip.appendChild(document.createTextNode(cat));
+                chips.appendChild(chip);
+            });
+            minima.appendChild(chips);
+            cab.appendChild(minima);
+        }
+        contenedorTx.appendChild(cab);
+
+        // Mensajes de la conversación
         var lista = elemento("div", "llamada__mensajes");
-        F7.datos.llamada.transcripcion.forEach(function (mensaje) {
-            var esLlamante = mensaje.de === "llamante";
-            var bloque = elemento("div", "llamada__mensaje llamada__mensaje--" + mensaje.de);
-            var autor = esLlamante ? F7.datos.llamada.numero : "Operador 911";
-            bloque.appendChild(elemento("p", "llamada__mensaje-meta", autor + " · " + mensaje.hora));
-            bloque.appendChild(elemento("p", "llamada__mensaje-texto", mensaje.texto));
-            lista.appendChild(bloque);
-        });
-        return lista;
+        var mensajes = estIA ? estIA.mensajes : F7.datos.llamada.transcripcion;
+        if (!mensajes.length) {
+            lista.appendChild(elemento("p", "llamada__vacio", "Esperando audio de la llamada…"));
+        } else {
+            mensajes.forEach(function (mensaje) {
+                var esLlamante = mensaje.de === "llamante";
+                var bloque = elemento("div", "llamada__mensaje llamada__mensaje--" + mensaje.de);
+                var autor = esLlamante ? F7.datos.llamada.numero : "Operador 911";
+                var meta = elemento("p", "llamada__mensaje-meta");
+                if (esLlamante) {
+                    var av = elemento("span", "ia-avatar-llamante");
+                    av.setAttribute("aria-hidden", "true");
+                    av.appendChild(icono("fa-user"));
+                    meta.appendChild(av);
+                }
+                if (esLlamante && mensaje.idioma) {
+                    meta.appendChild(elemento("span", "ia-idioma", mensaje.idioma));
+                }
+                if (mensaje.origenIA) {
+                    var badgeIA = elemento("span", "ia-etiqueta");
+                    badgeIA.appendChild(icono("fa-wand-magic-sparkles"));
+                    badgeIA.appendChild(document.createTextNode(" IA"));
+                    meta.appendChild(badgeIA);
+                }
+                meta.appendChild(document.createTextNode(autor + " · " + mensaje.hora));
+                bloque.appendChild(meta);
+
+                var cuerpo = elemento("p", "llamada__mensaje-texto");
+                cuerpo.appendChild(resaltarPalabrasClave(mensaje.texto, mensaje.palabrasClave));
+                bloque.appendChild(cuerpo);
+
+                if (mensaje.traduccion) {
+                    bloque.appendChild(elemento("p", "ia-traduccion", "Traducción: " + mensaje.traduccion));
+                }
+                lista.appendChild(bloque);
+            });
+        }
+
+        if (estIA && estIA.hablando === "llamante") {
+            var hablando = elemento("div", "ia-hablando");
+            hablando.setAttribute("role", "status");
+            hablando.appendChild(icono("fa-microphone-lines"));
+            hablando.appendChild(elemento("span", "", "Hablando…"));
+            lista.appendChild(hablando);
+        }
+
+        if (estIA && estIA.sugerenciaActual && !estIA.hablando) {
+            var sug = estIA.sugerenciaActual;
+            var card = elemento("div", "ia-sugerencia");
+            card.setAttribute("role", "region");
+            card.setAttribute("aria-label", "IA: Se sugiere preguntar");
+
+            var cardHead = elemento("div", "ia-sugerencia__head");
+            var cardTit = elemento("span", "ia-sugerencia__titulo");
+            cardTit.appendChild(icono("fa-wand-magic-sparkles"));
+            cardTit.appendChild(document.createTextNode(" IA · Se sugiere preguntar"));
+            cardHead.appendChild(cardTit);
+            cardHead.appendChild(elemento("span", "badge badge--info", sug.categoria));
+            card.appendChild(cardHead);
+
+            card.appendChild(elemento("p", "ia-sugerencia__texto", sug.texto));
+
+            var acciones = elemento("div", "ia-sugerencia__acciones");
+
+            var btnUsar = document.createElement("button");
+            btnUsar.type = "button";
+            btnUsar.className = "icon-btn icon-btn--ghost ia-sugerencia__btn";
+            btnUsar.setAttribute("aria-label", "Usar pregunta sugerida");
+            btnUsar.title = "Usar pregunta";
+            btnUsar.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+            btnUsar.addEventListener("click", function () { F7.ia.usarSugerencia(sug.id); });
+
+            var btnOtra = document.createElement("button");
+            btnOtra.type = "button";
+            btnOtra.className = "icon-btn icon-btn--ghost ia-sugerencia__btn";
+            btnOtra.setAttribute("aria-label", "Otra sugerencia de redacción");
+            btnOtra.title = "Otra sugerencia";
+            btnOtra.innerHTML = '<i class="fas fa-rotate" aria-hidden="true"></i>';
+            btnOtra.addEventListener("click", function () { F7.ia.otraSugerencia(); });
+
+            var btnUtil = document.createElement("button");
+            btnUtil.type = "button";
+            btnUtil.className = "icon-btn icon-btn--ghost ia-sugerencia__btn";
+            btnUtil.setAttribute("aria-label", "Marcar como útil (atajo Y)");
+            btnUtil.title = "Útil (Y)";
+            btnUtil.innerHTML = '<i class="fas fa-thumbs-up" aria-hidden="true"></i><kbd class="ia-kbd">Y</kbd>';
+            btnUtil.addEventListener("click", function () { F7.ia.calificarSugerencia(true); });
+
+            var btnNoUtil = document.createElement("button");
+            btnNoUtil.type = "button";
+            btnNoUtil.className = "icon-btn icon-btn--ghost ia-sugerencia__btn";
+            btnNoUtil.setAttribute("aria-label", "Marcar como no útil y descartar (atajo N)");
+            btnNoUtil.title = "No útil (N)";
+            btnNoUtil.innerHTML = '<i class="fas fa-thumbs-down" aria-hidden="true"></i><kbd class="ia-kbd">N</kbd>';
+            btnNoUtil.addEventListener("click", function () { F7.ia.calificarSugerencia(false); });
+
+            acciones.appendChild(btnUsar);
+            acciones.appendChild(btnOtra);
+            acciones.appendChild(btnUtil);
+            acciones.appendChild(btnNoUtil);
+            card.appendChild(acciones);
+
+            if (estIA.cola && estIA.cola.length) {
+                var colaBox = elemento("div", "ia-cola");
+                colaBox.appendChild(elemento("p", "ia-cola__titulo", "Cola de sugerencias · por prioridad"));
+                var colaLista = elemento("ul", "ia-cola__lista");
+                estIA.cola.forEach(function (item) {
+                    var li = elemento("li", "ia-cola__item");
+                    var info = elemento("div", "ia-cola__info");
+                    info.appendChild(elemento("span", "ia-cola__cat", item.categoria));
+                    info.appendChild(elemento("span", "ia-cola__texto", item.texto));
+                    var btnColaUsar = document.createElement("button");
+                    btnColaUsar.type = "button";
+                    btnColaUsar.className = "icon-btn icon-btn--ghost";
+                    btnColaUsar.setAttribute("aria-label", "Usar pregunta de " + item.categoria);
+                    btnColaUsar.title = "Usar pregunta";
+                    btnColaUsar.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i>';
+                    btnColaUsar.addEventListener("click", function () { F7.ia.usarSugerencia(item.id); });
+                    li.appendChild(info);
+                    li.appendChild(btnColaUsar);
+                    colaLista.appendChild(li);
+                });
+                colaBox.appendChild(colaLista);
+                card.appendChild(colaBox);
+            }
+
+            lista.appendChild(card);
+        }
+
+        contenedorTx.appendChild(lista);
+
+        // Pie fijo: traducción automática + check "Llenar información incidente"
+        var pie = elemento("div", "ia-pie");
+        var pieIzq = elemento("span", "ia-pie__izq");
+        pieIzq.appendChild(icono("fa-language"));
+        pieIzq.appendChild(elemento("span", "", "IA · Activada: Traducción automática"));
+        pie.appendChild(pieIzq);
+
+        var chkLbl = document.createElement("label");
+        chkLbl.className = "check ia-pie__check";
+        var chkInp = document.createElement("input");
+        chkInp.type = "checkbox";
+        chkInp.className = "check__input";
+        chkInp.checked = true;
+        var chkTxt = document.createElement("span");
+        chkTxt.className = "check__label";
+        chkTxt.textContent = "Llenar información incidente";
+        chkLbl.appendChild(chkInp);
+        chkLbl.appendChild(chkTxt);
+        pie.appendChild(chkLbl);
+
+        contenedorTx.appendChild(pie);
+
+        return contenedorTx;
     }
 
-    function construirHistorial() {
+    function construirHistorial(registros) {
+        if (!registros.length) {
+            return elemento("p", "llamada__vacio", "Sin registros.");
+        }
         var lista = elemento("ol", "llamada__linea");
-        F7.datos.llamada.historial.forEach(function (llamada) {
+        registros.forEach(function (llamada) {
             var fila = elemento("li", "llamada__registro");
             var variante = llamada.procedente ? "procedente" : "no-procedente";
             fila.appendChild(elemento("span", "llamada__punto llamada__punto--" + variante));
@@ -236,12 +465,12 @@
             cabecera.appendChild(elemento("span", "llamada__tarjeta-fecha", llamada.fecha));
             tarjeta.appendChild(cabecera);
 
-            if (llamada.folio) tarjeta.appendChild(elemento("p", "llamada__tarjeta-folio", llamada.folio));
-
-            var tipo = elemento("div", "llamada__tarjeta-tipo");
-            tipo.appendChild(elemento("span", "llamada__prioridad llamada__prioridad--" + (llamada.prioridad || "ninguna")));
-            tipo.appendChild(elemento("span", "", llamada.tipo));
-            tarjeta.appendChild(tipo);
+            // Folio y tipo en un mismo renglón para hacer la card más compacta y mostrar más registros
+            var lineaPrincipal = elemento("div", "llamada__tarjeta-tipo");
+            if (llamada.folio) lineaPrincipal.appendChild(elemento("span", "llamada__tarjeta-folio", llamada.folio));
+            lineaPrincipal.appendChild(elemento("span", "llamada__prioridad llamada__prioridad--" + (llamada.prioridad || "ninguna")));
+            lineaPrincipal.appendChild(elemento("span", "llamada__tarjeta-tipo-texto", llamada.tipo));
+            tarjeta.appendChild(lineaPrincipal);
 
             tarjeta.appendChild(elemento("p", "llamada__tarjeta-direccion", llamada.direccion));
             fila.appendChild(tarjeta);
@@ -266,6 +495,7 @@
         panel.id = "llamada-panel-" + clave;
         panel.setAttribute("role", "tabpanel");
         panel.setAttribute("aria-labelledby", "llamada-tab-" + clave);
+        panel.hidden = clave !== pestana;
         // El panel se desplaza: con tabindex se puede leer con el teclado.
         panel.tabIndex = 0;
         panel.appendChild(contenido);
@@ -274,32 +504,64 @@
 
     function construirPestanas() {
         var tabs = elemento("div", "tabs llamada__tabs");
+        var historial = F7.datos.llamada.historial;
+        var listaProcedentes = historial.filter(function (item) { return item.procedente; });
+        var listaNoProcedentes = historial.filter(function (item) { return !item.procedente; });
 
         var fila = elemento("div", "llamada__tabs-fila");
         var lista = elemento("div", "tabs__list");
         lista.setAttribute("role", "tablist");
-        lista.setAttribute("aria-label", "Transcripción e historial de la llamada");
-        lista.appendChild(construirPestana("transcripcion", "Transcripción llamada", pestana === "transcripcion"));
-        lista.appendChild(construirPestana("historial", "Historial de llamadas (" + F7.datos.llamada.historial.length + ")", pestana === "historial"));
+        lista.setAttribute("aria-label", "Transcripción, procedentes y no procedentes");
+        lista.appendChild(construirPestana("transcripcion", "Transcripción llamada", desplegado && pestana === "transcripcion"));
+        lista.appendChild(construirPestana("procedentes", "Procedentes (" + contadores.procedentes + ")", desplegado && pestana === "procedentes"));
+        lista.appendChild(construirPestana("no-procedentes", "No procedentes (" + contadores.noProcedentes + ")", desplegado && pestana === "no-procedentes"));
         fila.appendChild(lista);
-        fila.appendChild(boton("llamada__ventana", "fas fa-up-right-from-square", "Abrir en ventana independiente", function () {
-            avisar("Ventana independiente: fuera de esta maqueta");
-        }));
         tabs.appendChild(fila);
 
-        tabs.appendChild(construirPanel("transcripcion", construirTranscripcion()));
-        tabs.appendChild(construirPanel("historial", construirHistorial()));
+        if (desplegado) {
+            tabs.appendChild(construirPanel("transcripcion", construirTranscripcion()));
+            tabs.appendChild(construirPanel("procedentes", construirHistorial(listaProcedentes)));
+            tabs.appendChild(construirPanel("no-procedentes", construirHistorial(listaNoProcedentes)));
+        }
 
-        // components.js (SaimonDS.init, que se llama en pintar) maneja clic y flechas.
-        // Aquí solo se recuerda la pestaña elegida: con clic, y con el foco que mueven las flechas.
-        function recordar(evento) {
+        // Al hacer clic en un tab cuando está contraído, despliega ese tab;
+        // si ya está abierto y se pulsa otro tab, cambia de panel; si se pulsa el mismo, contrae.
+        lista.addEventListener("click", function (evento) {
             var tab = evento.target.closest('[role="tab"]');
             if (!tab) return;
-            pestana = tab.dataset.pestana;
+            var clave = tab.dataset.pestana;
+            if (!desplegado) {
+                pestana = clave;
+                desplegado = true;
+            } else if (pestana === clave) {
+                desplegado = false;
+            } else {
+                pestana = clave;
+            }
             F7.almacen.escribir(CLAVE_PESTANA, pestana);
-        }
-        lista.addEventListener("click", recordar);
-        lista.addEventListener("focusin", recordar);
+            pintar();
+            var nuevo = destino.querySelector('[data-pestana="' + clave + '"]');
+            if (nuevo) nuevo.focus();
+        });
+
+        lista.addEventListener("keydown", function (evento) {
+            var botones = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
+            var i = botones.indexOf(document.activeElement);
+            if (i === -1) return;
+            var siguiente = null;
+            if (evento.key === "ArrowRight") siguiente = botones[(i + 1) % botones.length];
+            else if (evento.key === "ArrowLeft") siguiente = botones[(i - 1 + botones.length) % botones.length];
+            else if (evento.key === "Home") siguiente = botones[0];
+            else if (evento.key === "End") siguiente = botones[botones.length - 1];
+            if (!siguiente) return;
+            evento.preventDefault();
+            pestana = siguiente.dataset.pestana;
+            desplegado = true;
+            F7.almacen.escribir(CLAVE_PESTANA, pestana);
+            pintar();
+            var enfocado = destino.querySelector('[data-pestana="' + pestana + '"]');
+            if (enfocado) enfocado.focus();
+        });
         return tabs;
     }
 
@@ -380,32 +642,44 @@
         marcador.appendChild(punto);
     }
 
-    // Solo con la llamada en progreso o en lista negra: sin llamada (y entrante, aún sin contestar) no hay marcador.
+    function actualizarUbicacionMarcador() {
+        if (!marcador) return;
+        var fuente = usandoDefault ? F7.datos.llamada.ubicacionDefault : F7.datos.llamada.ubicacion;
+        var etiqueta = marcador.querySelector(".llamada-marcador__etiqueta");
+        var direccion = marcador.querySelector(".llamada-marcador__direccion");
+        var ciudad = marcador.querySelector(".llamada-marcador__ciudad");
+        var coords = marcador.querySelector(".llamada-marcador__coordenadas");
+        if (etiqueta) etiqueta.textContent = usandoDefault ? fuente.etiqueta : "ANI / ALI";
+        if (direccion) direccion.textContent = fuente.direccion;
+        if (ciudad) ciudad.textContent = fuente.ciudad;
+        if (coords) {
+            coords.replaceChildren();
+            [["Longitud: ", fuente.longitud], ["Latitud: ", fuente.latitud]].forEach(function (par) {
+                var dato = elemento("span", "");
+                dato.appendChild(elemento("strong", "", par[0]));
+                dato.appendChild(document.createTextNode(par[1]));
+                coords.appendChild(dato);
+            });
+        }
+    }
+
+    // Solo con llamada en curso (en progreso, lista blanca, lista negra o medida cautelar).
     function mostrarMarcador() {
-        marcador.hidden = estado !== "en-progreso" && estado !== "lista-negra";
+        marcador.hidden = estado === "sin-llamada" || estado === "entrante";
         if (botonCrear) {
             botonCrear.disabled = incidente;
             botonCrear.title = incidente ? "Ya hay un incidente abierto" : "";
         }
     }
 
-    // Opción A (Figma 377:97891 y 377:97923): encabezado con datos de la llamada,
-    // y debajo los contadores con el chevron al final de la misma fila.
+    // Opción A (Figma 377:97891 y 377:97923): encabezado con datos de la llamada y debajo las pestañas siempre visibles.
     function pintarIntegrada() {
         var encabezado = elemento("div", "llamada__encabezado");
         encabezado.appendChild(construirCabecera(false));
         integrado.appendChild(encabezado);
-        if (estado === "lista-negra") integrado.appendChild(construirAlertaListaNegra());
 
-        var desglose = elemento("div", "llamada__desglose");
-        desglose.appendChild(construirContadores());
-        desglose.appendChild(construirDesplegar());
-        integrado.appendChild(desglose);
-
-        if (desplegado) {
-            integrado.appendChild(construirPestanas());
-            SaimonDS.init(integrado);
-        }
+        integrado.appendChild(construirPestanas());
+        integrado.appendChild(construirDesplegar());
     }
 
     function pintar() {
@@ -433,16 +707,22 @@
             return;
         }
         contenedor.appendChild(construirCabecera(true));
-        if (estado === "lista-negra") contenedor.appendChild(construirAlertaListaNegra());
         // "No procedente" solo existe antes de crear el incidente
         if (!incidente) contenedor.appendChild(construirMotivos());
-        contenedor.appendChild(construirContadores());
-        if (desplegado) {
-            contenedor.appendChild(construirPestanas());
-            // Las pestañas se crean cada vez que se pinta: components.js las conecta ya dentro del documento.
-            SaimonDS.init(contenedor);
-        }
+        contenedor.appendChild(construirPestanas());
         contenedor.appendChild(construirDesplegar());
+        contenedor.appendChild(construirRedimensionar());
+    }
+
+    function construirRedimensionar() {
+        var asa = elemento("div", "llamada__redimensionar");
+        asa.tabIndex = 0;
+        asa.setAttribute("role", "separator");
+        asa.setAttribute("aria-orientation", "horizontal");
+        asa.setAttribute("aria-label", "Cambiar tamaño de la llamada: arrastre la esquina o use las flechas");
+        asa.title = "Cambiar tamaño";
+        asa.appendChild(icono("fas fa-up-right-and-down-left-from-center"));
+        return asa;
     }
 
     function cambiarEstado(nuevo) {
@@ -507,7 +787,7 @@
 
         contenedor.addEventListener("pointerdown", function (evento) {
             var asa = evento.target.closest(".llamada__asa");
-            if (!asa || evento.button !== 0) return;
+            if (!asa || evento.button !== 0 || evento.target.closest("button")) return;
             evento.preventDefault();
             asa.setPointerCapture(evento.pointerId);
             contenedor.classList.add("is-dragging");
@@ -565,6 +845,91 @@
         }
     }
 
+    /* —— Redimensionado dinámico de la llamada flotante (mouse, táctil y teclado) —— */
+
+    function aplicarTamano(ancho, altoScroll, guardar) {
+        var mapa = contenedor.parentElement;
+        var maxAncho = Math.min(ANCHO_MAX, Math.max(ANCHO_MIN, mapa.clientWidth - 32));
+        var nuevoAncho = Math.min(Math.max(ANCHO_MIN, Math.round(ancho)), maxAncho);
+        // Sin tope fijo vertical: deja estirar el desplegable hasta el borde inferior del mapa.
+        var cajaMapa = mapa.getBoundingClientRect();
+        var cajaCard = contenedor.getBoundingClientRect();
+        var panel = contenedor.querySelector(".llamada__panel:not([hidden])");
+        var altoFijo = panel ? (contenedor.offsetHeight - panel.offsetHeight) : contenedor.offsetHeight;
+        var topRelativo = Math.max(0, cajaCard.top - cajaMapa.top);
+        var maxScroll = Math.max(SCROLL_MIN, Math.floor(mapa.clientHeight - topRelativo - altoFijo - 8));
+        var nuevoScroll = typeof altoScroll === "number"
+            ? Math.min(Math.max(SCROLL_MIN, Math.round(altoScroll)), maxScroll)
+            : (tamano ? tamano.altoScroll : null);
+
+        tamano = { ancho: nuevoAncho, altoScroll: nuevoScroll };
+        contenedor.style.setProperty("--f7-llamada-width", nuevoAncho + "px");
+        if (nuevoScroll !== null) {
+            contenedor.style.setProperty("--f7-llamada-scroll-alto", nuevoScroll + "px");
+        }
+        if (posicion) colocar(posicion.x, posicion.y, false);
+        if (guardar) F7.almacen.escribir(CLAVE_TAMANO, JSON.stringify(tamano));
+    }
+
+    function iniciarRedimensionado() {
+        var mapa = contenedor.parentElement;
+
+        contenedor.addEventListener("pointerdown", function (evento) {
+            var asa = evento.target.closest(".llamada__redimensionar");
+            if (!asa || evento.button !== 0) return;
+            evento.preventDefault();
+            try { asa.setPointerCapture(evento.pointerId); } catch (error) { /* sin captura */ }
+            contenedor.classList.add("is-resizing");
+            mapa.classList.add("is-arrastrando");
+
+            var inicioX = evento.clientX;
+            var inicioY = evento.clientY;
+            var anchoInicial = contenedor.offsetWidth;
+            var panel = contenedor.querySelector(".llamada__panel:not([hidden])");
+            var scrollInicial = panel ? panel.offsetHeight : (tamano && tamano.altoScroll ? tamano.altoScroll : 250);
+
+            function mover(e) {
+                var dx = e.clientX - inicioX;
+                var dy = e.clientY - inicioY;
+                aplicarTamano(anchoInicial + dx, desplegado ? scrollInicial + dy : (tamano ? tamano.altoScroll : null), false);
+            }
+
+            function soltar() {
+                asa.removeEventListener("pointermove", mover);
+                asa.removeEventListener("pointerup", soltar);
+                asa.removeEventListener("pointercancel", soltar);
+                contenedor.classList.remove("is-resizing");
+                mapa.classList.remove("is-arrastrando");
+                if (tamano) aplicarTamano(tamano.ancho, tamano.altoScroll, true);
+            }
+
+            asa.addEventListener("pointermove", mover);
+            asa.addEventListener("pointerup", soltar);
+            asa.addEventListener("pointercancel", soltar);
+        });
+
+        contenedor.addEventListener("keydown", function (evento) {
+            if (!evento.target.classList.contains("llamada__redimensionar")) return;
+            var dx = evento.key === "ArrowRight" ? PASO_TECLADO : (evento.key === "ArrowLeft" ? -PASO_TECLADO : 0);
+            var dy = evento.key === "ArrowDown" ? PASO_TECLADO : (evento.key === "ArrowUp" ? -PASO_TECLADO : 0);
+            if (!dx && !dy) return;
+            evento.preventDefault();
+            var anchoActual = contenedor.offsetWidth;
+            var panel = contenedor.querySelector(".llamada__panel:not([hidden])");
+            var scrollActual = panel ? panel.offsetHeight : (tamano && tamano.altoScroll ? tamano.altoScroll : 250);
+            aplicarTamano(anchoActual + dx, desplegado && dy ? scrollActual + dy : (tamano ? tamano.altoScroll : null), true);
+        });
+
+        try {
+            var guardado = JSON.parse(F7.almacen.leer(CLAVE_TAMANO));
+            if (guardado && typeof guardado.ancho === "number") {
+                aplicarTamano(guardado.ancho, guardado.altoScroll, false);
+            }
+        } catch (error) {
+            // Tamaño guardado no válido: se queda el inicial.
+        }
+    }
+
     F7.llamada = {
         // alCambiarEstado(estado, incidente) se llama al arrancar y con cada cambio de estado o de incidente.
         iniciar: function (elementoContenedor, elementoIntegrado, elementoMarcador, alCambiarEstado) {
@@ -583,6 +948,45 @@
             if (enLlamada()) iniciarReloj();
             pintar();
             iniciarArrastre();
+            iniciarRedimensionado();
+            var botonDefault = document.getElementById("mapa-default");
+            if (botonDefault) {
+                botonDefault.addEventListener("click", function () {
+                    usandoDefault = !usandoDefault;
+                    botonDefault.classList.toggle("is-activo", usandoDefault);
+                    botonDefault.setAttribute("aria-pressed", usandoDefault ? "true" : "false");
+                    actualizarUbicacionMarcador();
+                    avisar(usandoDefault
+                        ? "Mostrando ubicación Default: " + F7.datos.llamada.ubicacionDefault.ciudad
+                        : "Mostrando ubicación ANI / ALI");
+                });
+            }
+            if (F7.ia) {
+                F7.ia.suscribir(function () {
+                    if (!desplegado || pestana !== "transcripcion") return;
+                    var panelTx = document.querySelector(".llamada__panel[data-panel='transcripcion']") ||
+                        contenedor.querySelector(".llamada__panel:not([hidden])") ||
+                        contenedorIntegrado.querySelector(".llamada__panel:not([hidden])");
+                    if (panelTx) {
+                        var estabaAbajo = (panelTx.scrollHeight - panelTx.scrollTop - panelTx.clientHeight) < 36;
+                        panelTx.replaceChildren(construirTranscripcion());
+                        if (estabaAbajo) panelTx.scrollTop = panelTx.scrollHeight;
+                    }
+                });
+                document.addEventListener("keydown", function (evento) {
+                    if (!desplegado || pestana !== "transcripcion") return;
+                    var tag = evento.target && evento.target.tagName ? evento.target.tagName.toLowerCase() : "";
+                    if (tag === "input" || tag === "textarea" || tag === "select" || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+                    var k = evento.key ? evento.key.toLowerCase() : "";
+                    if (k === "y") {
+                        evento.preventDefault();
+                        F7.ia.calificarSugerencia(true);
+                    } else if (k === "n") {
+                        evento.preventDefault();
+                        F7.ia.calificarSugerencia(false);
+                    }
+                });
+            }
             alCambiar(estado, incidente);
         },
         cambiarEstado: cambiarEstado,
