@@ -2258,13 +2258,19 @@ body {
     color: var(--text-primary);
 }
 
-/* —— Sección Análisis de llamada (IA · captura rápida) —— */
+/* —— Pestaña Análisis de llamada (IA · captura rápida) —— */
 
-.capture-seccion--ia {
-    border-top-color: var(--f7-accent-cyan);
+.analisis-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
 }
 
-.capture-seccion__titulo--ia {
+.analisis-panel[hidden] {
+    display: none;
+}
+
+.ia-analisis__titulo {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-xs);

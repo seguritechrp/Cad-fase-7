@@ -16,7 +16,7 @@
     "use strict";
 
     var CLAVE_ORDEN = "f7-maqueta:captura-orden";
-    var ORDEN_PREDETERMINADO = ["descripcion", "tipificacion", "analisis", "direccion"];
+    var ORDEN_PREDETERMINADO = ["descripcion", "tipificacion", "direccion"];
     var UMBRAL_ARRASTRE = 4;      // píxeles que hay que mover el asa antes de que cuente como arrastre
     var BORDE_DESPLAZAMIENTO = 48; // franja junto al borde del panel donde el arrastre desplaza el contenido
     var VELOCIDAD_DESPLAZAMIENTO = 12;
@@ -1371,12 +1371,14 @@
         var btnInvolucrados = document.getElementById("rail-involucrados");
         var btnResultados = document.getElementById("rail-resultados");
         var btnLineas = document.getElementById("rail-lineas");
+        var btnAnalisis = document.getElementById("rail-analisis");
         var formCaptura = document.getElementById("captura-form");
         var panelLlamante = document.getElementById("captura-llamante");
         var panelNotas = document.getElementById("captura-notas");
         var panelInvolucrados = document.getElementById("captura-involucrados");
         var panelResultados = document.getElementById("captura-resultados");
         var panelLineas = document.getElementById("captura-lineas");
+        var panelAnalisis = document.getElementById("captura-analisis");
         if (!btnCaptura || !btnInvolucrados || !formCaptura || !panelInvolucrados) return;
 
         actualizarBadgeRailInvolucrados();
@@ -1388,6 +1390,7 @@
             panelInvolucrados.hidden = vista !== "involucrados";
             if (panelResultados) panelResultados.hidden = vista !== "resultados";
             if (panelLineas) panelLineas.hidden = vista !== "lineas";
+            if (panelAnalisis) panelAnalisis.hidden = vista !== "analisis";
 
             btnCaptura.setAttribute("aria-current", vista === "captura" ? "true" : "false");
             if (btnLlamante) btnLlamante.setAttribute("aria-current", vista === "llamante" ? "true" : "false");
@@ -1395,6 +1398,7 @@
             btnInvolucrados.setAttribute("aria-current", vista === "involucrados" ? "true" : "false");
             if (btnResultados) btnResultados.setAttribute("aria-current", vista === "resultados" ? "true" : "false");
             if (btnLineas) btnLineas.setAttribute("aria-current", vista === "lineas" ? "true" : "false");
+            if (btnAnalisis) btnAnalisis.setAttribute("aria-current", vista === "analisis" ? "true" : "false");
 
             if (vista === "llamante" && panelLlamante) pintarLlamante(panelLlamante);
             if (vista === "notas" && panelNotas) pintarNotas(panelNotas);
@@ -1409,6 +1413,7 @@
         btnInvolucrados.addEventListener("click", function () { mostrar("involucrados"); });
         if (btnResultados) btnResultados.addEventListener("click", function () { mostrar("resultados"); });
         if (btnLineas) btnLineas.addEventListener("click", function () { mostrar("lineas"); });
+        if (btnAnalisis) btnAnalisis.addEventListener("click", function () { mostrar("analisis"); });
     }
 
     /* —— Pestaña Buscar (GeoIT) —— */
@@ -1820,7 +1825,7 @@
     var copiarResumenADescripcion = false;
 
     function iniciarAnalisisIA() {
-        var raiz = document.getElementById("captura-analisis-cuerpo");
+        var raiz = document.getElementById("captura-analisis");
         if (!raiz || !F7.ia) return;
 
         function sincronizarDescripcion(resumen) {
@@ -2039,7 +2044,15 @@
                 wrap.appendChild(bInv);
             }
 
-            raiz.replaceChildren(wrap);
+            var tituloPanel = document.createElement("h3");
+            tituloPanel.className = "llamante__titulo ia-analisis__titulo";
+            var icoTitulo = document.createElement("i");
+            icoTitulo.className = "fas fa-wand-magic-sparkles";
+            icoTitulo.setAttribute("aria-hidden", "true");
+            tituloPanel.appendChild(icoTitulo);
+            tituloPanel.appendChild(document.createTextNode(" IA · Análisis de llamada"));
+
+            raiz.replaceChildren(tituloPanel, wrap);
         }
 
         F7.ia.suscribir(function (est) {

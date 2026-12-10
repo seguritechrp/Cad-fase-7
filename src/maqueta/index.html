@@ -213,6 +213,9 @@
                     <button class="capture__rail-btn" type="button" id="rail-resultados" aria-label="Resultados" title="Resultados"><i class="fas fa-list-check" aria-hidden="true"></i></button>
                     <button class="capture__rail-btn" type="button" id="rail-lineas" aria-label="Líneas de acción" title="Líneas de acción"><i class="fas fa-flag" aria-hidden="true"></i></button>
                 </div>
+                <div class="capture__rail-group">
+                    <button class="capture__rail-btn" type="button" id="rail-analisis" aria-label="IA · Análisis de llamada" title="IA · Análisis de llamada"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></button>
+                </div>
             </nav>
 
             <div class="capture__body">
@@ -518,14 +521,6 @@
                             </div>
                         </div>
                     </section>
-
-                    <section class="capture-seccion capture-seccion--ia" data-seccion="analisis" aria-labelledby="titulo-seccion-analisis">
-                        <div class="capture-seccion__cabecera">
-                            <button class="capture-seccion__asa" type="button" aria-label="Mover la sección IA · Análisis de llamada" aria-describedby="captura-ayuda-orden"><i class="fas fa-grip-vertical" aria-hidden="true"></i></button>
-                            <h3 class="capture-seccion__titulo capture-seccion__titulo--ia" id="titulo-seccion-analisis"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> IA · Análisis de llamada</h3>
-                        </div>
-                        <div class="capture-seccion__cuerpo" id="captura-analisis-cuerpo"></div>
-                    </section>
                     </div>
                 </form>
                 <!-- Vista de Datos del llamante (HU02): la pinta js/captura.js -->
@@ -538,6 +533,8 @@
                 <section class="resultados" id="captura-resultados" aria-label="Resultados" hidden></section>
                 <!-- Vista de Líneas de acción (HU06): la pinta js/captura.js -->
                 <section class="lineas" id="captura-lineas" aria-label="Líneas de acción" hidden></section>
+                <!-- Vista de IA · Análisis de llamada (7d): la pinta js/captura.js -->
+                <section class="analisis-panel" id="captura-analisis" aria-label="IA · Análisis de llamada" hidden></section>
                 </div>
             </div>
             </section>
