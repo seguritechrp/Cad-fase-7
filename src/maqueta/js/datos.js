@@ -239,46 +239,109 @@ window.F7 = {
                 longitud: "-98.75913",
                 latitud: "20.10106"
             },
-            // Últimos 5 folios procedentes del número que llama (7g, Figma 488:113730)
+            // Últimos 5 folios procedentes del número que llama (7g · HU16–18.4, Figma 488:113730)
             ultimosFolios: [
                 {
                     folio: "2600001155",
+                    estatus: "abierto",
                     tipo: "NO IDENTIFICADA",
                     origen: "Alarma vecinal",
-                    ubicacion: "Centro SICT Hidalgo, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
-                    fecha: "10/12/2026 · 10:28 hrs",
+                    ubicacion: "Centro SICT Hidalgo s/n, entre Blvd. Felipe Ángeles y Calle 5 de Mayo, Col. Venta Prieta, Pachuca de Soto, Hidalgo · Lat 20.08215, Long -98.77124",
+                    fecha: "10/12/2026 - 10:28:14 hrs",
+                    fechaIso: "2026-12-10T10:28:14",
                     prioridad: "baja"
                 },
                 {
                     folio: "2600001149",
+                    estatus: "despachado",
                     tipo: "ABANDONO DE PERSONA",
                     origen: "Alarma vecinal",
-                    ubicacion: "Centro SICT Hidalgo DDD, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
-                    fecha: "07/12/2026 · 14:57 hrs",
+                    ubicacion: "Centro SICT Hidalgo DDD, entre Blvd. Felipe Ángeles y Av. Universidad, Col. Venta Prieta, Pachuca de Soto, Hidalgo · Lat 20.08240, Long -98.77098",
+                    fecha: "07/12/2026 - 14:57:32 hrs",
+                    fechaIso: "2026-12-07T14:57:32",
                     prioridad: "media"
                 },
                 {
                     folio: "2600001126",
+                    estatus: "cerrado",
                     tipo: "ACCIDENTE ACUÁTICO CON LESIONADOS",
                     origen: "Llamada en la línea de emergencia",
-                    ubicacion: "Prueba, La Moraleja, Pachuca de Soto, Hidalgo, CP 42083",
-                    fecha: "01/12/2026 · 10:37 hrs",
+                    ubicacion: "Calle Prueba 14, entre Av. Revolución y Calle Morelos, Col. La Moraleja, Pachuca de Soto, Hidalgo · Lat 20.09102, Long -98.76541",
+                    fecha: "01/12/2026 - 10:37:05 hrs",
+                    fechaIso: "2026-12-01T10:37:05",
                     prioridad: "alta"
                 },
                 {
                     folio: "2600001110",
+                    estatus: "cerrado",
                     tipo: "ABUSO DE AUTORIDAD",
                     origen: "Alarma vecinal",
-                    ubicacion: "Centro SICT Hidalgo, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
-                    fecha: "30/11/2026 · 09:35 hrs",
+                    ubicacion: "Centro SICT Hidalgo s/n, entre Blvd. Felipe Ángeles y Calle 5 de Mayo, Col. Venta Prieta, Pachuca de Soto, Hidalgo · Lat 20.08215, Long -98.72936",
+                    fecha: "30/11/2026 - 09:35:48 hrs",
+                    fechaIso: "2026-11-30T09:35:48",
                     prioridad: "media"
                 },
                 {
                     folio: "2600001098",
+                    estatus: "abierto",
                     tipo: "ROBO A CASA HABITACIÓN",
                     origen: "Llamada en la línea de emergencia",
-                    ubicacion: "Calle Hidalgo 18, Col. Periodistas, Pachuca de Soto, Hidalgo, CP 42060",
-                    fecha: "28/11/2026 · 21:14 hrs",
+                    ubicacion: "Calle Hidalgo 18, entre Calle Juárez y Calle Allende, Col. Periodistas, Pachuca de Soto, Hidalgo · Lat 20.11684, Long -98.73812",
+                    fecha: "28/11/2026 - 21:14:20 hrs",
+                    fechaIso: "2026-11-28T21:14:20",
+                    prioridad: "alta"
+                }
+            ],
+            // Últimos 5 folios generados dentro del radio configurado (HU16 · switch "Folios cercanos")
+            foliosCercanos: [
+                {
+                    folio: "2600001161",
+                    estatus: "despachado",
+                    tipo: "ACCIDENTE VIAL CON LESIONADOS",
+                    origen: "Llamada en la línea de emergencia",
+                    ubicacion: "Blvd. Felipe Ángeles 1420, entre Av. del Palmar y Calle Reforma, Col. Venta Prieta, Pachuca de Soto, Hidalgo · Lat 20.08310, Long -98.77190",
+                    fecha: "11/12/2026 - 11:18:45 hrs",
+                    fechaIso: "2026-12-11T11:18:45",
+                    prioridad: "alta"
+                },
+                {
+                    folio: "2600001158",
+                    estatus: "abierto",
+                    tipo: "RIÑA",
+                    origen: "Botón de pánico",
+                    ubicacion: "Av. Revolución 305, entre Calle 16 de Enero y Calle Guerrero, Col. Periodistas, Pachuca de Soto, Hidalgo · Lat 20.11520, Long -98.73640",
+                    fecha: "10/12/2026 - 19:42:11 hrs",
+                    fechaIso: "2026-12-10T19:42:11",
+                    prioridad: "media"
+                },
+                {
+                    folio: "2600001155",
+                    estatus: "abierto",
+                    tipo: "NO IDENTIFICADA",
+                    origen: "Alarma vecinal",
+                    ubicacion: "Centro SICT Hidalgo s/n, entre Blvd. Felipe Ángeles y Calle 5 de Mayo, Col. Venta Prieta, Pachuca de Soto, Hidalgo · Lat 20.08215, Long -98.77124",
+                    fecha: "10/12/2026 - 10:28:14 hrs",
+                    fechaIso: "2026-12-10T10:28:14",
+                    prioridad: "baja"
+                },
+                {
+                    folio: "2600001151",
+                    estatus: "cerrado",
+                    tipo: "VEHÍCULO ABANDONADO",
+                    origen: "Llamada en la línea de emergencia",
+                    ubicacion: "Calle Morelos 88, entre Calle Matamoros y Calle Allende, Col. Centro, Pachuca de Soto, Hidalgo · Lat 20.12290, Long -98.73210",
+                    fecha: "08/12/2026 - 08:15:39 hrs",
+                    fechaIso: "2026-12-08T08:15:39",
+                    prioridad: "media"
+                },
+                {
+                    folio: "2600001144",
+                    estatus: "cerrado",
+                    tipo: "INCENDIO DE CASA HABITACIÓN",
+                    origen: "Llamada en la línea de emergencia",
+                    ubicacion: "Calle Pino Suárez 412, entre Calle Juárez y Calle Zaragoza, Col. Santa Julia, Pachuca de Soto, Hidalgo · Lat 20.10455, Long -98.75830",
+                    fecha: "05/12/2026 - 22:09:50 hrs",
+                    fechaIso: "2026-12-05T22:09:50",
                     prioridad: "alta"
                 }
             ],

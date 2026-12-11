@@ -33,6 +33,8 @@
     var estado = "sin-llamada";
     var desplegado = false;
     var pestana = "transcripcion";
+    var foliosCercanosActivos = false;
+    var ordenFechaDesc = true;
     var usandoDefault = false;
     var posicion = null;
     var tamano = null;
@@ -498,13 +500,23 @@
         fila.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
     }
 
+    function obtenerListaUltimosFolios() {
+        var fuente = foliosCercanosActivos ? F7.datos.llamada.foliosCercanos : F7.datos.llamada.ultimosFolios;
+        var copia = (fuente || []).slice(0, 5);
+        copia.sort(function (a, b) {
+            var fa = a.fechaIso || "";
+            var fb = b.fechaIso || "";
+            if (fa === fb) return 0;
+            return ordenFechaDesc ? (fa < fb ? 1 : -1) : (fa > fb ? 1 : -1);
+        });
+        return copia;
+    }
+
     function construirUltimosFolios() {
-        var folios = (F7.datos.llamada.ultimosFolios || []).slice(0, 5);
+        var folios = obtenerListaUltimosFolios();
         if (!folios.length) {
             var vacio = elemento("div", "llamada__ultimos-vacio");
-            vacio.appendChild(icono("fas fa-folder-open llamada__ultimos-vacio-icono"));
-            vacio.appendChild(elemento("p", "llamada__ultimos-vacio-titulo", "Sin folios procedentes"));
-            vacio.appendChild(elemento("p", "llamada__ultimos-vacio-texto", "Este número no tiene folios procedentes registrados."));
+            vacio.appendChild(elemento("p", "llamada__ultimos-vacio-texto", "No se encontraron registros para visualizar"));
             return vacio;
         }
 
@@ -513,16 +525,23 @@
 
         folios.forEach(function (item) {
             var prio = item.prioridad || "baja";
+            var estatus = item.estatus || "abierto";
+            var esCerrado = estatus === "cerrado";
             var etiquetaPrio = nombresPrioridad[prio] || ("Prioridad " + prio);
-            var tarjeta = elemento("li", "llamada__folio-card llamada__folio-card--" + prio);
-            tarjeta.setAttribute("aria-label", "Folio " + item.folio + ", " + etiquetaPrio + ", " + item.tipo);
+            var etiquetaEstatus = estatus.toUpperCase();
+            var claseTarjeta = "llamada__folio-card llamada__folio-card--" + prio + (esCerrado ? " llamada__folio-card--cerrado" : "");
+            var tarjeta = elemento("li", claseTarjeta);
+            tarjeta.setAttribute("aria-label", "Folio " + item.folio + ", " + etiquetaEstatus + ", " + etiquetaPrio + ", " + item.tipo);
 
             var cabecera = elemento("div", "llamada__folio-cabecera");
+            var folioGrupo = elemento("div", "llamada__folio-grupo");
             var btnFolio = elemento("button", "llamada__folio-link", item.folio);
             btnFolio.type = "button";
             btnFolio.setAttribute("aria-label", "Ver vista previa del folio " + item.folio);
             btnFolio.addEventListener("click", function () { abrirVistaPreviaFolio(item.folio); });
-            cabecera.appendChild(btnFolio);
+            folioGrupo.appendChild(btnFolio);
+            folioGrupo.appendChild(elemento("span", "llamada__folio-estatus llamada__folio-estatus--" + estatus, etiquetaEstatus));
+            cabecera.appendChild(folioGrupo);
             cabecera.appendChild(elemento("span", "llamada__folio-fecha", item.fecha));
             tarjeta.appendChild(cabecera);
 
@@ -533,29 +552,40 @@
             var acciones = elemento("div", "llamada__folio-acciones");
             [
                 {
-                    id: "ver",
+                    id: "complementar",
                     icono: "fas fa-eye",
-                    etiqueta: "Ver vista previa del folio",
-                    alPulsar: function () { abrirVistaPreviaFolio(item.folio); }
+                    etiqueta: "Complementar información",
+                    deshabilitado: esCerrado,
+                    tooltip: esCerrado ? "Complementar información: el folio está cerrado" : "Complementar información",
+                    alPulsar: function () {
+                        desplegado = false;
+                        pintar();
+                        avisar("Complementar información del folio " + item.folio + ": pantalla fuera de esta maqueta");
+                    }
                 },
                 {
                     id: "reactivar",
                     icono: "fas fa-folder-open",
-                    etiqueta: "Reactivar folio",
-                    alPulsar: function () { avisar("Folio reactivado"); }
+                    etiqueta: "Reactivar incidente",
+                    deshabilitado: !esCerrado,
+                    tooltip: !esCerrado ? "Reactivar incidente: solo para folios cerrados" : "Reactivar incidente",
+                    alPulsar: function () { avisar("Reactivar incidente: pantalla fuera de esta maqueta"); }
                 },
                 {
                     id: "asociar",
                     icono: "fas fa-arrow-right",
-                    etiqueta: "Asociar llamada al folio",
-                    alPulsar: function () { avisar("Llamada asociada al folio " + item.folio); }
+                    etiqueta: "Asociar llamada",
+                    deshabilitado: false,
+                    tooltip: "Asociar llamada",
+                    alPulsar: function () { avisar("Asociar llamada: pantalla fuera de esta maqueta"); }
                 }
             ].forEach(function (op) {
                 var wrap = elemento("span", "llamada__folio-accion-wrap");
                 var idTip = "ultimo-folio-" + item.folio + "-" + op.id;
-                var btn = boton("llamada__folio-btn", op.icono, op.etiqueta, op.alPulsar);
+                var btn = boton("llamada__folio-btn", op.icono, op.tooltip, op.alPulsar);
+                btn.disabled = op.deshabilitado;
                 btn.setAttribute("aria-describedby", idTip);
-                var tip = elemento("span", "llamada-tooltip llamada__folio-tooltip", op.etiqueta);
+                var tip = elemento("span", "llamada-tooltip llamada__folio-tooltip", op.tooltip);
                 tip.id = idTip;
                 tip.setAttribute("role", "tooltip");
                 wrap.appendChild(btn);
@@ -597,13 +627,12 @@
         if (clave === "transcripcion") return "Transcripción de la llamada";
         if (clave === "procedentes") return "Llamadas procedentes (" + contadores.procedentes + ")";
         if (clave === "no-procedentes") return "Llamadas no procedentes (" + contadores.noProcedentes + ")";
-        var hayFolios = F7.datos.llamada.ultimosFolios && F7.datos.llamada.ultimosFolios.length > 0;
-        return (hayFolios ? "Últimos 5 folios procedentes del " : "Folios procedentes del ") + F7.datos.llamada.numero;
+        return foliosCercanosActivos
+            ? "Últimos 5 folios generados dentro del radio configurado"
+            : "Últimos 5 folios del " + F7.datos.llamada.numero;
     }
 
     function construirCabeceraPanel(clave) {
-        var barra = elemento("div", "llamada__panel-cabecera");
-        barra.appendChild(elemento("p", "llamada__panel-titulo", tituloPanel(clave)));
         var btnVentana = boton(
             "icon-btn icon-btn--ghost llamada__ventana",
             "fas fa-arrow-up-right-from-square",
@@ -611,8 +640,58 @@
             function () { avisar("Abrir en ventana independiente: fuera de esta maqueta"); }
         );
         btnVentana.title = "Abrir en ventana independiente";
-        barra.appendChild(btnVentana);
-        return barra;
+
+        if (clave !== "ultimos-folios") {
+            var barra = elemento("div", "llamada__panel-cabecera");
+            barra.appendChild(elemento("p", "llamada__panel-titulo", tituloPanel(clave)));
+            barra.appendChild(btnVentana);
+            return barra;
+        }
+
+        var bloque = elemento("div", "llamada__ultimos-cabecera");
+        var controles = elemento("div", "llamada__ultimos-controles");
+
+        var btnSwitch = elemento("button", "llamada__switch");
+        btnSwitch.type = "button";
+        btnSwitch.setAttribute("role", "switch");
+        btnSwitch.setAttribute("aria-checked", foliosCercanosActivos ? "true" : "false");
+        btnSwitch.dataset.control = "folios-cercanos";
+        var riel = elemento("span", "llamada__switch-riel");
+        riel.setAttribute("aria-hidden", "true");
+        riel.appendChild(elemento("span", "llamada__switch-perilla"));
+        btnSwitch.appendChild(riel);
+        btnSwitch.appendChild(elemento("span", "llamada__switch-texto", "Folios cercanos"));
+        btnSwitch.addEventListener("click", function () {
+            foliosCercanosActivos = !foliosCercanosActivos;
+            pintar();
+            var enfocado = destino.querySelector('[data-control="folios-cercanos"]');
+            if (enfocado) enfocado.focus();
+        });
+        controles.appendChild(btnSwitch);
+
+        var derecha = elemento("div", "llamada__ultimos-derecha");
+        var btnFecha = elemento("button", "llamada__orden-fecha");
+        btnFecha.type = "button";
+        btnFecha.dataset.control = "orden-fecha";
+        btnFecha.setAttribute("aria-label", ordenFechaDesc
+            ? "Ordenar por fecha, más reciente primero"
+            : "Ordenar por fecha, más antiguo primero");
+        btnFecha.title = ordenFechaDesc ? "Más reciente primero" : "Más antiguo primero";
+        btnFecha.appendChild(elemento("span", "", "Fecha"));
+        btnFecha.appendChild(icono("fas " + (ordenFechaDesc ? "fa-chevron-down" : "fa-chevron-up")));
+        btnFecha.addEventListener("click", function () {
+            ordenFechaDesc = !ordenFechaDesc;
+            pintar();
+            var enfocado = destino.querySelector('[data-control="orden-fecha"]');
+            if (enfocado) enfocado.focus();
+        });
+        derecha.appendChild(btnFecha);
+        derecha.appendChild(btnVentana);
+        controles.appendChild(derecha);
+
+        bloque.appendChild(controles);
+        bloque.appendChild(elemento("p", "llamada__panel-titulo", tituloPanel(clave)));
+        return bloque;
     }
 
     function construirPestanas() {

@@ -106,6 +106,11 @@
     --f7-vista-seguimiento-alto: 21.5rem;  /* 344: alto de la lista de seguimiento con scroll */
     --f7-captura-asa: 1.5rem;              /* 24: área del asa para reordenar las secciones de la captura */
     --f7-captura-destino-alto: 2.75rem;    /* 44: alto del espacio "Soltar aquí" mientras se arrastra una sección */
+    --f7-switch-width: 1.75rem;            /* 28: ancho del interruptor "Folios cercanos" (Figma 499:114368) */
+    --f7-switch-height: 1rem;              /* 16: alto del interruptor "Folios cercanos" */
+    --f7-switch-perilla: 0.75rem;          /* 12: diámetro de la perilla del interruptor */
+    --f7-switch-offset: 0.75rem;           /* 12: desplazamiento horizontal de la perilla encendida */
+    --f7-estatus-font: 0.5625rem;          /* 9: tamaño de la etiqueta de estatus del folio (HU18) */
 
     /* La base escribe 1px literal en sus componentes y no tiene token de grosor de borde */
     --f7-border-width: 1px;
@@ -4804,6 +4809,102 @@ body {
     color: var(--text-primary);
 }
 
+/* Renglón de controles de "Últimos 5 folios" (7g · HU16, Figma 499:114368 y 499:114377) */
+.llamada__ultimos-cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.llamada__ultimos-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.llamada__ultimos-derecha {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.llamada__switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+}
+
+.llamada__switch:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--border-radius-sm);
+}
+
+.llamada__switch-riel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: var(--f7-switch-width);
+    height: var(--f7-switch-height);
+    padding: var(--f7-border-width);
+    background: var(--bg-input);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.llamada__switch-perilla {
+    width: var(--f7-switch-perilla);
+    height: var(--f7-switch-perilla);
+    background: var(--text-muted);
+    border-radius: var(--radius-circle);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.llamada__switch[aria-checked="true"] .llamada__switch-riel {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.llamada__switch[aria-checked="true"] .llamada__switch-perilla {
+    background: var(--text-on-accent);
+    transform: translateX(var(--f7-switch-offset));
+}
+
+.llamada__orden-fecha {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: var(--f7-border-width) solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-family: inherit;
+    font-size: var(--f7-ia-chip-font);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.llamada__orden-fecha:hover {
+    border-color: var(--accent-blue);
+}
+
+.llamada__orden-fecha:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
 /* Últimos 5 folios procedentes (7g, Figma 488:113730) */
 .llamada__ultimos-lista {
     display: flex;
@@ -4844,11 +4945,53 @@ body {
     border-left-color: var(--accent-green);
 }
 
+.llamada__folio-card--cerrado {
+    background: var(--bg-panel);
+    border-left-color: var(--text-muted);
+}
+
+.llamada__folio-card--cerrado .llamada__folio-link,
+.llamada__folio-card--cerrado .llamada__folio-tipo {
+    color: var(--text-secondary);
+}
+
 .llamada__folio-cabecera {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-xs);
+}
+
+.llamada__folio-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.llamada__folio-estatus {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--spacing-xs);
+    border: var(--f7-border-width) solid currentColor;
+    border-radius: var(--border-radius-sm);
+    font-size: var(--f7-estatus-font);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.llamada__folio-estatus--abierto {
+    color: var(--status-info-text);
+}
+
+.llamada__folio-estatus--despachado {
+    color: var(--accent-purple);
+}
+
+.llamada__folio-estatus--cerrado {
+    color: var(--text-muted);
 }
 
 .llamada__folio-link {
@@ -4934,9 +5077,15 @@ body {
     transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.llamada__folio-btn:hover {
+.llamada__folio-btn:hover:not(:disabled) {
     border-color: var(--accent-blue);
     color: var(--status-info-text);
+}
+
+.llamada__folio-btn:disabled {
+    background: var(--bg-panel);
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 .llamada__folio-btn:focus-visible {
@@ -4958,32 +5107,19 @@ body {
 
 .llamada__ultimos-vacio {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-xs);
     padding: var(--spacing-lg) var(--spacing-md);
     text-align: center;
-    background: var(--bg-panel-light);
+    background: var(--bg-input);
     border: var(--f7-border-width) solid var(--border-color);
     border-radius: var(--border-radius-md);
 }
 
-.llamada__ultimos-vacio-icono {
-    font-size: var(--font-size-lg);
-    color: var(--text-secondary);
-}
-
-.llamada__ultimos-vacio-titulo {
-    margin: 0;
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-primary);
-}
-
 .llamada__ultimos-vacio-texto {
     margin: 0;
-    font-size: var(--f7-ia-chip-font);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
 }
 
