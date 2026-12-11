@@ -239,6 +239,49 @@ window.F7 = {
                 longitud: "-98.75913",
                 latitud: "20.10106"
             },
+            // Últimos 5 folios procedentes del número que llama (7g, Figma 488:113730)
+            ultimosFolios: [
+                {
+                    folio: "2600001155",
+                    tipo: "NO IDENTIFICADA",
+                    origen: "Alarma vecinal",
+                    ubicacion: "Centro SICT Hidalgo, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
+                    fecha: "10/12/2026 · 10:28 hrs",
+                    prioridad: "baja"
+                },
+                {
+                    folio: "2600001149",
+                    tipo: "ABANDONO DE PERSONA",
+                    origen: "Alarma vecinal",
+                    ubicacion: "Centro SICT Hidalgo DDD, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
+                    fecha: "07/12/2026 · 14:57 hrs",
+                    prioridad: "media"
+                },
+                {
+                    folio: "2600001126",
+                    tipo: "ACCIDENTE ACUÁTICO CON LESIONADOS",
+                    origen: "Llamada en la línea de emergencia",
+                    ubicacion: "Prueba, La Moraleja, Pachuca de Soto, Hidalgo, CP 42083",
+                    fecha: "01/12/2026 · 10:37 hrs",
+                    prioridad: "alta"
+                },
+                {
+                    folio: "2600001110",
+                    tipo: "ABUSO DE AUTORIDAD",
+                    origen: "Alarma vecinal",
+                    ubicacion: "Centro SICT Hidalgo, Venta Prieta, Pachuca de Soto, Hidalgo, CP 42083",
+                    fecha: "30/11/2026 · 09:35 hrs",
+                    prioridad: "media"
+                },
+                {
+                    folio: "2600001098",
+                    tipo: "ROBO A CASA HABITACIÓN",
+                    origen: "Llamada en la línea de emergencia",
+                    ubicacion: "Calle Hidalgo 18, Col. Periodistas, Pachuca de Soto, Hidalgo, CP 42060",
+                    fecha: "28/11/2026 · 21:14 hrs",
+                    prioridad: "alta"
+                }
+            ],
             // Motivos de "No procedente": 20 en 2 filas de 10 (ajustes 7c · 2). Los primeros 7 son del Figma;
             // los 13 adicionales son ejemplos de operación 911 con íconos de Font Awesome 6.4.0.
             motivos: [

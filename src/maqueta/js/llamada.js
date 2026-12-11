@@ -22,7 +22,7 @@
     var ANCHO_MAX = 760;
     var SCROLL_MIN = 120;
     var ESTADOS = ["sin-llamada", "entrante", "en-progreso", "lista-blanca", "lista-negra", "medida-cautelar"];
-    var PESTANAS = ["transcripcion", "procedentes", "no-procedentes"];
+    var PESTANAS = ["transcripcion", "procedentes", "no-procedentes", "ultimos-folios"];
 
     var contenedor = null;   // tarjeta flotante sobre el mapa
     var integrado = null;    // llamada integrada en la captura (Opción A)
@@ -487,6 +487,88 @@
         return lista;
     }
 
+    function abrirVistaPreviaFolio(numeroFolio) {
+        var fila = document.querySelector('#listado [data-folio="' + numeroFolio + '"]') ||
+            document.querySelector("#listado [data-folio]");
+        if (!fila) {
+            avisar("Vista previa del folio " + numeroFolio);
+            return;
+        }
+        fila.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        fila.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    }
+
+    function construirUltimosFolios() {
+        var folios = (F7.datos.llamada.ultimosFolios || []).slice(0, 5);
+        if (!folios.length) {
+            var vacio = elemento("div", "llamada__ultimos-vacio");
+            vacio.appendChild(icono("fas fa-folder-open llamada__ultimos-vacio-icono"));
+            vacio.appendChild(elemento("p", "llamada__ultimos-vacio-titulo", "Sin folios procedentes"));
+            vacio.appendChild(elemento("p", "llamada__ultimos-vacio-texto", "Este número no tiene folios procedentes registrados."));
+            return vacio;
+        }
+
+        var nombresPrioridad = F7.datos.nombresPrioridad || { alta: "Prioridad alta", media: "Prioridad media", baja: "Prioridad baja" };
+        var lista = elemento("ol", "llamada__ultimos-lista");
+
+        folios.forEach(function (item) {
+            var prio = item.prioridad || "baja";
+            var etiquetaPrio = nombresPrioridad[prio] || ("Prioridad " + prio);
+            var tarjeta = elemento("li", "llamada__folio-card llamada__folio-card--" + prio);
+            tarjeta.setAttribute("aria-label", "Folio " + item.folio + ", " + etiquetaPrio + ", " + item.tipo);
+
+            var cabecera = elemento("div", "llamada__folio-cabecera");
+            var btnFolio = elemento("button", "llamada__folio-link", item.folio);
+            btnFolio.type = "button";
+            btnFolio.setAttribute("aria-label", "Ver vista previa del folio " + item.folio);
+            btnFolio.addEventListener("click", function () { abrirVistaPreviaFolio(item.folio); });
+            cabecera.appendChild(btnFolio);
+            cabecera.appendChild(elemento("span", "llamada__folio-fecha", item.fecha));
+            tarjeta.appendChild(cabecera);
+
+            tarjeta.appendChild(elemento("p", "llamada__folio-tipo", item.tipo));
+            tarjeta.appendChild(elemento("p", "llamada__folio-origen", "Origen: " + item.origen));
+            tarjeta.appendChild(elemento("p", "llamada__folio-ubicacion", item.ubicacion));
+
+            var acciones = elemento("div", "llamada__folio-acciones");
+            [
+                {
+                    id: "ver",
+                    icono: "fas fa-eye",
+                    etiqueta: "Ver vista previa del folio",
+                    alPulsar: function () { abrirVistaPreviaFolio(item.folio); }
+                },
+                {
+                    id: "reactivar",
+                    icono: "fas fa-folder-open",
+                    etiqueta: "Reactivar folio",
+                    alPulsar: function () { avisar("Folio reactivado"); }
+                },
+                {
+                    id: "asociar",
+                    icono: "fas fa-arrow-right",
+                    etiqueta: "Asociar llamada al folio",
+                    alPulsar: function () { avisar("Llamada asociada al folio " + item.folio); }
+                }
+            ].forEach(function (op) {
+                var wrap = elemento("span", "llamada__folio-accion-wrap");
+                var idTip = "ultimo-folio-" + item.folio + "-" + op.id;
+                var btn = boton("llamada__folio-btn", op.icono, op.etiqueta, op.alPulsar);
+                btn.setAttribute("aria-describedby", idTip);
+                var tip = elemento("span", "llamada-tooltip llamada__folio-tooltip", op.etiqueta);
+                tip.id = idTip;
+                tip.setAttribute("role", "tooltip");
+                wrap.appendChild(btn);
+                wrap.appendChild(tip);
+                acciones.appendChild(wrap);
+            });
+            tarjeta.appendChild(acciones);
+
+            lista.appendChild(tarjeta);
+        });
+        return lista;
+    }
+
     function construirPestana(clave, texto, seleccionada) {
         var tab = elemento("button", "tabs__tab", texto);
         tab.type = "button";
@@ -501,6 +583,7 @@
     function construirPanel(clave, contenido) {
         var panel = elemento("div", "tabs__panel llamada__panel");
         panel.id = "llamada-panel-" + clave;
+        panel.dataset.panel = clave;
         panel.setAttribute("role", "tabpanel");
         panel.setAttribute("aria-labelledby", "llamada-tab-" + clave);
         panel.hidden = clave !== pestana;
@@ -508,6 +591,28 @@
         panel.tabIndex = 0;
         panel.appendChild(contenido);
         return panel;
+    }
+
+    function tituloPanel(clave) {
+        if (clave === "transcripcion") return "Transcripción de la llamada";
+        if (clave === "procedentes") return "Llamadas procedentes (" + contadores.procedentes + ")";
+        if (clave === "no-procedentes") return "Llamadas no procedentes (" + contadores.noProcedentes + ")";
+        var hayFolios = F7.datos.llamada.ultimosFolios && F7.datos.llamada.ultimosFolios.length > 0;
+        return (hayFolios ? "Últimos 5 folios procedentes del " : "Folios procedentes del ") + F7.datos.llamada.numero;
+    }
+
+    function construirCabeceraPanel(clave) {
+        var barra = elemento("div", "llamada__panel-cabecera");
+        barra.appendChild(elemento("p", "llamada__panel-titulo", tituloPanel(clave)));
+        var btnVentana = boton(
+            "icon-btn icon-btn--ghost llamada__ventana",
+            "fas fa-arrow-up-right-from-square",
+            "Abrir en ventana independiente",
+            function () { avisar("Abrir en ventana independiente: fuera de esta maqueta"); }
+        );
+        btnVentana.title = "Abrir en ventana independiente";
+        barra.appendChild(btnVentana);
+        return barra;
     }
 
     function construirPestanas() {
@@ -519,17 +624,20 @@
         var fila = elemento("div", "llamada__tabs-fila");
         var lista = elemento("div", "tabs__list");
         lista.setAttribute("role", "tablist");
-        lista.setAttribute("aria-label", "Transcripción, procedentes y no procedentes");
-        lista.appendChild(construirPestana("transcripcion", "Transcripción llamada", desplegado && pestana === "transcripcion"));
-        lista.appendChild(construirPestana("procedentes", "Procedentes (" + contadores.procedentes + ")", desplegado && pestana === "procedentes"));
-        lista.appendChild(construirPestana("no-procedentes", "No procedentes (" + contadores.noProcedentes + ")", desplegado && pestana === "no-procedentes"));
+        lista.setAttribute("aria-label", "Transcripción, procedentes, no procedentes y últimos 5 folios");
+        lista.appendChild(construirPestana("transcripcion", "Transcripción", desplegado && pestana === "transcripcion"));
+        lista.appendChild(construirPestana("procedentes", "Procedentes", desplegado && pestana === "procedentes"));
+        lista.appendChild(construirPestana("no-procedentes", "No procedentes", desplegado && pestana === "no-procedentes"));
+        lista.appendChild(construirPestana("ultimos-folios", "Últimos 5 folios", desplegado && pestana === "ultimos-folios"));
         fila.appendChild(lista);
         tabs.appendChild(fila);
 
         if (desplegado) {
+            tabs.appendChild(construirCabeceraPanel(pestana));
             tabs.appendChild(construirPanel("transcripcion", construirTranscripcion()));
             tabs.appendChild(construirPanel("procedentes", construirHistorial(listaProcedentes)));
             tabs.appendChild(construirPanel("no-procedentes", construirHistorial(listaNoProcedentes)));
+            tabs.appendChild(construirPanel("ultimos-folios", construirUltimosFolios()));
         }
 
         // Al hacer clic en un tab cuando está contraído, despliega ese tab;
