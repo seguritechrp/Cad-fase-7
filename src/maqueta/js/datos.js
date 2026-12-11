@@ -396,7 +396,188 @@ window.F7 = {
                 texto: "Correcto. Mantenga la calma y permanezca en la línea. No mueva a los lesionados ni se ponga en riesgo.",
                 traduccion: "Understood. Stay calm and stay on the line. Do not move the injured or put yourself at risk."
             }
-        }
+        },
+        // Datos detallados de Vista previa del folio (7e, Figma 462-110223)
+        vistaPrevia: {
+            "2600001114": {
+                llamante: {
+                    nombre: "Rosa María Hernández López",
+                    edad: "52",
+                    sexo: "Femenino",
+                    esVictima: "No",
+                    procedentes: 4,
+                    noProcedentes: 1,
+                    total: 5
+                },
+                origenLlamada: {
+                    estado: "HIDALGO",
+                    municipio: "ACTOPAN",
+                    colonia: "BENITO JUAREZ",
+                    calle: "CARRETERA ACTOPAN-PACHUCA",
+                    latitud: "20.28163",
+                    longitud: "-98.99372"
+                },
+                ubicacionIncidente: {
+                    estado: "HIDALGO",
+                    municipio: "ACTOPAN",
+                    colonia: "BENITO JUAREZ",
+                    calle: "CARRETERA ACTOPAN-PACHUCA",
+                    latitud: "20.28163",
+                    longitud: "-98.99372"
+                },
+                llamadas: [
+                    {
+                        categoria: "principal",
+                        etiqueta: "LLAMADA PRINCIPAL",
+                        numero: "55 8444 6481",
+                        fecha: "30-11-2026 / 16:05:28 hrs",
+                        tipoLlamada: "Móvil"
+                    },
+                    {
+                        categoria: "complementada",
+                        etiqueta: "LLAMADA COMPLEMENTADA",
+                        numero: "55 8444 6481",
+                        fecha: "30-11-2026 / 16:09:51 hrs",
+                        tipoLlamada: "Móvil"
+                    },
+                    {
+                        categoria: "asociada",
+                        etiqueta: "LLAMADA ASOCIADA",
+                        numero: "77 1234 5678",
+                        fecha: "30-11-2026 / 16:12:40 hrs",
+                        tipoLlamada: "Móvil",
+                        motivo: "RELACIÓN POR PROXIMIDAD GEOGRÁFICA",
+                        observaciones: "Segundo reportante en el mismo punto sobre el acotamiento."
+                    }
+                ],
+                razonamientos: [
+                    {
+                        corporacion: "Protección Civil",
+                        motivo: "ATENDIDA",
+                        observaciones: "Unidad valoró a la persona y realizó canalización con trabajo social.",
+                        fecha: "30-11-2026 / 16:20:14",
+                        usuario: "SUPERV01"
+                    },
+                    {
+                        corporacion: "911",
+                        motivo: "CANALIZADA",
+                        observaciones: "Se recibió el reporte inicial y se despachó a Protección Civil.",
+                        fecha: "30-11-2026 / 16:06:10",
+                        usuario: "OPERADOR911"
+                    }
+                ],
+                cancelacion: "",
+                transcripcion: [
+                    { de: "operador", quien: "Operador 911", hora: "16:05:28", texto: "911 emergencias, ¿cuál es su emergencia?" },
+                    { de: "llamante", quien: "Llamante", hora: "16:05:34", texto: "Buenas tardes, hay una persona adulta mayor sola a la orilla de la carretera Actopan-Pachuca." },
+                    { de: "operador", quien: "Operador 911", hora: "16:05:45", texto: "¿Se encuentra lesionada o consciente? ¿Puede darme una referencia cercana?" },
+                    { de: "llamante", quien: "Llamante", hora: "16:05:56", texto: "Está consciente pero se ve muy desorientada, a la altura de la colonia Benito Juárez." },
+                    { de: "operador", quien: "Operador 911", hora: "16:06:08", texto: "Gracias, ya enviamos una unidad de Protección Civil al punto." }
+                ],
+                involucrados: {
+                    personas: [
+                        {
+                            datos: "Desconocido / Adulto mayor / Masculino / Sin identificación",
+                            capturo: "OPERADOR911",
+                            fecha: "30-11-2026 / 16:07:12"
+                        }
+                    ],
+                    vehiculos: [
+                        {
+                            datos: "HGA-123-B / Nissan / Versa / 2019 / Gris",
+                            capturo: "OPERADOR911",
+                            fecha: "30-11-2026 / 16:11:05"
+                        }
+                    ]
+                },
+                notas: [
+                    {
+                        autor: "OPERADOR911",
+                        fecha: "30-11-2026 / 16:14:22 hrs",
+                        texto: "Se confirma arribo de unidad de Protección Civil; la persona se encuentra estable y en valoración."
+                    },
+                    {
+                        autor: "OPERADOR911",
+                        fecha: "30-11-2026 / 16:06:45 hrs",
+                        texto: "Reportante indica que el adulto mayor viste chamarra azul y camina desorientado sobre el acotamiento."
+                    }
+                ]
+            }
+        },
+        // Documentos involucrados de ejemplo (HU SDCW-60787 · 7f)
+        visor: {
+            marcaAgua: "OPERADOR911 · Operador · 10.20.4.115"
+        },
+        adjuntos: [
+            {
+                id: "adj-1",
+                nombre: "Informe_de_atencion_PC.pdf",
+                tipo: "pdf",
+                ext: "PDF",
+                icono: "fa-file-pdf",
+                capturo: "OPERADOR911",
+                fecha: "10-12-2026 / 16:12:04",
+                paginas: [
+                    "INFORME DE ATENCIÓN PREHOSPITALARIA — PROTECCIÓN CIVIL\nFolio: 2600001114 · Fecha: 10-12-2026 · Unidad: PC-04\nSe acude a Carretera Actopan-Pachuca, Col. Benito Juárez, por reporte de persona adulta mayor desorientada sobre el acotamiento. A la valoración inicial el paciente se encuentra consciente, orientado parcialmente y sin lesiones visibles.",
+                    "SIGNOS VITALES Y VALORACIÓN\nFrecuencia cardiaca: 78 lpm · Presión arterial: 125/80 mmHg · Saturación O2: 97%.\nNo refiere dolor torácico ni dificultad respiratoria. Se le proporciona hidratación oral y resguardo en zona segura mientras se contacta a familiares.",
+                    "CANALIZACIÓN Y CIERRE\nSe realiza enlace con Trabajo Social municipal para resguardo temporal e identificación. Firma responsable: SUPERV01 · Protección Civil Hidalgo."
+                ]
+            },
+            {
+                id: "adj-2",
+                nombre: "Declaracion_testigo.docx",
+                tipo: "docx",
+                ext: "DOCX",
+                icono: "fa-file-word",
+                capturo: "OPERADOR911",
+                fecha: "10-12-2026 / 16:15:30",
+                paginas: [
+                    "DECLARACIÓN DE TESTIGO PRESENCIAL\nNombre: Rosa María Hernández López · Folio: 2600001114\nManifiesto que al circular por la carretera Actopan-Pachuca observé a un adulto mayor caminando cerca del acotamiento con chamarra azul, motivo por el cual realicé el reporte al 911.",
+                    "OBSERVACIONES ADICIONALES\nPermanecí en el sitio hasta el arribo de la unidad de Protección Civil para señalar la ubicación exacta. Sin más datos que agregar."
+                ]
+            },
+            {
+                id: "adj-3",
+                nombre: "Video_camara_C5i_km12.mp4",
+                tipo: "video",
+                ext: "MP4",
+                icono: "fa-file-video",
+                capturo: "C5I.VIDEOVIG",
+                fecha: "10-12-2026 / 16:18:11",
+                duracion: 105,
+                imagen: "img/adjunto-ejemplo.jpg"
+            },
+            {
+                id: "adj-4",
+                nombre: "Audio_llamada_911.mp3",
+                tipo: "audio",
+                ext: "MP3",
+                icono: "fa-file-audio",
+                capturo: "OPERADOR911",
+                fecha: "10-12-2026 / 16:05:28",
+                duracion: 105
+            },
+            {
+                id: "adj-5",
+                nombre: "Notas_paramedico.txt",
+                tipo: "txt",
+                ext: "TXT",
+                icono: "fa-file-lines",
+                capturo: "PARAMEDICO02",
+                fecha: "10-12-2026 / 16:22:40",
+                texto: "Paciente   masculino   de aprox.   72 años.\n\n   Sin lesiones   aparentes,   signos vitales   estables.\n   Se recomienda   valoración   social   y   contacto   con   familiares."
+            },
+            {
+                id: "adj-6",
+                nombre: "Foto_lugar_hechos.jpg",
+                tipo: "imagen",
+                ext: "JPG",
+                icono: "fa-file-image",
+                capturo: "SUPERV01",
+                fecha: "10-12-2026 / 16:25:02",
+                imagen: "img/adjunto-ejemplo.jpg"
+            }
+        ]
     }
 };
 

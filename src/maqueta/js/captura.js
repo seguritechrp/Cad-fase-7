@@ -339,7 +339,7 @@
                 edad: "32",
                 nacionalidad: "Mexicana",
                 capturo: "Oscar.Santiago",
-                fechaCaptura: "24/11/2021",
+                fechaCaptura: "24/11/2021 / 14:22:10",
                 nuc: "",
                 grupo: "",
                 modus: "",
@@ -576,7 +576,9 @@
         barra.setAttribute("aria-label", "Tipos de involucrado");
 
         TIPOS_INVOLUCRADOS.forEach(function (item) {
-            var cantidad = (registrosInvolucrados[item.id] || []).length;
+            var cantidad = item.id === "adjuntos"
+                ? ((F7.datos && F7.datos.adjuntos) ? F7.datos.adjuntos.length : 0)
+                : (registrosInvolucrados[item.id] || []).length;
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "involucrados__tipo-btn" + (item.texto ? " involucrados__tipo-btn--texto" : "");
@@ -615,6 +617,11 @@
             barra.appendChild(btn);
         });
         actualizarBadgeRailInvolucrados();
+
+        if (tipo.id === "adjuntos") {
+            pintarAdjuntos(raiz, barra);
+            return;
+        }
 
         var encabezado = document.createElement("div");
         encabezado.className = "involucrados__titulo";
@@ -748,7 +755,7 @@
 
                 var pie = document.createElement("p");
                 pie.className = "involucrados__card-capturo";
-                pie.textContent = "Capturó: " + (reg.capturo || "Operador.911") + " (" + (reg.fechaCaptura || "09/12/2026") + ")";
+                pie.textContent = "Capturó: " + (reg.capturo || "Operador.911") + " (" + (reg.fechaCaptura || "09/12/2026 / 11:45:00") + ")";
 
                 cuerpo.appendChild(resumen);
                 cuerpo.appendChild(pie);
@@ -800,12 +807,230 @@
         raiz.replaceChildren(barra, encabezado, buscadorWrap, registrosEl, btnAgregarAbajo);
     }
 
-    function actualizarBadgeRailInvolucrados() {
-        var btn = document.getElementById("rail-involucrados");
-        if (!btn) return;
-        var total = Object.keys(registrosInvolucrados).reduce(function (acc, k) {
+    var tabAdjuntos = "lista";
+
+    function pintarAdjuntos(raiz, barra) {
+        var docs = (F7.datos && F7.datos.adjuntos) ? F7.datos.adjuntos : [];
+
+        var encabezado = document.createElement("div");
+        encabezado.className = "involucrados__titulo";
+        var h3 = document.createElement("h3");
+        h3.className = "involucrados__subtitulo";
+        h3.textContent = "Datos del documento involucrado";
+        encabezado.appendChild(h3);
+
+        var tabs = document.createElement("div");
+        tabs.className = "tabs tabs--fill adjuntos__tabs";
+        var tabList = document.createElement("div");
+        tabList.className = "tabs__list";
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute("aria-label", "Pestañas de documentos involucrados");
+
+        [
+            { id: "datos", label: "Datos del documento" },
+            { id: "lista", label: "Documentos involucrados (" + docs.length + ")" }
+        ].forEach(function (t) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tabs__tab";
+            b.setAttribute("role", "tab");
+            b.setAttribute("aria-selected", tabAdjuntos === t.id ? "true" : "false");
+            b.textContent = t.label;
+            b.addEventListener("click", function () {
+                tabAdjuntos = t.id;
+                pintarInvolucrados(raiz);
+            });
+            tabList.appendChild(b);
+        });
+        tabs.appendChild(tabList);
+
+        if (tabAdjuntos === "datos") {
+            var form = document.createElement("form");
+            form.className = "involucrados__form";
+            form.noValidate = true;
+
+            var fNombre = document.createElement("div");
+            fNombre.className = "field";
+            var lNombre = document.createElement("label");
+            lNombre.className = "field__label";
+            lNombre.textContent = "Nombre del archivo";
+            var iNombre = document.createElement("input");
+            iNombre.type = "text";
+            iNombre.className = "input";
+            iNombre.placeholder = "Ej. Evidencia_01.pdf";
+            fNombre.appendChild(lNombre);
+            fNombre.appendChild(iNombre);
+
+            var fDesc = document.createElement("div");
+            fDesc.className = "field";
+            var lDesc = document.createElement("label");
+            lDesc.className = "field__label";
+            lDesc.textContent = "Descripción";
+            var iDesc = document.createElement("input");
+            iDesc.type = "text";
+            iDesc.className = "input";
+            iDesc.placeholder = "Descripción breve del documento";
+            fDesc.appendChild(lDesc);
+            fDesc.appendChild(iDesc);
+
+            var btnAdd = document.createElement("button");
+            btnAdd.type = "submit";
+            btnAdd.className = "btn btn--primary btn--block";
+            btnAdd.textContent = "Agregar documento";
+            form.appendChild(fNombre);
+            form.appendChild(fDesc);
+            form.appendChild(btnAdd);
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var nom = iNombre.value.trim();
+                if (!nom) {
+                    avisar("Escribe el nombre del archivo");
+                    return;
+                }
+                docs.unshift({
+                    id: "adj-" + Date.now(),
+                    nombre: nom,
+                    tipo: "txt",
+                    ext: "TXT",
+                    icono: "fa-file-lines",
+                    capturo: "OPERADOR911",
+                    fecha: "10-12-2026 / 17:35:00",
+                    texto: iDesc.value.trim() || "Documento capturado en la maqueta."
+                });
+                tabAdjuntos = "lista";
+                avisar("Documento agregado");
+                pintarInvolucrados(raiz);
+            });
+
+            raiz.replaceChildren(barra, encabezado, tabs, form);
+            return;
+        }
+
+        var buscadorWrap = document.createElement("div");
+        buscadorWrap.className = "involucrados__buscador";
+        var buscadorInput = document.createElement("input");
+        buscadorInput.type = "search";
+        buscadorInput.className = "input involucrados__buscar-input";
+        buscadorInput.placeholder = "Busca una opción…";
+        buscadorInput.value = filtroInvolucrados;
+        buscadorInput.setAttribute("aria-label", "Buscar documentos involucrados");
+        var buscadorIcono = document.createElement("i");
+        buscadorIcono.className = "fas fa-magnifying-glass involucrados__buscar-icono";
+        buscadorIcono.setAttribute("aria-hidden", "true");
+        buscadorWrap.appendChild(buscadorInput);
+        buscadorWrap.appendChild(buscadorIcono);
+
+        var registrosEl = document.createElement("ul");
+        registrosEl.className = "involucrados__registros";
+
+        function pintarListaDocs() {
+            var q = filtroInvolucrados.trim().toLowerCase();
+            var filtrados = q ? docs.filter(function (d) {
+                return (d.nombre + " " + d.ext + " " + d.capturo).toLowerCase().indexOf(q) !== -1;
+            }) : docs;
+
+            var frag = document.createDocumentFragment();
+            if (!filtrados.length) {
+                var vacio = document.createElement("li");
+                vacio.className = "involucrados__vacio";
+                vacio.textContent = "Sin registros";
+                frag.appendChild(vacio);
+            } else {
+                filtrados.forEach(function (doc) {
+                    var li = document.createElement("li");
+                    li.className = "involucrados__card";
+
+                    var tile = document.createElement("div");
+                    tile.className = "adjuntos__tile";
+                    tile.setAttribute("aria-hidden", "true");
+                    var ico = document.createElement("i");
+                    ico.className = "fas " + (doc.icono || "fa-file");
+                    var ext = document.createElement("span");
+                    ext.className = "adjuntos__ext";
+                    ext.textContent = doc.ext || "DOC";
+                    tile.appendChild(ico);
+                    tile.appendChild(ext);
+                    li.appendChild(tile);
+
+                    var cuerpo = document.createElement("div");
+                    cuerpo.className = "involucrados__card-cuerpo";
+                    var nomEl = document.createElement("p");
+                    nomEl.className = "involucrados__card-resumen";
+                    nomEl.textContent = doc.nombre;
+                    var capEl = document.createElement("p");
+                    capEl.className = "involucrados__card-capturo";
+                    capEl.textContent = "Capturó: " + doc.capturo + " (" + doc.fecha + ")";
+                    cuerpo.appendChild(nomEl);
+                    cuerpo.appendChild(capEl);
+                    li.appendChild(cuerpo);
+
+                    var acciones = document.createElement("div");
+                    acciones.className = "adjuntos__acciones";
+
+                    var btnVer = document.createElement("button");
+                    btnVer.type = "button";
+                    btnVer.className = "btn adjuntos__btn-ver involucrados__card-btn";
+                    btnVer.title = "Previsualización de documentos";
+                    btnVer.setAttribute("aria-label", "Previsualización de documentos: " + doc.nombre);
+                    btnVer.innerHTML = '<i class="fas fa-eye" aria-hidden="true"></i>';
+                    btnVer.addEventListener("click", function () {
+                        if (F7.visor && F7.visor.abrir) F7.visor.abrir(doc, btnVer);
+                        else avisar("Previsualización (parte 2): " + doc.nombre);
+                    });
+
+                    var btnEditar = document.createElement("button");
+                    btnEditar.type = "button";
+                    btnEditar.className = "btn btn--primary involucrados__card-btn";
+                    btnEditar.title = "Editar documento";
+                    btnEditar.setAttribute("aria-label", "Editar documento: " + doc.nombre);
+                    btnEditar.innerHTML = '<i class="fas fa-pen" aria-hidden="true"></i>';
+                    btnEditar.addEventListener("click", function () {
+                        avisar("Edición de documento: fuera del alcance de esta HU");
+                    });
+
+                    var btnEliminar = document.createElement("button");
+                    btnEliminar.type = "button";
+                    btnEliminar.className = "btn btn--danger involucrados__card-btn";
+                    btnEliminar.title = "Eliminar documento";
+                    btnEliminar.setAttribute("aria-label", "Eliminar documento: " + doc.nombre);
+                    btnEliminar.innerHTML = '<i class="fas fa-trash" aria-hidden="true"></i>';
+                    btnEliminar.addEventListener("click", function () {
+                        var idx = docs.indexOf(doc);
+                        if (idx !== -1) docs.splice(idx, 1);
+                        avisar("Documento eliminado");
+                        pintarInvolucrados(raiz);
+                    });
+
+                    acciones.appendChild(btnVer);
+                    acciones.appendChild(btnEditar);
+                    acciones.appendChild(btnEliminar);
+                    li.appendChild(acciones);
+                    frag.appendChild(li);
+                });
+            }
+            registrosEl.replaceChildren(frag);
+        }
+
+        buscadorInput.addEventListener("input", function () {
+            filtroInvolucrados = buscadorInput.value;
+            pintarListaDocs();
+        });
+
+        pintarListaDocs();
+        raiz.replaceChildren(barra, encabezado, tabs, buscadorWrap, registrosEl);
+    }
+
+    function totalInvolucrados() {
+        var suma = Object.keys(registrosInvolucrados).reduce(function (acc, k) {
             return acc + (registrosInvolucrados[k] ? registrosInvolucrados[k].length : 0);
         }, 0);
+        var adj = (F7.datos && F7.datos.adjuntos) ? F7.datos.adjuntos.length : 0;
+        return suma + adj;
+    }
+
+    function actualizarBadgeEnBoton(btn, total) {
+        if (!btn) return;
         var badge = btn.querySelector(".capture__rail-badge");
         if (total > 0) {
             if (!badge) {
@@ -816,10 +1041,18 @@
             }
             badge.textContent = String(total);
             btn.setAttribute("aria-label", "Involucrados (" + total + ")");
+            btn.title = "Involucrados (" + total + ")";
         } else if (badge) {
             badge.remove();
             btn.setAttribute("aria-label", "Involucrados");
+            btn.title = "Involucrados";
         }
+    }
+
+    function actualizarBadgeRailInvolucrados() {
+        var total = totalInvolucrados();
+        actualizarBadgeEnBoton(document.getElementById("rail-involucrados"), total);
+        actualizarBadgeEnBoton(document.querySelector('.vista-previa__rail-btn[data-pestana="involucrados"]'), total);
     }
 
     /* —— Datos del llamante (HU02) —— */
@@ -1254,7 +1487,15 @@
             ul.appendChild(li);
         });
 
-        raiz.replaceChildren(titulo, tabs, ul);
+        var btnGuardar = document.createElement("button");
+        btnGuardar.type = "button";
+        btnGuardar.className = "btn btn--primary btn--block";
+        btnGuardar.textContent = "Guardar";
+        btnGuardar.addEventListener("click", function () {
+            avisar("Líneas de acción guardadas");
+        });
+
+        raiz.replaceChildren(titulo, tabs, ul, btnGuardar);
     }
 
     /* —— Resultados (HU06) —— */
@@ -1823,6 +2064,7 @@
 
     var tabAnalisis = "resumen";
     var copiarResumenADescripcion = false;
+    var pintarAnalisisGlobal = null;
 
     function iniciarAnalisisIA() {
         var raiz = document.getElementById("captura-analisis");
@@ -1837,7 +2079,8 @@
             }
         }
 
-        function pintarAnalisis(est) {
+        function pintarAnalisisEn(destino, est) {
+            if (!destino || !est) return;
             var wrap = document.createElement("div");
             wrap.className = "ia-analisis";
 
@@ -1850,7 +2093,8 @@
 
             [
                 { id: "resumen", label: "Resumen" },
-                { id: "involucrados", label: "Involucrados (" + est.involucrados.length + ")" }
+                { id: "involucrados", label: "Involucrados (" + est.involucrados.length + ")" },
+                { id: "transcripcion", label: "Transcripción" }
             ].forEach(function (t) {
                 var b = document.createElement("button");
                 b.type = "button";
@@ -2044,6 +2288,134 @@
                 wrap.appendChild(bInv);
             }
 
+            if (tabAnalisis === "transcripcion") {
+                var cajaTr = document.createElement("div");
+                cajaTr.className = "ia-transcripcion";
+
+                var cabTr = document.createElement("div");
+                cabTr.className = "ia-cabecera";
+
+                if (est.estadoLlamante) {
+                    var alerta = document.createElement("div");
+                    alerta.className = "ia-estado-llamante";
+                    alerta.setAttribute("role", "status");
+                    var icoAlert = document.createElement("i");
+                    icoAlert.className = "fas fa-triangle-exclamation";
+                    icoAlert.setAttribute("aria-hidden", "true");
+                    alerta.appendChild(icoAlert);
+                    var spEst = document.createElement("span");
+                    spEst.textContent = est.estadoLlamante;
+                    alerta.appendChild(spEst);
+                    cabTr.appendChild(alerta);
+                }
+
+                var cubiertas = est.cubiertas || [];
+                var cats = (F7.datos.ia && F7.datos.ia.categoriasMinimas) || [];
+                if (cats.length) {
+                    var minima = document.createElement("div");
+                    minima.className = "ia-minima";
+
+                    var minHead = document.createElement("div");
+                    minHead.className = "ia-minima__head";
+                    var minTitulo = document.createElement("span");
+                    minTitulo.className = "ia-minima__titulo";
+                    var icoMin = document.createElement("i");
+                    icoMin.className = "fas fa-wand-magic-sparkles";
+                    icoMin.setAttribute("aria-hidden", "true");
+                    minTitulo.appendChild(icoMin);
+                    minTitulo.appendChild(document.createTextNode(" Información mínima"));
+
+                    var cuenta = document.createElement("span");
+                    cuenta.className = "ia-minima__cuenta";
+                    cuenta.textContent = cubiertas.length + "/" + cats.length;
+                    minHead.appendChild(minTitulo);
+                    minHead.appendChild(cuenta);
+                    minima.appendChild(minHead);
+
+                    var chips = document.createElement("div");
+                    chips.className = "ia-minima__chips";
+                    cats.forEach(function (cat) {
+                        var nombreCat = typeof cat === "string" ? cat : (cat.nombre || cat.etiqueta || "");
+                        var claveCat = typeof cat === "string" ? cat : (cat.id || nombreCat);
+                        var cubierta = cubiertas.indexOf(claveCat) !== -1 || cubiertas.indexOf(nombreCat) !== -1;
+                        var ch = document.createElement("span");
+                        ch.className = "ia-chip" + (cubierta ? " is-cubierto" : "");
+                        if (cubierta) {
+                            var ic = document.createElement("i");
+                            ic.className = "fas fa-check";
+                            ic.setAttribute("aria-hidden", "true");
+                            ch.appendChild(ic);
+                        }
+                        ch.appendChild(document.createTextNode(nombreCat));
+                        chips.appendChild(ch);
+                    });
+                    minima.appendChild(chips);
+                    cabTr.appendChild(minima);
+                }
+                cajaTr.appendChild(cabTr);
+
+                var listaMsg = document.createElement("div");
+                listaMsg.className = "llamada__mensajes";
+                var msgs = est.mensajes && est.mensajes.length ? est.mensajes : (F7.datos.llamada ? F7.datos.llamada.transcripcion : []);
+                if (!msgs.length) {
+                    var vac = document.createElement("p");
+                    vac.className = "llamada__vacio";
+                    vac.textContent = "Esperando audio de la llamada…";
+                    listaMsg.appendChild(vac);
+                } else {
+                    msgs.forEach(function (mensaje) {
+                        var esLlamante = mensaje.de === "llamante";
+                        var bloque = document.createElement("div");
+                        bloque.className = "llamada__mensaje llamada__mensaje--" + mensaje.de;
+                        var autor = esLlamante ? F7.datos.llamada.numero : "Operador 911";
+                        var meta = document.createElement("p");
+                        meta.className = "llamada__mensaje-meta";
+                        if (esLlamante) {
+                            var av = document.createElement("span");
+                            av.className = "ia-avatar-llamante";
+                            av.setAttribute("aria-hidden", "true");
+                            var avI = document.createElement("i");
+                            avI.className = "fas fa-user";
+                            av.appendChild(avI);
+                            meta.appendChild(av);
+                        }
+                        if (esLlamante && mensaje.idioma) {
+                            var idSp = document.createElement("span");
+                            idSp.className = "ia-idioma";
+                            idSp.textContent = mensaje.idioma;
+                            meta.appendChild(idSp);
+                        }
+                        if (mensaje.origenIA) {
+                            var bIA = document.createElement("span");
+                            bIA.className = "ia-etiqueta";
+                            var iIA = document.createElement("i");
+                            iIA.className = "fas fa-wand-magic-sparkles";
+                            iIA.setAttribute("aria-hidden", "true");
+                            bIA.appendChild(iIA);
+                            bIA.appendChild(document.createTextNode(" IA"));
+                            meta.appendChild(bIA);
+                        }
+                        meta.appendChild(document.createTextNode(autor + " · " + mensaje.hora));
+                        bloque.appendChild(meta);
+
+                        var cuerpoP = document.createElement("p");
+                        cuerpoP.className = "llamada__mensaje-texto";
+                        cuerpoP.textContent = mensaje.texto;
+                        bloque.appendChild(cuerpoP);
+
+                        if (mensaje.traduccion) {
+                            var trP = document.createElement("p");
+                            trP.className = "ia-traduccion";
+                            trP.textContent = "Traducción: " + mensaje.traduccion;
+                            bloque.appendChild(trP);
+                        }
+                        listaMsg.appendChild(bloque);
+                    });
+                }
+                cajaTr.appendChild(listaMsg);
+                wrap.replaceChildren(tabs, cajaTr);
+            }
+
             var tituloPanel = document.createElement("h3");
             tituloPanel.className = "llamante__titulo ia-analisis__titulo";
             var icoTitulo = document.createElement("i");
@@ -2052,8 +2424,18 @@
             tituloPanel.appendChild(icoTitulo);
             tituloPanel.appendChild(document.createTextNode(" IA · Análisis de llamada"));
 
-            raiz.replaceChildren(tituloPanel, wrap);
+            destino.replaceChildren(tituloPanel, wrap);
         }
+
+        function pintarAnalisis(est) {
+            pintarAnalisisEn(raiz, est);
+            var vpHost = document.querySelector(".vp-analisis-host");
+            if (vpHost) pintarAnalisisEn(vpHost, est);
+        }
+
+        pintarAnalisisGlobal = function (destino) {
+            pintarAnalisisEn(destino, F7.ia.obtenerEstado());
+        };
 
         F7.ia.suscribir(function (est) {
             sincronizarDescripcion(est.resumen);
@@ -2062,5 +2444,14 @@
         pintarAnalisis(F7.ia.obtenerEstado());
     }
 
-    F7.captura = { iniciar: iniciar };
+    F7.captura = {
+        iniciar: iniciar,
+        tiposInvolucrados: TIPOS_INVOLUCRADOS,
+        pintarInvolucrados: pintarInvolucrados,
+        pintarNotas: pintarNotas,
+        pintarAnalisis: function (destino) {
+            if (pintarAnalisisGlobal) pintarAnalisisGlobal(destino);
+        },
+        totalInvolucrados: totalInvolucrados
+    };
 })(window.F7);

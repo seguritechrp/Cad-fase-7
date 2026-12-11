@@ -39,7 +39,7 @@ src/maqueta/
 ├── index.html          # carga CSS/JS en el orden del MASTER.md (rutas ../../vendor/...)
 ├── css/
 │   └── f7.css          # tokens --f7-* y estilos de esta pantalla (solo con tokens)
-├── img/                # solo imágenes que vienen del Figma: mapa y logos de corporaciones
+├── img/                # solo imágenes que vienen del Figma: mapa, logos y adjunto-ejemplo.jpg (7f)
 └── js/
     ├── datos.js        # datos de ejemplo
     ├── llamada.js      # componente de llamada: estados, desplegable, no procedentes, arrastre
@@ -47,6 +47,7 @@ src/maqueta/
     ├── folio.js        # selección de folio: tarjeta, marcador en mapa y vista previa (7-dic)
     ├── captura.js      # reorganización de las secciones de la captura rápida, HU08 (7-dic)
     ├── ia.js           # simulación de la llamada con sugerencias de IA y análisis (9-dic)
+    ├── visor.js        # visor de documentos involucrados: PDF/Word, video, audio, TXT, imagen (10-dic)
     └── main.js         # arranque y barra de la demo
 ```
 
@@ -323,6 +324,198 @@ Sin HU en Jira todavía: lo que no esté aquí, preguntar.
 Llamada de broma", "Llamada muda recurrente…", "¿Desea mostrar los registros previos del
 llamante?". Si se quieren, preguntar.
 
+## 7e. Vista previa del folio (10-dic)
+
+Rediseño del panel que se abre con doble clic en un folio del listado. Toma **toda la
+información** de la vista previa de Saimon Light (Figma, sección `457-119228`
+"[Creación de folios]HU15-Vista Previa") y la pasa a la nueva UI con el Saimon DS.
+
+**Figma (fuente de verdad):** página "Rediseños pendientes", sección `462-110223`
+"Rediseño · Vista previa del folio · Saimon DS 2.2.0".
+
+| Pantalla | node-id |
+|---|---|
+| 01 Resumen (parte superior) | `469-102973` |
+| 02 Resumen (parte inferior, scroll) | `469-103232` |
+| 03 Historial de llamadas | `470-103210` |
+| 04 Transcripción | `470-103353` |
+| 05 Involucrados · Personas | `470-103678` |
+| 06 Involucrados · Vehículos | `470-103855` |
+| 07 Notas | `470-103459` |
+| Hoja de componentes `VP/*` | `464-102762` |
+| Íconos Font Awesome 6.4.0 usados | `462-110224` |
+
+**Medidas:** panel 387 px (`--f7-vista-previa-width`) = columna principal 331 + riel 56
+(`--f7-captura-barra-width`); contenido de 307 px con 12 px de margen; botones del riel
+32 px (`--f7-captura-barra-btn`). Cabecera fija con título de la pestaña, "abrir en otra
+ventana" y cerrar; el cuerpo hace scroll (la barra del Figma es simulada).
+
+**Riel (derecha), de arriba abajo:**
+1. Resumen (`fa-file-circle-plus`).
+2. Historial de llamadas (`fa-phone`).
+3. Transcripción (`fa-microphone`). Sustituye al botón "Historial" del reloj; el
+   seguimiento queda dentro del Resumen.
+4. Involucrados (`fa-users`): **un solo botón**; los tipos van en un submenú dentro del
+   panel (como en la captura de involucrados).
+5. Notas (`fa-clipboard`).
+- Separadores entre grupos. Abajo, sin cambios: Captura de datos del folio, Reactivar
+  folio (deshabilitado), Asociar incidentes, Asociar llamada.
+- Activo: fondo `accent-blue` e ícono `text-on-accent`; tooltip con el nombre.
+
+**Arriba de todas las pestañas** (componentes `VP/Encabezado del folio` y
+`VP/Fechas del folio`): tarjeta del folio con franja de prioridad, folio, estatus
+"ABIERTO", cronómetro, tipo, No. llamante, Origen de la emergencia, dirección y
+coordenadas. Debajo, dos filas: "FECHA / HORA DE CREACIÓN" y "FECHA / HORA DE LOS
+HECHOS". La fecha sale de la tarjeta para no repetirla.
+
+**01–02 Resumen**, en este orden; cada sección se pliega con su chevron:
+1. Descripción.
+2. Datos del llamante: Nombre, Edad, Sexo, ¿Es víctima?; contadores Procedentes (verde),
+   No procedentes (naranja) y Total (azul), con número y texto; "LLAMADAS INVOLUCRADAS"
+   con la tarjeta de la llamada principal.
+3. Origen de la llamada: Estado, Municipio, Colonia / localidad, Calle, Latitud, Longitud.
+4. Ubicación del incidente: el mismo desglose más un minimapa con pin y etiqueta de la
+   dirección.
+5. Asignado a: logos de las corporaciones.
+6. Seguimiento: línea de tiempo (logo, fecha, estatus, "Hace …").
+7. Razonamiento por corporación: selector de la corporación, Motivo, Observaciones,
+   Fecha y hora, Usuario.
+8. Razonamiento por cancelación ("Sin razonamiento" si no hay).
+9. Incidentes asociados (plegada por omisión).
+
+**03 Historial de llamadas:** tarjetas `VP/Tarjeta de llamada` con etiqueta del tipo:
+Principal (azul), Complementada (gris) y Asociada (naranja, con Motivo y Observaciones).
+Número, chip de fecha y "Tipo de llamada".
+
+**04 Transcripción:** caja con la conversación; el operador va a la derecha con ícono de
+auricular, el llamante a la izquierda en verde con ícono de onda; cada mensaje lleva
+quién y la hora. Solo lectura: aquí no van las sugerencias de IA de la 7d.
+
+**05–06 Involucrados:** submenú de tipos con los 12 de `TIPOS_INVOLUCRADOS` en
+`captura.js` (mismos íconos, el Cíclope y "NUC" en texto). El tipo activo va en azul y
+los tipos con registros llevan un contador rojo. Debajo: "<Tipo> involucrados en el
+incidente", el buscador "Busca una opción…" y las tarjetas (foto o ícono, datos separados
+por " / " y "Capturó: usuario (fecha)"). **Solo lectura:** sin editar, borrar ni
+"Agregar involucrado". Un tipo sin registros muestra "Sin registros".
+
+**07 Notas:** autor, fecha y texto de cada nota, con separador punteado; la más reciente
+arriba.
+
+**Datos de ejemplo** (folio `2600001114` ABANDONO DE PERSONA, Actopan, Hgo.; los
+inventados están marcados con *):
+- llamante* Rosa María Hernández López, 52, Femenino, víctima No; contadores 4 / 1 / 5;
+- llamada asociada* `77 1234 5678` (16:12:40) con su motivo y observaciones;
+- persona desconocida*, vehículo* HGA-123-B Nissan Versa 2019, dos notas*;
+- razonamiento de Protección Civil* (SUPERV01, 16:20:14).
+- Van en `F7.datos` junto al folio; no se escriben en el HTML.
+
+**No construir:** editar desde la vista previa, el contenido de "Incidentes asociados"
+(solo la sección plegada) y la vista en otra ventana (el botón solo avisa).
+
+## 7f. Previsualización de documentos involucrados · HU SDCW-60787 (10-dic)
+
+HU de Jira **SDCW-60787 · [Complemento involucrados]HU02-Previsualización de documentos
+involucrados**
+(`https://seguritechdeva.atlassian.net/browse/SDCW-60787`). Va dentro de la captura del
+incidente, en Involucrados → tipo **Adjuntos** (el clip).
+
+**Figma (fuente de verdad):** archivo `ylwQookRI19mfptHkrJrEi`, página **"Page 1"**,
+sección **`478-102762`** "SDCW-60787 · [Complemento involucrados]HU02-Previsualización de
+documentos involucrados" (al final de la página, debajo de "Pantallas base de Despacho").
+Liga: `https://www.figma.com/design/ylwQookRI19mfptHkrJrEi/CAD-Saimon-Fase-7?node-id=478-102762`
+
+| Qué | node-id |
+|---|---|
+| 01 Documentos involucrados con previsualización (ojo + tooltip) | `483-102858` |
+| 02 Previsualización PDF / Word | `483-103688` |
+| 03 Previsualización de video MP4 (menú ⋯ abierto) | `483-104564` |
+| 04 Previsualización de audio MP3 / WAV | `483-105455` |
+| 05 Previsualización de texto TXT | `483-106390` |
+| 06 Previsualización de imagen JPG / PNG / JFIF | `483-107245` |
+| `F7/Involucrados/Tarjeta de documento involucrado` (6 tipos) | `481-102871` |
+| `F7/Tooltip (abajo)` | `481-102872` |
+| `F7/Visor/Visor de documentos` (PDF, Video, Audio, Texto, Imagen) | `482-103025` |
+| `F7/Visor/Menú de opciones de reproducción` | `481-102876` |
+| `F7/Visor/Marca de agua` (Claro / Oscuro) | `481-102914` |
+| Íconos Font Awesome 6.4.0 usados | dentro de la sección, "Íconos · Font Awesome 6.4.0" |
+
+**Ojo con los colores.** Las pantallas del Figma usan la captura anterior al Saimon DS (barra
+de tipos vertical y colores en hex). En la maqueta van **la estructura, los textos y el
+comportamiento** del Figma, con **la fila de tipos horizontal que ya existe** (7c parte 6)
+y **solo tokens** del Saimon DS 2.2.0 y `--f7-*`. Equivalencias:
+
+| Figma (hex) | Token |
+|---|---|
+| tarjeta `#263550` | el mismo fondo que ya usan las tarjetas de persona de la maqueta |
+| tile del tipo de archivo `#3E5378` | `--bg-panel-light` |
+| ojo: borde `#4368F3`, ícono `#7A9AFF` | `--accent-blue` / `--status-info-text` |
+| editar `#4368F3` / eliminar `#E53935` | los botones que ya tienen las tarjetas de persona |
+| visor `#1E2A40` + borde `#3E5378` | `--bg-panel` + `--border-color` |
+| área de visualización `#0F1A2E` | `--bg-main` |
+| fondo oscurecido (negro 60 %) | nuevo `--f7-visor-fondo` |
+| hoja del documento (blanco) y texto | nuevos `--f7-documento-fondo` / `--f7-documento-texto` (iguales en ambos temas) |
+| tooltip `#0B111C` | el tooltip que ya existe en la maqueta |
+
+**Imagen:** `img/adjunto-ejemplo.jpg` es la imagen exportada del Figma. Se usa en la vista
+previa de imagen y como fotograma del video. No hay archivos reales de PDF, video ni audio:
+todo se simula con HTML y JS (abajo), así el repo no carga archivos pesados.
+
+**01 · Lista de documentos (RN01, RN04)**
+- Al elegir Adjuntos: título "Datos del documento involucrado"; pestañas "Datos del
+  documento" y "Documentos involucrados (6)" (activa la segunda); buscador "Busca una
+  opción…" que filtra por nombre; y las tarjetas.
+- Cada tarjeta lleva:
+  - tile con el ícono del tipo y la extensión en texto (PDF, DOCX, MP4, MP3, TXT, JPG);
+  - **nombre.extensión**;
+  - "Capturó: usuario (fecha)";
+  - tres botones de 22 px: **ojo "Previsualización de documentos"**, editar y eliminar.
+- El ojo lleva tooltip "Previsualización de documentos" (hover y foco) y `aria-label`. Solo
+  aparece si hay documentos; sin documentos se ve "Sin registros".
+
+**Visor (RN02, RN03, RN04)**
+- Modal de 1000×740 centrado en la pantalla, sobre un fondo oscurecido que tapa todo.
+- Cabecera con el ícono del tipo, el **nombre.extensión** y cerrar.
+- Se cierra con ✕, Escape o clic en el fondo. Al abrirse, el foco entra al visor y queda
+  atrapado ahí; al cerrarse, vuelve al ojo que lo abrió.
+- **Marca de agua** en todas las vistas: texto en diagonal (−25°) repetido en mosaico con
+  "alias · perfil · IP", por ejemplo "OPERADOR911 · Operador · 10.20.4.115". Va en una
+  capa encima del contenido con `pointer-events: none`. Es clara sobre fondos oscuros u
+  oscura sobre la hoja blanca, a 14–26 % de opacidad.
+- Por tipo:
+  - **PDF / Word:**
+    - hoja blanca centrada, de 3 páginas simuladas;
+    - abajo: "‹ Anterior" · "Página n de 3" · "Siguiente ›";
+    - Anterior se deshabilita en la página 1 y Siguiente en la 3;
+    - con una sola hoja no se muestran.
+  - **Video MP4:**
+    - fotograma (`img/adjunto-ejemplo.jpg`) con botón reproducir al centro;
+    - barra inferior: barra de avance arrastrable, reproducir/pausa, contador "00:12 /
+      01:45", silenciar, volumen arrastrable, ampliar pantalla (Fullscreen API sobre el
+      visor) y ⋯;
+    - el avance se simula con un temporizador.
+  - **Audio MP3 / WAV:** círculo con el ícono de audio, una forma de onda de barras
+    (verticales; las reproducidas en azul) y los mismos controles **sin** ampliar pantalla.
+  - **Menú ⋯ (video y audio):**
+    - solo **Velocidad de reproducción** (submenú 0.5x, 1x, 1.5x, 2x; el valor actual a
+      la derecha) y **Descargar**;
+    - Descargar solo muestra un toast "Descarga simulada";
+    - se cierra con Escape o clic fuera.
+  - **TXT:** hoja blanca con el texto en un solo bloque. Al cargarlo se quitan los espacios
+    y saltos de línea de más: `texto.replace(/\s+/g, " ").trim()`.
+  - **Imagen JPG / PNG / JFIF:** la imagen ajustada al área (`object-fit: contain`).
+
+**Datos de ejemplo** (en `F7.datos.adjuntos`, inventados):
+- Informe_de_atencion_PC.pdf (3 páginas);
+- Declaracion_testigo.docx;
+- Video_camara_C5i_km12.mp4 (01:45);
+- Audio_llamada_911.mp3 (01:45);
+- Notas_paramedico.txt;
+- Foto_lugar_hechos.jpg.
+- "Capturó" como en el Figma. Toma los textos del informe y de las notas del Figma.
+
+**No construir:** aceptar MP3/WAV en la carga de archivos (la nota de la HU es del
+back-end), la descarga real y la reproducción real de archivos.
+
 ## 8. Datos de ejemplo (inventados, Hidalgo)
 
 - Llamada: móvil `55 2891 8868`, 04-12-2026 · 11:42:08 hrs (como en Figma).
@@ -359,6 +552,13 @@ llamante?". Si se quieren, preguntar.
     Reiniciar en la barra de la demo; todo lo de IA dice "IA" con texto.
 17. Análisis de llamada: Resumen e Involucrados se llenan con la llamada; el switch copia el
     resumen a Descripción; "Agregar todos" pasa los involucrados; tema claro legible.
+18. Vista previa (7e): las 5 pestañas del riel contra las pantallas 01–07; secciones del
+    Resumen plegables y en orden; submenú de involucrados con contador y buscador, sin
+    botones de edición; tema claro legible.
+19. Previsualización (7f): ojo con tooltip solo si hay documentos; visor de los 5 tipos
+    contra las pantallas 01–06; marca de agua en todos; Anterior/Siguiente con límites; TXT
+    sin saltos; controles de video y audio con teclado; ⋯ solo con Velocidad y Descargar;
+    Escape cierra el menú y luego el visor; foco regresa al ojo.
 
 ## 10. Prompt inicial para Cursor
 
@@ -439,4 +639,61 @@ Hazlo por partes y muéstrame cada una antes de seguir:
    switch a Descripción y "Agregar todos".
 Todo lo de IA se identifica con texto e ícono, no solo con color, y nunca bloquea la
 llamada. Si algo no está claro o choca con el Figma, pregúntame antes de inventarlo.
+```
+
+## 14. Prompt para Cursor · vista previa del folio (10-dic)
+
+```
+Lee la nueva sección 7e de docs/plans/maqueta-llamada-flotante.md (Vista previa del folio)
+y el punto 18 de la sección 9. Revisa en Figma la sección 462-110223 (pantallas 01 a 07 y
+la hoja de componentes VP/*): es la fuente de verdad de contenido, orden y estilo.
+Mismas reglas: saimon-frontend-ui, solo tokens del Saimon DS 2.2.0 y --f7-*, sin editar
+vendor/, sin librerías. Trabaja sobre la vista previa que ya existe en js/folio.js; respeta
+lo que ya hice en la maqueta y no toques nada fuera de la vista previa.
+Hazlo por partes y muéstrame cada una antes de seguir:
+1) riel: Resumen, Historial de llamadas, Transcripción, Involucrados (un solo botón) y
+   Notas, con separadores, estado activo y tooltips; acciones de abajo sin cambios;
+   cabecera fija con título de la pestaña;
+2) encabezado del folio y fechas, y la pestaña Resumen con sus 9 secciones plegables en el
+   orden de la 7e (contadores, minimapa, seguimiento, razonamientos);
+3) Historial de llamadas y Transcripción;
+4) Involucrados con el submenú de los 12 tipos de TIPOS_INVOLUCRADOS (reutilízalo, no lo
+   copies), contador por tipo, buscador que filtra y tarjetas de solo lectura;
+5) Notas.
+Datos de ejemplo en F7.datos (folio 2600001114). Nada se distingue solo por color: tipos de
+llamada y contadores llevan texto. Si algo no está claro o choca con el Figma, pregúntame
+antes de inventarlo.
+```
+
+## 15. Prompt para Cursor · previsualización de documentos involucrados (10-dic)
+
+```
+Vamos a implementar la HU SDCW-60787 (Previsualización de documentos involucrados) dentro de
+la captura del incidente → Involucrados → tipo Adjuntos (el clip).
+Antes de escribir código lee en docs/plans/maqueta-llamada-flotante.md:
+- la sección 7f (todo el detalle, la tabla de node-ids y la tabla de colores → tokens);
+- la sección 3 (nuevo js/visor.js e img/adjunto-ejemplo.jpg);
+- el punto 19 de la sección 9.
+Figma (fuente de verdad de estructura, textos y comportamiento): archivo ylwQookRI19mfptHkrJrEi,
+página "Page 1", sección 478-102762, pantallas 01 a 06 y componentes F7/Visor/* y
+F7/Involucrados/Tarjeta de documento involucrado.
+Esas pantallas usan la captura anterior al Saimon DS: NO copies sus colores ni su barra de
+tipos vertical. Usa la fila de tipos horizontal que ya existe y solo tokens del Saimon DS
+2.2.0 y --f7-* (los nuevos --f7-visor-fondo, --f7-documento-fondo y --f7-documento-texto en
+css/f7.css, en ambos temas).
+Reglas: saimon-frontend-ui, sin editar vendor/, sin librerías ni archivos de video, audio o
+PDF reales (todo simulado con HTML y JS). Íconos de Font Awesome 6.4.0, los mismos del Figma.
+Reutiliza lo que ya existe (tarjetas de involucrados, tooltip, toasts, botones) en vez de
+copiarlo. No toques nada fuera de Involucrados → Adjuntos y del visor nuevo.
+Hazlo por partes y muéstrame cada una antes de seguir:
+1) datos en F7.datos.adjuntos y la lista de Adjuntos: pestañas, buscador que filtra y
+   tarjetas con ojo (tooltip), editar y eliminar; "Sin registros" si no hay;
+2) visor en js/visor.js: modal, fondo oscurecido, cabecera con nombre.extensión, cerrar
+   (✕, Escape, clic fuera), foco atrapado y devuelto, y marca de agua;
+3) PDF/Word con páginas y Anterior/Siguiente, TXT sin espacios ni saltos de más, e imagen;
+4) video y audio: reproducir/pausa, avance y volumen arrastrables, contador, silenciar,
+   ampliar pantalla (solo video) y menú ⋯ con Velocidad de reproducción y Descargar.
+Todo usable con teclado y con aria-label. Revisa ambos temas (contraste ≥ 4.5:1) y que no
+haya errores en consola. Si algo no está claro o choca con el Figma, pregúntame antes de
+inventarlo.
 ```

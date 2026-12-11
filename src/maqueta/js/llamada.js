@@ -97,12 +97,20 @@
         F7.almacen.escribir(CLAVE_CONTADORES, JSON.stringify(contadores));
     }
 
+    function claseCronometro(seg) {
+        if (seg >= 180) return "llamada__cronometro-pill--rojo";
+        if (seg >= 60) return "llamada__cronometro-pill--amarillo";
+        return "llamada__cronometro-pill--verde";
+    }
+
     function iniciarReloj() {
         segundos = 0;
         reloj = setInterval(function () {
             segundos++;
             var cronometro = destino.querySelector(".llamada__cronometro");
             if (cronometro) cronometro.textContent = formatearDuracion(segundos);
+            var pill = destino.querySelector(".llamada__cronometro-pill");
+            if (pill) pill.className = "llamada__cronometro-pill " + claseCronometro(segundos);
         }, 1000);
     }
 
@@ -182,7 +190,7 @@
         datos.appendChild(elemento("p", "llamada__numero", F7.datos.llamada.numero));
 
         var tiempo = elemento("div", "llamada__tiempo");
-        var pastilla = elemento("span", "llamada__cronometro-pill");
+        var pastilla = elemento("span", "llamada__cronometro-pill " + claseCronometro(segundos));
         pastilla.appendChild(icono("fas fa-phone"));
         pastilla.appendChild(elemento("span", "llamada__cronometro", formatearDuracion(segundos)));
         tiempo.appendChild(pastilla);
@@ -203,7 +211,7 @@
 
     function construirMotivos() {
         var bloque = elemento("div", "llamada__bloque");
-        bloque.appendChild(elemento("p", "llamada__seccion-titulo", "No procedente"));
+        bloque.appendChild(elemento("p", "llamada__seccion-titulo", "No procedentes"));
         var lista = elemento("div", "llamada__motivos");
         F7.datos.llamada.motivos.forEach(function (motivo) {
             var envoltura = elemento("span", "llamada-motivo");
@@ -261,7 +269,7 @@
         if (estIA && estIA.estadoLlamante) {
             var alerta = elemento("div", "ia-estado-llamante");
             alerta.setAttribute("role", "status");
-            alerta.appendChild(icono("fa-triangle-exclamation"));
+            alerta.appendChild(icono("fas fa-triangle-exclamation"));
             alerta.appendChild(elemento("span", "", estIA.estadoLlamante));
             cab.appendChild(alerta);
         }
@@ -270,7 +278,7 @@
             var minima = elemento("div", "ia-minima");
             var minHead = elemento("div", "ia-minima__head");
             var minTitulo = elemento("span", "ia-minima__titulo");
-            minTitulo.appendChild(icono("fa-wand-magic-sparkles"));
+            minTitulo.appendChild(icono("fas fa-wand-magic-sparkles"));
             minTitulo.appendChild(document.createTextNode(" Información mínima"));
             var cubiertas = estIA ? estIA.cubiertas : [];
             var cuenta = elemento("span", "ia-minima__cuenta", cubiertas.length + "/" + categorias.length);
@@ -282,7 +290,7 @@
             categorias.forEach(function (cat) {
                 var cubierta = cubiertas.indexOf(cat) !== -1;
                 var chip = elemento("span", "ia-chip" + (cubierta ? " is-cubierto" : ""));
-                if (cubierta) chip.appendChild(icono("fa-check"));
+                if (cubierta) chip.appendChild(icono("fas fa-check"));
                 chip.appendChild(document.createTextNode(cat));
                 chips.appendChild(chip);
             });
@@ -305,7 +313,7 @@
                 if (esLlamante) {
                     var av = elemento("span", "ia-avatar-llamante");
                     av.setAttribute("aria-hidden", "true");
-                    av.appendChild(icono("fa-user"));
+                    av.appendChild(icono("fas fa-user"));
                     meta.appendChild(av);
                 }
                 if (esLlamante && mensaje.idioma) {
@@ -313,7 +321,7 @@
                 }
                 if (mensaje.origenIA) {
                     var badgeIA = elemento("span", "ia-etiqueta");
-                    badgeIA.appendChild(icono("fa-wand-magic-sparkles"));
+                    badgeIA.appendChild(icono("fas fa-wand-magic-sparkles"));
                     badgeIA.appendChild(document.createTextNode(" IA"));
                     meta.appendChild(badgeIA);
                 }
