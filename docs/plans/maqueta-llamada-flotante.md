@@ -246,6 +246,7 @@ Salen de la revisión con Óscar, Karina, Pamela y Montserrat (checklist complet
 
 **No construir todavía** (falta información):
 - Flecha de estudio con pestañas "5 folios procedentes" y "Folios cercanos": Óscar pasa las HU.
+  (11-dic: las dos ya tienen HU, PCENTRAL-220664 a 220667 y 220721; diseñadas en la pestaña del componente, ver 7g.)
 - Flecha para sacar a otra ventana y segundo buscador: no quedaron claros en la revisión.
 
 ## 7d. IA en la llamada: sugerencias de preguntas y análisis (9-dic)
@@ -516,6 +517,101 @@ todo se simula con HTML y JS (abajo), así el repo no carga archivos pesados.
 **No construir:** aceptar MP3/WAV en la carga de archivos (la nota de la HU es del
 back-end), la descarga real y la reproducción real de archivos.
 
+## 7g. Pestaña "Últimos 5 folios" en el componente de llamada (HU16, 16.1, 18.2, 18.3 y 18.4)
+
+La primera versión (10-dic, sin HU) ya está en la maqueta (commit 443302f). El 11-dic llegaron
+las HU de Jalisco que la definen, todas en DONE:
+
+| HU | Jira | Qué pide dentro del componente de llamada |
+|---|---|---|
+| HU16 Últimos 5 folios cercanos | PCENTRAL-220664 | Switch folios del número / del radio configurado; orden por fecha; campos; mensaje vacío; ocultar y mostrar |
+| HU16.1 Asociar llamada | PCENTRAL-220665 | Opción "Asociar llamada" con tooltip, activa en todos los estatus |
+| HU18.2 Reactivar folios cerrados | PCENTRAL-220666 | "Reactivar incidente" con tooltip, solo en cerrados; cerrados en gris |
+| HU18.3 Complementar información | PCENTRAL-220721 | Ojito "Complementar información" con tooltip, solo en abiertos y despachados |
+| HU18.4 Vista previa | PCENTRAL-220667 | Folio subrayado abre la vista previa |
+
+**Alcance (decisión de Ricardo, 11-dic):** solo se adapta lo que vive en el componente de
+llamada. El listado, los modales de asociar llamada y de reactivar, la captura del folio y la
+vista previa **no se rediseñan**: desde la pestaña solo se abren como ya existen. La HU18.4
+dice "nueva pestaña" del navegador (sistema actual); en la nueva UI se abre en nuestro panel de
+vista previa (7e).
+
+**Figma (fuente de verdad):** página **"Rediseños pendientes"**, sección **`488-113730`**.
+Liga: `https://www.figma.com/design/ylwQookRI19mfptHkrJrEi/CAD-Saimon-Fase-7?node-id=488-113730`
+
+| Qué | node-id |
+|---|---|
+| 01 Folios del número (switch apagado) | `500-114236` |
+| 02 Folios cercanos (switch encendido) | `500-114665` |
+| 03 Tooltip en folio cerrado | `500-115094` |
+| 04 Sin registros | `500-115529` |
+| 05 Tema claro | `500-115845` |
+| `F7/Llamada/Tarjeta de folio procedente` (Prioridad × Estatus = Abierto, Despachado, Cerrado) | `488-113795` |
+| `F7/Llamada/Switch` (Estado = Apagado, Encendido) | `499-114368` |
+| `F7/Llamada/Orden por fecha` (Orden = Descendente, Ascendente) | `499-114377` |
+
+La parte de arriba del componente en esas pantallas (motivos, contadores) es la versión
+anterior del Figma: en la maqueta se queda la de la 7c. **Lo nuevo es la fila de pestañas y el
+panel.**
+
+**Pestañas** (sin cambio respecto a la primera versión)
+- **Transcripción · Procedentes · No procedentes · Últimos 5 folios**, sin conteos entre
+  paréntesis; clic despliega o cambia de panel; flechas en `role="tablist"`.
+- Ocultar y volver a mostrar (HU16 RN05) = plegar y desplegar la pestaña, como ya funciona.
+
+**Renglón de controles del panel** (nuevo, arriba de la lista)
+- Izquierda: **switch "Folios cercanos"** (`role="switch"`, `aria-checked`). Apagado por
+  defecto = folios del número que llama. Encendido = folios dentro del radio configurado.
+  Interruptor 28×16: apagado `--bg-input` con borde `--border-color` y perilla
+  `--text-muted`; encendido `--accent-blue` con perilla `--text-on-accent`.
+- Derecha: botón **"Fecha" con chevron** (`fa-chevron-down` = más reciente primero, por
+  defecto; `fa-chevron-up` = más antiguo primero). Alterna el orden; `aria-label` "Ordenar
+  por fecha, más reciente primero/más antiguo primero". Fondo `--bg-input`, borde
+  `--border-color`.
+- Al final, "Abrir en ventana independiente" (`fa-arrow-up-right-from-square`).
+- Debajo, el encabezado: switch apagado "Últimos 5 folios del <número>"; encendido "Últimos 5
+  folios generados dentro del radio configurado".
+
+**Tarjeta** (cambios respecto a la primera versión)
+- **Estatus del folio** junto al folio: etiqueta con borde de 1 px y texto 9 px SemiBold en
+  mayúsculas. ABIERTO `--status-info-text`, DESPACHADO `--accent-purple`, CERRADO
+  `--text-muted` (no se usan rojo, naranja ni verde: son de prioridad).
+- **Folio cerrado en gris** (HU18.2/18.3): fondo `--bg-panel`, franja de prioridad
+  `--text-muted`, folio y tipo `--text-secondary`. La prioridad sigue en el `aria-label`.
+- **Fecha con segundos:** `dd/mm/aaaa - hh:mm:ss hrs`.
+- **Ubicación completa:** "<calle y número>, entre <calle> y <calle>, Col. <colonia>,
+  <municipio>, <estado> · Lat <lat>, Long <long>". Puede ocupar 3 renglones.
+- **Opciones** (24 px, tooltip y `aria-label` con el texto exacto de la HU):
+
+  | Ícono | Texto | Activa en | Al pulsar (maqueta) |
+  |---|---|---|---|
+  | `fa-eye` | Complementar información | Abierto, Despachado | Pliega el componente de llamada y abre el folio en la captura, como lo hace el listado; si la maqueta no tiene esa ruta, toast "Complementar información del folio <folio>: pantalla fuera de esta maqueta" |
+  | `fa-folder-open` | Reactivar incidente | Cerrado | Toast "Reactivar incidente: pantalla fuera de esta maqueta" |
+  | `fa-arrow-right` | Asociar llamada | Todos | Toast "Asociar llamada: pantalla fuera de esta maqueta" |
+
+  Deshabilitada = `disabled` real, fondo `--bg-panel`, opacidad 0.35, tooltip con el motivo
+  ("Reactivar incidente: solo para folios cerrados", "Complementar información: el folio
+  está cerrado"). Los toasts siguen el patrón que ya usa `folio.js`.
+- **Folio subrayado:** abre la vista previa (7e), igual que hoy. Su `aria-label` pasa a "Ver
+  vista previa del folio <folio>".
+
+**Vacío** (HU16 RN06): caja con "No se encontraron registros para visualizar" (11 px Medium,
+texto secundario), sin ícono. Aplica a los dos modos del switch.
+
+**Datos de ejemplo** (`F7.datos.llamada.ultimosFolios` = folios del número;
+`F7.datos.llamada.foliosCercanos` = folios del radio). Cada folio suma `estatus` ("abierto",
+"despachado", "cerrado"), fecha con segundos y ubicación completa. Están en el Figma; por
+ejemplo:
+- Número: 2600001155 Abierto Baja · 2600001149 Despachado Media · 2600001126 Cerrado Alta ·
+  2600001110 Cerrado Media · 2600001098 Abierto Alta.
+- Cercanos (inventados): 2600001161 ACCIDENTE VIAL CON LESIONADOS Despachado Alta ·
+  2600001158 RIÑA (Botón de pánico) Abierto Media · 2600001155 Abierto Baja · 2600001151
+  VEHÍCULO ABANDONADO Cerrado Media · 2600001144 INCENDIO DE CASA HABITACIÓN Cerrado Alta.
+- Ubicaciones y coordenadas: copiarlas de las pantallas 01 y 02.
+
+**No construir:** los modales de asociar llamada y de reactivar, cambios al listado o a la
+captura, ni configurar el radio.
+
 ## 8. Datos de ejemplo (inventados, Hidalgo)
 
 - Llamada: móvil `55 2891 8868`, 04-12-2026 · 11:42:08 hrs (como en Figma).
@@ -559,6 +655,11 @@ back-end), la descarga real y la reproducción real de archivos.
     contra las pantallas 01–06; marca de agua en todos; Anterior/Siguiente con límites; TXT
     sin saltos; controles de video y audio con teclado; ⋯ solo con Velocidad y Descargar;
     Escape cierra el menú y luego el visor; foco regresa al ojo.
+20. Últimos 5 folios (7g, HU16–18.4): pestañas sin cortarse; switch "Folios cercanos" cambia
+    lista y encabezado; "Fecha" invierte el orden; estatus visible y cerrados en gris;
+    Complementar solo en abiertos/despachados, Reactivar solo en cerrados, Asociar siempre,
+    con disabled real y tooltip; folio abre la vista previa; vacío "No se encontraron
+    registros para visualizar"; teclado; tema claro.
 
 ## 10. Prompt inicial para Cursor
 
@@ -696,4 +797,55 @@ Hazlo por partes y muéstrame cada una antes de seguir:
 Todo usable con teclado y con aria-label. Revisa ambos temas (contraste ≥ 4.5:1) y que no
 haya errores en consola. Si algo no está claro o choca con el Figma, pregúntame antes de
 inventarlo.
+```
+
+## 16. Prompt para Cursor · pestaña "Últimos 5 folios" (10-dic)
+
+```
+Vamos a agregar al componente de llamada la pestaña "Últimos 5 folios" (últimos 5 folios
+procedentes del número que llama). Antes de escribir código lee en
+docs/plans/maqueta-llamada-flotante.md la sección 7g y el punto 20 de la sección 9.
+Figma (fuente de verdad de la pestaña y del panel): archivo ylwQookRI19mfptHkrJrEi, página
+"Rediseños pendientes", sección 488-113730, pantallas 01 a 04 y el componente
+F7/Llamada/Tarjeta de folio procedente (488-113795). La parte de arriba del componente en
+esas pantallas es la versión anterior: no la copies, deja la que ya tenemos (7c).
+Reglas: saimon-frontend-ui, solo tokens del Saimon DS 2.2.0 y --f7-*, sin editar vendor/,
+sin librerías. Trabaja en js/llamada.js, js/datos.js y css/f7.css; no toques nada más.
+Hazlo por partes y muéstrame cada una antes de seguir:
+1) pestañas: Transcripción · Procedentes · No procedentes · Últimos 5 folios (sin conteos
+   entre paréntesis) y "Abrir en ventana independiente" en el encabezado del panel; que
+   quepan en el ancho del componente sin cortarse;
+2) datos en F7.datos.llamada.ultimosFolios y el panel con las 5 tarjetas (franja de
+   prioridad con aria-label, folio, fecha, tipo, origen, ubicación) con scroll interno;
+3) opciones con tooltip y aria-label: ojo y clic en el folio abren la vista previa (7e);
+   Reactivar y Asociar llamada muestran su toast; estado "Sin folios procedentes".
+Todo con teclado, ambos temas con contraste ≥ 4.5:1 y sin errores en consola. Si algo no
+está claro o choca con el Figma, pregúntame antes de inventarlo.
+```
+
+## 17. Prompt para Cursor · ajustes de "Últimos 5 folios" por las HU (11-dic)
+
+```
+Ya tenemos la pestaña "Últimos 5 folios" (commit 443302f). Llegaron sus HU (HU16, 16.1, 18.2,
+18.3 y 18.4) y hay que ajustarla. Antes de escribir código lee en
+docs/plans/maqueta-llamada-flotante.md la sección 7g (reescrita) y el punto 20 de la
+sección 9. Figma (fuente de verdad): archivo ylwQookRI19mfptHkrJrEi, página "Rediseños
+pendientes", sección 488-113730, pantallas 01 a 05 y los componentes Tarjeta de folio
+procedente (488-113795), Switch (499-114368) y Orden por fecha (499-114377). La parte de
+arriba del componente en esas pantallas es la versión anterior: no la toques.
+Alcance: solo el panel de la pestaña. No cambies el listado, la captura ni la vista previa;
+los modales de asociar y reactivar no existen en la maqueta, así que van con toast.
+Reglas: saimon-frontend-ui, solo tokens del Saimon DS 2.2.0 y --f7-*, sin editar vendor/,
+sin librerías. Trabaja en js/llamada.js, js/datos.js y css/f7.css; no toques nada más.
+Hazlo por partes y muéstrame cada una antes de seguir:
+1) datos: estatus, fecha con segundos y ubicación completa en ultimosFolios, y la lista
+   nueva foliosCercanos;
+2) renglón de controles: switch "Folios cercanos" (role="switch", apagado por defecto)
+   que cambia lista y encabezado; botón "Fecha" que alterna el orden (chevron abajo = más
+   reciente primero); "Abrir en ventana" al final;
+3) tarjeta: etiqueta de estatus, cerrados en gris, opciones con los textos de la HU y
+   habilitadas según el estatus (tabla de la 7g), con disabled real y tooltip del motivo;
+4) vacío "No se encontraron registros para visualizar" en los dos modos.
+Todo con teclado, ambos temas con contraste ≥ 4.5:1 y sin errores en consola. Si algo no
+está claro o choca con el Figma, pregúntame antes de inventarlo.
 ```

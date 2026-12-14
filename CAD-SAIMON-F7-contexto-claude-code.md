@@ -1,57 +1,59 @@
 # CAD SAIMON · Fase 7 — Contexto para continuar en Claude Code
 
-> Documento de traspaso. **Última actualización: 4-dic-2026** (migración a un chat nuevo). Léelo completo antes de tocar Figma: primero la §0 (estado vigente), luego reglas (§3–4), estructura (§5–6) y pendientes (§9). Las §8–8h son el **historial** de lo hecho (para consultar IDs y decisiones).
+> Documento de traspaso. **Última actualización: 14-dic-2026.** Este archivo reúne todo el contexto del proyecto: los chats anteriores ya no hacen falta. Léelo así: §0 (estado vigente), reglas (§3–4), estructura (§5–6) y pendientes (§9). Las §8–8k son **historial** (IDs y decisiones de cada tanda).
 > Resumen de ajustes por HU para compartir: [docs/resumen-ajustes-HU-SDCW-88357.md](docs/resumen-ajustes-HU-SDCW-88357.md).
 
 ---
 
-## 0. Estado vigente al 4-dic-2026 (leer primero)
+## 0. Estado vigente al 14-dic-2026 (leer primero)
 
-### Orden de la página (Page 1, de arriba hacia abajo)
-1. `34:11673` **Referencia · Componentes de la propuesta** (arriba a la izquierda, x -10181; la movió Ricardo).
-2. `89:44633` **00 · Índice y avance** (columnas: Fila · Funcionalidad · Estatus Excel · **Aprobación gerencia** · Avance).
-3. **Bloque APROBADO por gerencia** (arriba de la línea amarilla): Fila 05 `18:9717` → HU01 `228:90278` → HU02 `228:95250` → HU03 `228:96101` → HU04 `228:97918` → HU05 `228:100780` → HU06 `228:100993` → HU07 `228:101852` → Fila 06 `24:7022` → HU08 `228:102111`.
-4. **Línea amarilla** `250:100814` (separador puesto por Ricardo).
-5. **Bloque PENDIENTE de aprobación** (abajo de la línea): Filas 07 a 29, luego Extra `61:17774` y Referencia de Despacho `89:44875`.
-6. Nodo suelto arriba del índice: `244:98994` "Desde diseño actual" (pantalla actual de videollamada, referencia).
+**El diseño del flujo de captura está terminado.** Las 9 HU del lote SDCW-88357 (HU01–HU08 y HU07.1)
+están diseñadas con el rediseño de la maqueta (llamada flotante, panel de captura v2, vista previa),
+marcadas **✓ realizada** en el índice y con su ventana de Figma en "Entregables" de Jira (verificado
+por Ricardo el 14-dic). Jira sigue en POR HACER: ese estatus lo mueve la analista, no nosotros.
 
 ### Historias de usuario del flujo de captura (Jira, padre SDCW-88357 "[Rediseño y mejoras]")
 
-| HU | Jira | Sección Figma | Pantallas | Estado | Falta |
+| HU | Jira | Sección Figma | Pantallas | Estado | Pendiente |
 |---|---|---|---|---|---|
-| HU01 Captura desde el mapa | SDCW-88358 | `228:90278` | 10 | Aprobada · por validar | — |
-| HU02 Datos del llamante y origen | SDCW-88359 | `228:95250` | 4 | Aprobada · por validar | — |
-| HU03 Clasificación | SDCW-88360 | `228:96101` | 4 | Aprobada · por validar | Catálogo real de Subconjuntos |
-| HU04 Involucrados y medida cautelar | SDCW-88361 | `228:97918` | 3 | Aprobada · por validar | **Búsqueda por medida cautelar** (falta captura) |
-| HU05 Registro de notas | SDCW-88362 | `228:100780` | 3 | Aprobada · por validar | Confirmar validaciones de nota |
-| HU06 Folio, resultados, líneas de acción | SDCW-88363 | `228:100993` | 3 | Aprobada · por validar | — |
-| HU07 Tarjeta de información del folio | SDCW-88364 | `228:101852` | 7 | Aprobada · por validar | Catálogo de orígenes; texto de error |
-| HU08 Reorganización de paneles | SDCW-88377 | `228:102111` | 5 | Aprobada · por validar | **Comentario nuevo de Ricardo (4-dic): "añadir paneles dimensionables"** |
+| HU01 Captura desde el mapa | SDCW-88358 | `228:90278` | 10 | ✓ Realizada | — |
+| HU02 Datos del llamante y origen | SDCW-88359 | `228:95250` | 4 | ✓ Realizada | — |
+| HU03 Clasificación | SDCW-88360 | `228:96101` | 4 | ✓ Realizada | Catálogo real de Subconjuntos |
+| HU04 Involucrados y medida cautelar | SDCW-88361 | `228:97918` | 3 | ✓ Realizada | Búsqueda por medida cautelar (sin captura del sistema; el índice aún dice "falta medida cautelar") |
+| HU05 Registro de notas | SDCW-88362 | `228:100780` | 3 | ✓ Realizada | CA-05 (validaciones y texto) con la analista |
+| HU06 Folio, resultados, líneas de acción | SDCW-88363 | `228:100993` | 3 | ✓ Realizada | — |
+| HU07 Rediseño de la vista previa del folio | SDCW-88364 | `228:101852` | 5 | ✓ Realizada | Cierre de la vista previa; edición de involucrados (pendientes de la HU) |
+| HU07.1 Unificación de la tarjeta con la vista previa | SDCW-88675 | `583:103068` | 7 | ✓ Realizada (aprobación de gerencia por confirmar) | ¿Más acciones además de las 5?; ícono y resultado de Poste cercano propuestos por nosotros |
+| HU08 Reorganización de paneles | SDCW-88377 | `228:102111` | 5 | ✓ Realizada | — |
 
-- Las 8 HU tienen el **Figma incrustado (embedCard) al final de la descripción** en Jira (bloque "Entregables"). Tarea SDCW-88378 (ajustes de la tarjeta, de Karina) cubierta por HU07; no se enlazó.
-- Cada sección de HU: portada con etiqueta **APROBADA**, pantallas `HU0X · NN · …` con título/descripción/flechas, y **nota morada** (CA sin pantalla + pendientes para la analista).
+### Decisiones vigentes del rediseño
+- La llamada **siempre flota** sobre el mapa; la videollamada va dentro de la llamada flotante.
+- La **tarjeta del folio se retira**: **un clic** en el folio (listado o mapa) abre la **vista previa**; sus
+  acciones (Captura de datos, Reactivar, Asociar incidente, Asociar llamada, Poste cercano) van en el
+  riel de la vista previa y entre calles/sector/subcentro en su encabezado (HU07.1).
+- Captura de datos de un folio existente abre la **pantalla actual** de captura; el panel v2 solo se usa al
+  crear un folio desde una llamada entrante.
+- Al tipificar, el encabezado del folio muestra chip de prioridad + "código – tipo".
+- Involucrados como la maqueta: fila de 13 tipos (incluye Botón de pánico; Cámara de comercio = Dispositivos),
+  lista o formulario con "Regresar".
+- HU08: Tipificar + Asignar corporaciones son un solo bloque; orden predeterminado Dirección → Descripción →
+  bloque; "Restablecer orden" en el menú ⋮ junto a la fecha de los hechos.
+- El listado de incidentes no se rediseña. Mapa: controles a la izquierda, 4 accesos abajo a la derecha.
 
-### Comentarios de Figma sin resolver (al 4-dic)
-- **Nuevos, sin atender:**
-  - Ricardo (4-dic) `2035413025`: "añadir paneles dimensionables" — posición absoluta (612, 9970), justo arriba de la sección **HU08**. Confirmar con Ricardo a qué pantallas aplica.
-  - Karina (2-dic), **Fila 07 HU026 (pendiente de aprobación)** — listado de unidades:
-    - Opción C · Tabla compacta `146:69511`: "falta un botón que se llama recargar unidades de fuerza" · "te falta el tipo de unidad, patrulla, ambulancia y eso" · "título de la sección" · "contador" · "abrir notas en ventana independiente".
-    - Opción B · Agrupada por estatus `146:69191`: "falta el sector" · "falta el nombre de la etapa".
-  - Karina (2-dic) **Fila 13** `151:77763`: "falta validar nomás el diseño, si es este o el otro".
-  - Karina (2-dic) **Fila 09** RN01 `152:84092`: "el diseño actual es distinto, ¿se cambiará?".
-- **Ya atendidos, falta que Ricardo los marque como resueltos:** los 11 de Ricardo del 1-dic (`2030117897` … `2030146421`) y los viejos de Karina `2028217494` (fila 06) y `2026536857` (separador de notas). La API no puede resolver comentarios.
+### Páginas del archivo Figma (`ylwQookRI19mfptHkrJrEi`)
+- **Page 1** (`0:1`): componentes `34:11673` → índice `89:44633` → HU01 … HU07 → **HU07.1** → HU08 →
+  línea amarilla `250:100814` → bloque pendiente de aprobación (Filas 07–29) → Extra `61:17774` →
+  Referencia de Despacho `89:44875` → SDCW-60787 `478:102762`. Las secciones de las Filas 05 (`18:9717`)
+  y 06 (`24:7022`) y el nodo `244:98994` **ya no existen** (verificado 14-dic).
+- **Rediseños pendientes** (`347:103719`): origen del rediseño; ahí vive el componente
+  **`F7/Captura/Panel de captura (v2)` `541:105860`** (ver §6). No se edita desde las HU: en las HU se
+  usan copias o instancias.
+- **Protocolo** (`127:63469`): 5 HU de Sugerencias (SDCW-88587…88591), de otra persona; fuera de nuestro flujo
+  salvo que Ricardo diga.
 
-### Revisión del 4-dic (inicio de sesión) y nueva página
-- **Jira (lote SDCW-88357):** SDCW-88378 se **reescribió como Historia** "HU08-Aplicación de permisos por estado en los componentes rediseñados" (9 RN, 7 CA; choca de número con SDCW-88377). Sin sección ni Entregables. HU01–HU07 editadas el 3-dic 22:50 en bloque (conservan Entregables; HU01 sin cambio de alcance visible). **5 HU nuevas de Sugerencias** (SDCW-88587…88591, protocolos/transcripción/IA) ya enlazadas por otra persona a `305:98710` en la página **"Protocolo"** (`127:63469`, antes "Sugerencias | CADSAIMON"). Falta decidir con Ricardo si entran a nuestro flujo.
-- **Nueva página "Rediseños pendientes"** (`347:103719`): rediseños **sin HU**, basados solo en diseño. Las HU01–HU08 no se tocan. Ver §8i.
-
-### Reglas nuevas desde el 30-nov (resumen; detalle en §3–4 y §8g–8h)
-- Secciones de HU **juntas y en el orden en que llegan** las historias (no por fila del Excel).
-- Etiqueta de aprobación en cada portada (`F7/Etiqueta de aprobación`) + columna en el índice; respetar la línea amarilla al reapilar.
-- Validar cada HU **RN por RN y CA por CA** antes de dar por terminado; lo que no lleva pantalla va en la nota morada.
-- Estilos del sistema: validación de campo = borde `#FF6D6D` + "*mensaje" abajo; error = **notificación roja arriba a la derecha**; datos ocultos = asteriscos.
-
----
+### Comentarios de Figma
+- Ver §8k (estado al 4-dic). No se revisaron en las sesiones del 13 y 14-dic: al retomar, listar los no
+  resueltos y compararlos.
 
 ## 1. Quién y qué
 
@@ -121,9 +123,9 @@ Si algo no está en el Sheet, en Figma o en la documentación: **preguntar a Ric
 
 ## 5. Estructura del Figma Fase 7 (Page 1)
 
-**Orden vigente: ver §0.** Resumen: componentes (arriba izq.) → índice → bloque aprobado (Fila 05, HU01–HU07, Fila 06, HU08) → línea amarilla → bloque pendiente (Filas 07–29) → Extra → Referencia de Despacho. Al reapilar (400 px) **respetar la línea amarilla**: reapilar arriba y abajo de ella por separado y mover la línea entre ambos bloques.
+**Orden vigente: ver §0.** Resumen: componentes (arriba izq.) → índice → bloque aprobado (HU01–HU07, HU07.1, HU08) → línea amarilla → bloque pendiente (Filas 07–29) → Extra → Referencia de Despacho. Al reapilar (400 px) **respetar la línea amarilla**: reapilar arriba y abajo de ella por separado y mover la línea entre ambos bloques.
 
-- `89:44633` **00 · Índice y avance**: frame "Índice y avance" con filas "Fila NN" / "Fila HUxx"; columnas Fila · Funcionalidad (liga a la sección) · Estatus Excel · Aprobación gerencia · Avance (último hijo de la fila). Filas HU: `231:97519` (HU01) … `231:97582` (HU08).
+- `89:44633` **00 · Índice y avance**: frame "Índice y avance" con filas "Fila NN" / "Fila HUxx"; columnas Fila · Funcionalidad (liga a la sección) · Estatus Excel · Aprobación gerencia · Avance (último hijo de la fila). Filas HU: `231:97519` (HU01) … `231:97573` (HU07), `587:105927` (HU07.1), `231:97582` (HU08).
 - Una sección por fila del Excel (`Fila NN · [Bloque] …`) y una por HU de Jira (`SDCW-xxxxx · [Rediseño y mejoras]HUxx-…`).
 
 Fuera de secciones (a la derecha de la sección de la fila 05): pantallas de referencia de involucrados pegadas por Ricardo "SaimonCAD_Home_Llamada_Captura_Involucrados/Personas 1–4" (`186:87107`, `186:87165`, `186:87223`, `186:87281` + conectores). Bases 089 originales: `136:63957` (llamada entrante) y `138:67303` (captura).
@@ -165,7 +167,18 @@ Fuera de secciones (a la derecha de la sección de la fila 05): pantallas de ref
 - Organización: **F7/Etiqueta de aprobación** `261:100622` (Estado=Aprobada / Pendiente) · **F7/Mapa/Botones flotantes del operador** `220:88537`.
 - Fila 05 v2: **Datos del llamante** `202:90827` · **Formulario GeoIT** `188:89185` · **Botón ventana independiente** `188:89299` · **Personas involucradas** `189:89185` · **Tarjeta de persona involucrada** `196:90963` · **Listado de incidentes (actual)** `190:89185` (242×1028).
 
+- **Rediseño (13–14-dic, página Rediseños pendientes):** **F7/Captura/Panel de captura (v2)** `541:105860`
+  con bloques opcionales ocultos que cada pantalla prende por override (lista completa e ids en §8j):
+  captura, tipificación, corporaciones, dirección (búsqueda/GeoIT/origen), datos del llamante,
+  involucrados (tipos, lista, formulario), notas, líneas de acción, resultados, fila de prioridad
+  `556:111298` y los 3 órdenes de HU08. Llamada flotante: set `377:97503` (incluye `Estado=Videollamada`
+  `550:97874`). Vista previa: `VP/Encabezado del folio` `466:102811` (filas ocultas entre calles y
+  sector/subcentro), `VP/Riel` `467:103045` (botón oculto Poste cercano), `VP/Botón del riel`
+  `464:102801`, íconos "Íconos · Font Awesome 6.4.0" (nuevo `Ícono/video` `583:107389`).
+
 ## 7. Estado por fila del Excel
+
+> Nota 14-dic: las secciones de las Filas 05 (`18:9717`) y 06 (`24:7022`) ya no existen en Page 1; sus filas de esta tabla son históricas.
 
 | Fila | HU / ticket | Estatus Excel (col. S) | Estado del diseño |
 |---|---|---|---|
@@ -363,26 +376,180 @@ La analista **Karina Valenzuela** dejó 32 comentarios (27-nov) en las pantallas
   - **Estado del repo:** último commit `5cc6560` (en `main` de seguritechrp/Cad-fase-7). Los cambios de las partes 2 a 6 de la 7c aún no están en commit; subirlos con `git add` + `git commit` + `git push` cuando Ricardo lo pida.
 - **Vista previa del folio (10-dic, Figma hecho):** sección `462:110223` "Rediseño · Vista previa del folio · Saimon DS 2.2.0" en "Rediseños pendientes", con toda la información de Saimon Light (`457:119228` HU15-Vista Previa). 7 pantallas 387×1012: 01/02 Resumen (superior e inferior con scroll simulado) `469:102973`/`469:103232`, 03 Historial de llamadas `470:103210`, 04 Transcripción `470:103353`, 05/06 Involucrados Personas/Vehículos `470:103678`/`470:103855`, 07 Notas `470:103459`. Componentes `VP/*` en `464:102762` e íconos FA 6.4.0 en `462:110224`. Decisiones aprobadas por Ricardo: riel Resumen · Historial de llamadas · Transcripción · Involucrados (un solo ícono `fa-users` con submenú de los 12 tipos) · Notas; orden del Resumen (Descripción → Datos del llamante con contadores y llamadas → Origen → Ubicación con minimapa → Asignado a → Seguimiento → Razonamientos → Incidentes asociados); datos de ejemplo folio 2600001114 Actopan. Decisiones mías: la fecha sale de la tarjeta a dos filas "creación/hechos"; Transcripción sustituye al botón del reloj (Seguimiento queda en el Resumen); involucrados de solo lectura. Inventados: llamante, llamada asociada, persona, vehículo, notas, razonamiento. Fotos de involucrados = marcador "foto (reemplazar)". Plan §7e, revisión 18 y prompt §14 para Cursor.
 - **SDCW-60787 · [Complemento involucrados]HU02-Previsualización de documentos involucrados (10-dic, Figma hecho, por validar):** sección `478:102762` al final de Page 1 (y≈63866). Base: pantalla HU04·02 (`228:98325`) clonada, con el botón Adjuntos (clip) activo. 6 pantallas: 01 lista "Documentos involucrados (6)" con botón ojo "Previsualización de documentos" + tooltip (RN01, RN04) `483:102858`; 02 PDF/Word con Anterior · Página 1 de 3 · Siguiente `483:103688`; 03 MP4 con reproducir, contador, silenciar, volumen, ampliar y menú ⋯ (Velocidad de reproducción, Descargar) `483:104564`; 04 MP3/WAV `483:105455`; 05 TXT `483:106390`; 06 imagen `483:107245`. Visor = modal de 1000×740 centrado sobre la pantalla con fondo oscurecido; marca de agua diagonal "alias · perfil · IP" (RN03). Componentes en "Componentes · HU02 Previsualización": `F7/Involucrados/Tarjeta de documento involucrado` (6 tipos), `F7/Tooltip (abajo)`, `F7/Visor/Menú de opciones de reproducción`, `F7/Visor/Marca de agua` (Claro/Oscuro), `F7/Visor/Visor de documentos` (5 tipos) e íconos FA. Decisiones mías (Ricardo no eligió y se tomaron las recomendadas): sección en Page 1 y visor en modal. Inventados: nombres de archivos, textos del informe y de las notas, "OPERADOR911 · Operador · 10.20.4.115". Fotograma del video e imagen = mapa marcado "(reemplazar)". La nota de la HU sobre aceptar MP3/WAV en la carga no se diseñó. Índice: fila C02. **Para Cursor:** plan §7f (node-ids, tabla hex → tokens, comportamiento simulado sin archivos reales), §3 (nuevo `js/visor.js` e `img/adjunto-ejemplo.jpg` exportada del Figma), revisión 19 y prompt §15.
+- **Últimos 5 folios procedentes (10-dic, sin HU, pedido de Óscar):** sección `488:113730` en "Rediseños pendientes" (debajo de la vista previa). 4 pantallas del componente de llamada: 01 oscuro `489:113739`, 02 tooltip `489:114148`, 03 sin folios `489:114563`, 04 claro `489:114870`; componente `F7/Llamada/Tarjeta de folio procedente` `488:113795` (Prioridad Alta/Media/Baja). Decisiones mías: tarjetas en vez de tabla (el componente mide 400 px); pestañas sin conteos entre paréntesis y "Transcripción llamada" → "Transcripción" para que quepan; "abrir en ventana" baja al encabezado del panel. Opciones: ojo = vista previa, carpeta = reactivar, flecha = asociar llamada (por confirmar con la HU). 4 folios tomados de la captura del sistema; el 2600001098 es inventado. Plan §7g, revisión 20 y prompt §16.
+- **Últimos 5 folios · ajuste por HU (11-dic):** llegaron PCENTRAL-220664 (HU16 folios cercanos), 220665 (HU16.1 asociar), 220666 (HU18.2 reactivar), 220721 (HU18.3 complementar) y 220667 (HU18.4 vista previa), todas DONE. Decisión de Ricardo: solo se adapta lo que vive en el componente de llamada; listado, modales, captura y vista previa no se rediseñan. Figma rehecho en `488:113730`: 01 número `500:114236`, 02 cercanos `500:114665`, 03 tooltip cerrado `500:115094`, 04 sin registros `500:115529`, 05 claro `500:115845`; tarjeta `488:113795` ahora Prioridad × Estatus (Abierto/Despachado/Cerrado, cerrados en gris), Switch `499:114368`, Orden por fecha `499:114377`. Ojito = Complementar información (abiertos/despachados), carpeta = Reactivar incidente (cerrados), flecha = Asociar llamada (todos). Folios cercanos inventados. Cursor ya hizo la primera versión (443302f): plan §7g reescrito, revisión 20 y prompt §17.
+- **Actualizar Figma con la maqueta (11–13 dic):** comparación y plan en `docs/plans/actualizacion-figma-desde-maqueta.md` (26 diferencias, Ricardo aprobó todas). Hechos: paso 2 (componente de llamada), B (Transcripción con IA, Procedentes, variante No procedentes) y C (captura de 11 y 13, barra lateral agrupada `521:116010`, 09 Opción A marcada descartada); ver "Avance" del documento. D (mapa: `F7/Mapa/Controles` y `F7/Mapa/Accesos rápidos`, sin marcadores ni "33 Incidentes activos"). E (vista previa: encabezado, riel con IA, secciones; pantallas nuevas 08 Documentos involucrados y 09 Visor). Actualización completa; pendiente revisión de Ricardo. Ojo: al ligar variables con `setBoundVariableForPaint` usar como color base el valor del modo Oscuro, si no el texto puede verse negro.
 
-## 9. Pendientes globales (al 4-dic, orden sugerido)
+## 8j. Réplica del rediseño en las HU y HU07.1 (13 y 14-dic, Claude Code)
 
-**Comentarios nuevos (ver §0):**
-1. HU08: "añadir paneles dimensionables" (Ricardo, 4-dic) — preguntar alcance antes de construir.
-2. Fila 07 HU026 (Karina, 2-dic): botón "Recargar unidades de fuerza", tipo de unidad (patrulla, ambulancia…), título de la sección, contador, abrir notas en ventana independiente (Opción C); sector y nombre de la etapa (Opción B).
-3. Fila 13 (Karina): falta decidir cuál diseño queda. Fila 09 RN01 (Karina): "el diseño actual es distinto, ¿se cambiará?".
+**Tarea (ya terminada):** replicar en las HU aprobadas (Page 1, HU01–HU08) el diseño que ya se actualizó desde la
+maqueta en la página "Rediseños pendientes". Plan, ids de origen/destino, inventario por HU y
+dudas abiertas: **`docs/plans/replica-maqueta-en-hu.md`**. Detalle de lo que cambió en el diseño
+(pasos 2, B, C, D, E): `docs/plans/actualizacion-figma-desde-maqueta.md` → "Avance".
 
-**HU de captura (SDCW-88357):**
-4. HU04: búsqueda por medida cautelar — **espera captura del sistema actual**.
-5. Confirmar textos inventados: error de la tarjeta, mensajes de validación, ejemplo de Subconjunto, avisos de HU08, URL de la pestaña; catálogo real de Subconjuntos y de orígenes de la emergencia.
-6. Validación de Ricardo/Karina de HU01–HU08; si Karina reescribe una HU, revisar que no se pierda el bloque "Entregables" en Jira.
+Decisiones vigentes del rediseño (13-dic):
+- La llamada **siempre flota** sobre el mapa (Opción A descartada). Sin llamada no hay botones de acción.
+- La **tarjeta del folio ya no existe**: la reemplaza la **vista previa** (un clic en el folio, HU07 reescrita el 8-dic; antes se decía doble clic).
+- El análisis de llamada (IA) vive en la pestaña Transcripción del componente de llamada.
+- Los documentos involucrados y el visor viven en Involucrados → Adjuntos de la vista previa.
+- El **listado de incidentes no se rediseña**.
+- Mapa: controles a la izquierda, 4 accesos abajo a la derecha, sin marcadores ni "33 Incidentes activos".
+- Trampa técnica: al ligar variables con `setBoundVariableForPaint`, sembrar el color con el valor
+  del modo Oscuro (`valuesByMode['377:0']`); con {0,0,0} el texto puede salir negro.
 
-**Filas del Excel:**
-7. Cierre y finalización del botón Atendido (fila 05) — **espera insumo**; no está en ninguna HU.
-8. Excel columna S: no se ha tocado desde el 30-nov. Pasar a LISTO lo que Ricardo apruebe. Índice: la fila 05 dice LISTO pero el Excel dice EN PROCESO (corregir cuando Ricardo diga).
-9. Validación de 10, 11, 12, 16, 17, 21, 22 y 24.
-10. Pantallas de Fase 6 de las filas 07 (HU026) y 08 (Voice Blaster) — **Ricardo las busca**.
-11. Fila 25 panel de telefonía — **espera captura del panel actual**. Fila 24 HU-01 Administración — **espera captura del catálogo de unidades**.
-12. Filas 26–29 (IA): en pausa. Opcional: consulta del folio de despacho en responsivo.
+Respuestas de Ricardo (13-dic): HU07 se rehace con la vista previa (la tarjeta se oculta); HU08
+respeta el orden de su RN-08; HU01 · 01 también con mapa limpio; listado igual, con nota de que el
+doble clic abre la vista previa.
+
+**Avance de la réplica (14-dic):**
+- **HU01 replicada** (10 pantallas, verificadas con captura; falta revisión de Ricardo). Panel de
+  captura v2 convertido en componente **`F7/Captura/Panel de captura (v2)` `541:105860`** (en la
+  pantalla 11 de Rediseños) con bloques opcionales ocultos que cada HU prende por override:
+  Guardar descripción (deshabilitado `545:105890` / habilitado `545:105893`), tipificación
+  seleccionada `545:105896`, corporaciones asignadas `545:105898` y seleccionadas `546:108379`,
+  dirección por búsqueda `545:105995` y GeoIT `545:106066`. Paneles anteriores ocultos, no borrados.
+  02 usa la llamada en estado Entrante; 10 mueve la llamada a x 300 para no tapar el panel GeoIT.
+  Nota morada con la CA-07 nueva (captura de datos de folio existente → pantalla actual).
+- **HU02 replicada** (4 pantallas, verificadas; falta revisión de Ricardo). Decisión de Ricardo:
+  la **videollamada va dentro de la llamada flotante** → variante nueva `Estado=Videollamada`
+  `550:97874` del set `377:97503` (la de Con incidente + bloque de video). Panel v2 con bloques
+  nuevos: Origen de la llamada `550:97666`, Datos del llamante `550:97762` y ocultos `550:97818`.
+  En 01 se simula el scroll (se oculta fecha/descripción) para que quepa Guardar dirección; en 04
+  la llamada con video va a x 292 para no tapar la burbuja ANI/ALI.
+- **HU03 replicada** (4 pantallas, verificadas; Jira sin cambios desde el 3-dic). Bloques nuevos
+  del panel v2: Catálogo de tipificación `554:98590`, Catálogo · categoría abierta `554:98847`,
+  Subconjunto · Motivos adicionales · Macroevento `554:99147`. Nota morada sin cambios.
+- **Encabezado con prioridad (pedido de Ricardo, 14-dic):** al tipificar, el encabezado del folio
+  muestra chip de prioridad + "código – tipo" (fila `556:111298` del panel v2, copiada de la
+  variante Alta de `VP/Encabezado del folio`; tipo recortado con "…"). Prendida en HU01 08–10,
+  HU02 01 y HU03 03–04; anotaciones recolocadas. Aplicarla en toda pantalla nueva con tipificación.
+- **HU04 replicada** (3 pantallas, verificadas; Jira sin cambios desde el 7-dic). Decisión de Ricardo
+  (14-dic): Involucrados **como la maqueta**: un solo botón en la barra (activo + contador), fila de
+  tipos arriba y vista **lista** ("Personas involucradas en el incidente", buscador, tarjeta con
+  Eliminar/Editar, "+ Agregar involucrado") o **formulario** con "Regresar" (sin pestañas Datos
+  personales / Personas involucradas). Bloques nuevos del panel v2: Tipos `561:100442` (13: los 12
+  de la maqueta + **Botón de pánico** con ícono de mano; Dispositivos = cámara de comercio), Lista
+  de personas `561:100530`, Formulario de persona `561:100557` y su validación `561:100693`. Cada
+  pantalla oculta "Frame 1160445060" (secciones de captura) y prende los suyos; barra lateral con
+  Involucrados activo por override (íconos ligados a variables). Nota morada con RN-03 (Resultados
+  y Líneas de acción en HU06, Transcripción en la llamada) y 089. La sección creció 180 px y lo de
+  abajo bajó 180. Pendiente: medida cautelar (sin captura) y revisión de Ricardo.
+- **HU05 replicada** (3 pantallas, verificadas; Jira sin cambios desde el 3-dic). Notas ya coincidía
+  con la maqueta: solo cambió el entorno. Bloque nuevo del panel v2 **Notas del incidente**
+  `565:102975` (copiado del panel viejo, 357×856, campo de nota abajo) con opcionales ocultos
+  **Nota 4** `565:103045` y **Nota con validación** `565:103046` (en 03 se oculta "Nota con opción
+  Enter"). Barra lateral con Notas activo. En 02 la ventana independiente y sus anotaciones se
+  recorrieron a x 304 para no tapar los Controles. Nota morada: Accesos rápidos → notas y doble clic
+  del listado. Pendiente: CA-05 (validaciones y texto) con la analista; revisión de Ricardo.
+- **HU06 replicada** (3 pantallas, verificadas; Jira sin cambios desde el 3-dic). 01 usa el panel v2
+  por omisión (usuario creador "Operador 911" bajo la fecha; anotación cambiada a "Usuario creador
+  del folio (no editable)", sin fila de prioridad porque no hay tipificación). Bloques nuevos del
+  panel v2 copiados del panel viejo: **Líneas de acción** `570:101553` y **Resultados** `570:101583`
+  (02 y 03, con prioridad + tipo y su botón activo en la barra). Nota morada: doble clic del listado.
+- **HU07 rehecha con la vista previa** (5 pantallas, verificadas). Jira cambió el 8-dic: la HU ahora es
+  "Rediseño de la vista previa del folio" y se abre con **un solo clic** (no doble clic); la tarjeta
+  se retira y sus acciones e info (Captura de datos, Reactivar, Asociar incidente/llamada, Poste
+  cercano; entre calles, sector, subcentro) pasaron a **HU07.1 SDCW-88675** (sin Figma ni sección).
+  Decisiones de Ricardo (14-dic): seguir la HU (un clic; notas moradas de HU01, HU04–HU06
+  corregidas), ocultar las pantallas viejas 06–07 (y reusar los frames 04–05), y ajustar **copias**
+  de la vista previa sin tocar las de Rediseños. Pantallas: 01 Listado (mapa limpio), 02 Vista previa
+  desde el listado, 03 desde el mapa, 04 Resumen (scroll), 05 Involucrados. En las copias: sin
+  "Ubicación del incidente" (RN-11), dirección en texto en el encabezado y fila nueva "Registró
+  folio · OPERADOR911" (RN-07), Botón de pánico en los tipos. Mapa limpio salvo el marcador del
+  folio seleccionado con etiqueta 2600001114 (RN-12); folio resaltado en el listado; Controles a
+  x 649 (a la derecha de la vista previa) y Accesos rápidos a x 1720. Sección +180 px.
+- **HU08 replicada** (5 pantallas, verificadas). Jira 10-dic: Tipificar incidente + Asignar corporaciones
+  son un solo bloque que se mueve junto (RN-16, CA-17); orden predeterminado Dirección → Descripción →
+  bloque (RN-08). En el panel v2 `541:105860` se agregaron 3 bloques ocultos en su columna:
+  "HU08 · Orden predeterminado" `576:101499` (con "Menú de opciones · Restablecer orden" oculto
+  `576:102848`), "HU08 · Orden personalizado" `576:102853` y "HU08 · Arrastrando bloque" `576:104202`
+  (espacio "Soltar aquí" + bloque levantado solo con encabezados). Los tres a 357 px, sin estirar
+  (layoutAlign INHERIT), con la tipificación 10104 seleccionada. Instancias: 01 `576:113519`, 02
+  `576:120705`, 03 `576:127891`, 04 `576:135077` (menú ⋮ abierto, como la maqueta), 05 `576:142263`
+  (sin asas ni menú ⋮). Llamada flotante, Controles y Accesos clonados; toasts bajo la llamada.
+  Nota morada con CA-17 y la llamada fuera del encabezado. Índice actualizado.
+- **HU07.1 diseñada** (SDCW-88675, 7 pantallas, verificadas). Sección nueva `583:103068` entre HU07 y
+  HU08 (y 7075; HU08 y todo lo de abajo bajaron 2434 px; índice agrandado y fila nueva tras HU07).
+  Pantallas: 01 acciones + entre calles/sector/subcentro, 02 Captura de datos (pantalla actual = panel
+  anterior), 03 Reactivar con folio cerrado, 04 reactivado (toast), 05 Asociar incidente (resultado en
+  Incidentes asociados), 06 Asociar llamada (llamada en Llamadas involucradas), 07 Poste cercano (marcador
+  en el mapa). Componentes: ícono nuevo `Ícono/video` `583:107389`; botón oculto "Poste cercano al
+  incidente" en las 5 variantes de VP/Riel; filas ocultas "entre calles" y "sector y subcentro" en las 3
+  variantes de VP/Encabezado del folio. Decisiones (Ricardo 14-dic): ícono de cámara de video para el
+  poste y solo clic + resultado para asociar (sin redibujar modales). Datos inventados: entre calles
+  Av. Juárez y Calle Hidalgo, poste PCH-0142 a 85 m. Figma vinculado en Jira (Entregables, embed a la sección `583-103068`) el 14-dic.
+- **14-dic · HU01–HU08 y HU07.1 marcadas como realizadas** en el índice (✓ … · realizada), por indicación
+  de Ricardo. Revisión de Entregables en Jira: HU01–HU06, HU08 y HU07.1 tienen la ventana de Figma de su
+  sección; HU07 (SDCW-88364) la había perdido al reescribirse el 8-dic; **revinculada el 14-dic** (`228-101852`).
+
+## 8k. Estado al 4-dic-2026 (histórico; lo vigente está en §0)
+
+### Orden de la página (Page 1, de arriba hacia abajo)
+1. `34:11673` **Referencia · Componentes de la propuesta** (arriba a la izquierda, x -10181; la movió Ricardo).
+2. `89:44633` **00 · Índice y avance** (columnas: Fila · Funcionalidad · Estatus Excel · **Aprobación gerencia** · Avance).
+3. **Bloque APROBADO por gerencia** (arriba de la línea amarilla): Fila 05 `18:9717` → HU01 `228:90278` → HU02 `228:95250` → HU03 `228:96101` → HU04 `228:97918` → HU05 `228:100780` → HU06 `228:100993` → HU07 `228:101852` → Fila 06 `24:7022` → HU08 `228:102111`.
+4. **Línea amarilla** `250:100814` (separador puesto por Ricardo).
+5. **Bloque PENDIENTE de aprobación** (abajo de la línea): Filas 07 a 29, luego Extra `61:17774` y Referencia de Despacho `89:44875`.
+6. Nodo suelto arriba del índice: `244:98994` "Desde diseño actual" (pantalla actual de videollamada, referencia).
+
+### Historias de usuario del flujo de captura (Jira, padre SDCW-88357 "[Rediseño y mejoras]")
+
+| HU | Jira | Sección Figma | Pantallas | Estado | Falta |
+|---|---|---|---|---|---|
+| HU01 Captura desde el mapa | SDCW-88358 | `228:90278` | 10 | Aprobada · por validar | — |
+| HU02 Datos del llamante y origen | SDCW-88359 | `228:95250` | 4 | Aprobada · por validar | — |
+| HU03 Clasificación | SDCW-88360 | `228:96101` | 4 | Aprobada · por validar | Catálogo real de Subconjuntos |
+| HU04 Involucrados y medida cautelar | SDCW-88361 | `228:97918` | 3 | Aprobada · por validar | **Búsqueda por medida cautelar** (falta captura) |
+| HU05 Registro de notas | SDCW-88362 | `228:100780` | 3 | Aprobada · por validar | Confirmar validaciones de nota |
+| HU06 Folio, resultados, líneas de acción | SDCW-88363 | `228:100993` | 3 | Aprobada · por validar | — |
+| HU07 Tarjeta de información del folio | SDCW-88364 | `228:101852` | 7 | Aprobada · por validar | Catálogo de orígenes; texto de error |
+| HU08 Reorganización de paneles | SDCW-88377 | `228:102111` | 5 | Aprobada · por validar | **Comentario nuevo de Ricardo (4-dic): "añadir paneles dimensionables"** |
+
+- Las 8 HU tienen el **Figma incrustado (embedCard) al final de la descripción** en Jira (bloque "Entregables"). Tarea SDCW-88378 (ajustes de la tarjeta, de Karina) cubierta por HU07; no se enlazó.
+- Cada sección de HU: portada con etiqueta **APROBADA**, pantallas `HU0X · NN · …` con título/descripción/flechas, y **nota morada** (CA sin pantalla + pendientes para la analista).
+
+### Comentarios de Figma sin resolver (al 4-dic)
+- **Nuevos, sin atender:**
+  - Ricardo (4-dic) `2035413025`: "añadir paneles dimensionables" — posición absoluta (612, 9970), justo arriba de la sección **HU08**. Confirmar con Ricardo a qué pantallas aplica.
+  - Karina (2-dic), **Fila 07 HU026 (pendiente de aprobación)** — listado de unidades:
+    - Opción C · Tabla compacta `146:69511`: "falta un botón que se llama recargar unidades de fuerza" · "te falta el tipo de unidad, patrulla, ambulancia y eso" · "título de la sección" · "contador" · "abrir notas en ventana independiente".
+    - Opción B · Agrupada por estatus `146:69191`: "falta el sector" · "falta el nombre de la etapa".
+  - Karina (2-dic) **Fila 13** `151:77763`: "falta validar nomás el diseño, si es este o el otro".
+  - Karina (2-dic) **Fila 09** RN01 `152:84092`: "el diseño actual es distinto, ¿se cambiará?".
+- **Ya atendidos, falta que Ricardo los marque como resueltos:** los 11 de Ricardo del 1-dic (`2030117897` … `2030146421`) y los viejos de Karina `2028217494` (fila 06) y `2026536857` (separador de notas). La API no puede resolver comentarios.
+
+### Revisión del 4-dic (inicio de sesión) y nueva página
+- **Jira (lote SDCW-88357):** SDCW-88378 se **reescribió como Historia** "HU08-Aplicación de permisos por estado en los componentes rediseñados" (9 RN, 7 CA; choca de número con SDCW-88377). Sin sección ni Entregables. HU01–HU07 editadas el 3-dic 22:50 en bloque (conservan Entregables; HU01 sin cambio de alcance visible). **5 HU nuevas de Sugerencias** (SDCW-88587…88591, protocolos/transcripción/IA) ya enlazadas por otra persona a `305:98710` en la página **"Protocolo"** (`127:63469`, antes "Sugerencias | CADSAIMON"). Falta decidir con Ricardo si entran a nuestro flujo.
+- **Nueva página "Rediseños pendientes"** (`347:103719`): rediseños **sin HU**, basados solo en diseño. Las HU01–HU08 no se tocan. Ver §8i.
+
+### Reglas nuevas desde el 30-nov (resumen; detalle en §3–4 y §8g–8h)
+- Secciones de HU **juntas y en el orden en que llegan** las historias (no por fila del Excel).
+- Etiqueta de aprobación en cada portada (`F7/Etiqueta de aprobación`) + columna en el índice; respetar la línea amarilla al reapilar.
+- Validar cada HU **RN por RN y CA por CA** antes de dar por terminado; lo que no lleva pantalla va en la nota morada.
+- Estilos del sistema: validación de campo = borde `#FF6D6D` + "*mensaje" abajo; error = **notificación roja arriba a la derecha**; datos ocultos = asteriscos.
+
+---
+
+## 9. Pendientes globales (al 14-dic, orden sugerido)
+
+**Flujo de captura (SDCW-88357) — diseño terminado; solo cierres:**
+1. Commit de los cambios locales (lo hace Ricardo): brief, `docs/plans/*` (incluye 3 planes nuevos sin
+   registrar), `docs/tools/md2adf.py` y cambios en `.agents/skills/` que no hizo Claude en esta sesión.
+2. HU04: decidir si la búsqueda por medida cautelar sigue (falta captura del sistema actual); si no,
+   quitar "falta medida cautelar" del índice.
+3. Dudas para la analista (Karina): HU07.1 (¿más acciones?; ícono/resultado de Poste cercano), HU07
+   (cierre de la vista previa; edición de involucrados), HU05 CA-05, catálogo de Subconjuntos (HU03).
+4. HU07.1: confirmar si gerencia la aprobó (portada dice "POR APROBAR", índice "Por confirmar").
+5. Si Karina reescribe una HU, revisar que no pierda "Entregables" en Jira (pasó con HU07 el 8-dic).
+   Para volver a vincular: skill `jira-vincular-figma-hu` + `docs/tools/md2adf.py` (lista de secciones).
+6. SDCW-88378 (HU08 de permisos por estado): sin sección ni diseño; decidir con Ricardo.
+
+**Fuera del flujo de captura (sin cambios desde el 4-dic):**
+7. Comentarios de Karina en Filas 07, 09 y 13 (§8k) y el de Ricardo "paneles dimensionables" (HU08).
+8. Filas del Excel: validación de 10, 11, 12, 16, 17, 21, 22 y 24; pantallas de Fase 6 de filas 07 y 08;
+   fila 25 espera captura del panel de telefonía; fila 24 HU-01 espera catálogo de unidades; 26–29 en pausa.
+9. Excel columna S sin tocar desde el 30-nov: pasar a LISTO lo que Ricardo apruebe.
+10. Sesión de `agents login`: vence el 20-dic (pedir a Ricardo `agents login`).
 
 ## 10. Aprendizajes de negocio
 
@@ -403,6 +570,7 @@ La analista **Karina Valenzuela** dejó 32 comentarios (27-nov) en las pantallas
 ## 11. Aprendizajes técnicos (Figma Plugin API vía use_figma)
 
 - `use_figma` es **atómico**: si hay un error no se aplica nada; reintentar corregido. Declarar variables sin repetir nombres en el mismo script.
+- Para tocar capas **ocultas dentro de una instancia** (prender un bloque opcional), poner `figma.skipInvisibleInstanceChildren = false` al inicio: si no, `findOne`/`findAll` no las ven. Crear la instancia y aplicarle overrides en llamadas separadas.
 - `await figma.setCurrentPageAsync(page)` antes de trabajar; en otros archivos `page.loadAsync()`.
 - Cargar fuentes antes de editar texto (`figma.loadFontAsync({family:'Poppins',style})`; en textos existentes `await figma.loadFontAsync(t.fontName)`). Arial puede fallar: usar try/catch.
 - **No clonar un nodo después de convertirlo en componente**; clonar primero.
@@ -422,13 +590,18 @@ La analista **Karina Valenzuela** dejó 32 comentarios (27-nov) en las pantallas
 - **No se puede copiar entre archivos de Figma**: Ricardo pega las pantallas en Fase 7 y yo las acomodo.
 - Comentarios: solo lectura (`get_comments`).
 - `get_screenshot` con `enableBase64Response:true` para ver la imagen; `maxDimension` 1400–1920 para revisar detalle.
+- Bloques nuevos dentro de una columna auto layout de un componente: si tienen `layoutAlign='STRETCH'` se estiran en la instancia aunque el principal mida 357; poner `layoutAlign='INHERIT'`.
+- Bloques ocultos en un componente: el alto AUTO puede quedar mal mientras están ocultos; fijar alto/recorte igual que el bloque base.
+- Jira: `getJiraIssue` con `adf` puede devolver markdown; para reescribir la descripción se convierte con `docs/tools/md2adf.py` (agregar la HU a su lista SECTIONS) y se envía en ADF con el `embedCard` al final. La búsqueda de texto de Jira no indexa las URL de los embed: revisar "Entregables" leyendo la descripción.
+- Al insertar una sección nueva entre HU: bajar todo lo de abajo (excepto el índice) el alto + 400 y agrandar el índice si su tabla crece.
 - Tras cada cambio que crezca una sección: reapilar secciones (excepto el índice) en orden de `y` con 400 px de separación y comprobar traslapes de todos los nodos de primer nivel.
 
 ## 12. Primer paso al retomar en Claude Code
 
-1. Leer `AGENTS.md`, este archivo completo (empezando por la §0) y la memoria (`.agents/memory/INDEX.md` y la memoria de Claude).
-2. Crear sesión de Figma sobre `ylwQookRI19mfptHkrJrEi` y verificar que existen: índice `89:44633`, componentes `34:11673`, línea amarilla `250:100814`, secciones HU01 `228:90278` … HU08 `228:102111`.
-3. Listar comentarios sin resolver (`get_comments`, `resolved:false`) y compararlos con la §0: avisar a Ricardo cuáles son nuevos.
-4. Revisar en Jira el lote vigente (`parent = SDCW-88357 ORDER BY rank`) por si hay HU nuevas o reescritas (y que conserven "Entregables").
-5. Leer la columna S del Excel (`' Requiere Autorización con Pablo'!A4:S29`) si el trabajo toca filas del Excel.
-6. Preguntar a Ricardo qué rediseño o ajuste sigue y pedir los insumos que falten (capturas del sistema actual, HU en Jira). Proponer antes de construir.
+1. Leer `AGENTS.md`, este archivo (§0 primero) y la memoria (`.agents/memory/INDEX.md` y la de Claude).
+2. Crear sesión de Figma sobre `ylwQookRI19mfptHkrJrEi` y verificar índice `89:44633`, componentes `34:11673`,
+   panel v2 `541:105860` y las secciones de §0.
+3. Listar comentarios sin resolver (`get_comments`) y compararlos con §8k: avisar cuáles son nuevos.
+4. Revisar en Jira el lote (`parent = SDCW-88357 ORDER BY rank`): HU nuevas o reescritas, y que todas
+   conserven "Entregables".
+5. Preguntar a Ricardo qué sigue (pendientes de §9) y proponer antes de construir.
